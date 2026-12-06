@@ -2,7 +2,7 @@
 
 ## Status
 
-This is a target architecture for incremental work. Patches 001–007 implement the read-only host capability probe, report validation, privacy-safe export, and an Android Emulator reference baseline checker. No Android guest, installer, UI, Phone Link, controller layer, or runtime adapter exists yet.
+This is a target architecture for incremental work. Patches 001–009 implement read-only host capability reports, validation, privacy-safe export, a reference baseline checker, and runtime candidate evidence. Patch 009 selected no backend or Android guest. No runtime adapter, installer, UI, Phone Link, or controller layer exists yet.
 
 ## Proposed layers
 
@@ -55,3 +55,7 @@ The baseline checker validates a version 1 host report and returns one PASS, FAI
 ## Patch 008 implementation
 
 The host probe preserves confirmed boolean values for firmware virtualization and hypervisor presence, and known Windows feature states. When a value is unavailable, its field-specific limitation uses ACCESS_DENIED, QUERY_FAILED, NO_RESULT, or UNSUPPORTED. Exception messages are not copied into host reports. Safe diagnostic reports continue to omit limitation details.
+
+## Patch 009 decision record
+
+The candidate comparison keeps the runtime behind an adapter and distinguishes QEMU backend capability from a separately sourced Android guest. No candidate is selected, installed, or approved for redistribution. See docs/decisions/runtime-comparison.md.

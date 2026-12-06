@@ -1,5 +1,12 @@
 # Changelog
 
+## Patch 009 — runtime candidate comparison
+- Added a dated, source-linked scorecard for Android Emulator, Bliss OS, Android-x86, and QEMU.
+- Separated backend capability from Android guest availability and recorded unknowns for untested host behavior, security, and graphics.
+- Updated the four-entry runtime inventory without approving a license or redistribution.
+- All eight regression scripts, the inventory validator, and 200-ID roadmap check passed.
+- Implementation commit af5ff8a1ee09d9d49f7bb39ecdf217df32e96171 is verified on main; Android guest POC remains NOT RUN.
+
 ## Patch 008 — virtualization query reason codes
 - Kept known true/false firmware and hypervisor values distinct from null/unavailable results.
 - Added stable field-specific reason codes for access denial, query failure, no returned value, and unsupported query tooling.

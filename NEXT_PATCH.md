@@ -1,25 +1,27 @@
 # Next patch
 
-## Patch 009 — runtime candidate comparison
+## Patch 010 — runtime adapter contract
 
 ### Goal
-Compare the recorded runtime and virtualization candidates using current primary-source evidence, while keeping licensing and redistribution decisions explicit.
+Add the smallest testable runtime boundary for discovery, start, stop, and capability reporting without selecting or launching a real Android runtime.
 
 ### Tasks
-1. Re-read AGENTS.md, PROGRESS.md, runtime-components.json, and docs/decisions/runtime-evaluation.md from latest main.
-2. Verify current official sources for Android Emulator, Bliss OS, Android-x86, and QEMU.
-3. Compare Windows x64 support, maturity/maintenance, acceleration/graphics, Android guest availability, security posture, and license/distribution constraints.
-4. Cite each material finding with its primary source and review date; mark unverified points UNKNOWN.
-5. Keep the Android guest proof of concept and product redistribution decision separate from document research.
+1. Re-read AGENTS.md, PROGRESS.md, ROADMAP.md, and the current runtime decision documents from latest main.
+2. Inspect existing src and tests so the contract fits current PowerShell conventions without replacing project work.
+3. Define adapter request/result shapes, stable operation states, and clear error reporting; reject invalid transitions and missing candidates.
+4. Implement a fake adapter for tests only. It must simulate enumerate, start, stop, and capability responses and must not report fake success as a real guest launch.
+5. Add tests for supported flow, unknown candidate, start/stop failure, repeated operations, and capability values; preserve runtime POC NOT RUN.
+6. Update project architecture, patch record, regression report, and cross-device continuation files.
 
 ### Acceptance criteria
-- Each candidate has comparable evidence across all requested dimensions or an explicit UNKNOWN.
-- Backend-only components are clearly distinguished from complete Android guest images.
-- No candidate is marked selected, licensed for redistribution, or runtime-tested without the required evidence.
-- Patch 001–008 regression checks pass.
+- The contract and fake adapter are covered by passing tests.
+- Enumerate, start, stop, and capability reporting are independently testable.
+- Invalid inputs and failed operations return stable, explicit outcomes.
+- No real runtime, image, download, SDK acceptance, Windows setting change, or launch occurs in Patch 010.
+- Existing Patch 001–009 tests and license inventory checks pass.
 
-### Current baseline evidence
-Patch 008 is verified on main at implementation commit 531c8e9616b5f76e3766158cdda029e0ac9aebbe. The Android guest proof of concept remains NOT RUN. The existing runtime inventory has four unapproved candidates; no current runtime source has been downloaded or installed.
+### Baseline
+Patch 009 implementation commit af5ff8a1ee09d9d49f7bb39ecdf217df32e96171 is in main history. The latest main may include a subsequent documentation handover commit; inspect the current remote head before editing. Four runtime candidates remain unapproved, and the Android guest POC remains NOT RUN.
 
 ### Status
-Ready to begin from the newest main commit. Verify current upstream facts because release, maintenance, compatibility, and licensing information can change.
+Ready to begin. Preserve the existing project and keep Android guest, license, and redistribution gates explicit.

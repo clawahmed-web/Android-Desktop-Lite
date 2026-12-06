@@ -24,3 +24,6 @@ This file records the approved product intent. It does not claim that features h
 | Root | Manual per-instance switch, OFF by default, confirmation, restart where needed, preserve data where feasible. | State and restart tests; no automatic root or integrity evasion. |
 | Data handling | Local-first; no mandatory cloud or subscription. Keep user data and proprietary assets out of GitHub. | Network/telemetry review and repository secret/content checks. |
 | Quality | Patch-by-patch tests, docs, limitations, next step, and GitHub commit reference. | Each patch record contains commands, results, commit link, known gaps, and next patch. |
+## Current implementation status
+
+These requirements remain planned. Patch 009 compares runtime candidates but approves none for licensing or redistribution. No Android guest POC has run, so no Android UI, app install, controller, Phone Link, portability, or root feature is available yet.

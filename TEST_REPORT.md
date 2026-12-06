@@ -1,5 +1,20 @@
 # Test report
 
+## Patch 009 — 2026-12-06
+
+Implementation commit af5ff8a1ee09d9d49f7bb39ecdf217df32e96171 is verified on main. The parent-to-commit comparison found exactly five added or modified paths, and the SHA for each remote blob matched the uploaded local content.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Runtime comparison test | PASS | tests/RuntimeCandidateComparison.Tests.ps1 checks all four candidates, evidence dimensions, unknowns, source families, QEMU backend-only status, and no-approval guardrails. |
+| Patch 001–008 regression suite | PASS | ArtifactHash, HostBaseline, HostCapabilitiesSchema, HostProbe, LicenseInventory, RuntimePocPlan, and SafeDiagnosticReport tests all passed. |
+| Inventory validation | PASS | tools/Test-LicenseInventory.ps1 accepted all four entries and implied no license approval. |
+| Roadmap numbering | PASS | 200 unique IDs from 001 through 200. |
+| Remote verification | PASS | Parent e36f9a7 to commit af5ff8a; exact five changed paths and all five remote blob SHAs verified. |
+| Android guest proof of concept | NOT RUN | No runtime or image was downloaded, installed, accepted, or launched. |
+
+The first new-test run exposed an overly broad test assertion that matched the intended “not approved” statement. The assertion was narrowed, then the new test and full regression suite passed.
+
 ## Patch 008 — 2026-12-06
 
 Implementation commit 531c8e9616b5f76e3766158cdda029e0ac9aebbe is verified on main. Parent-to-commit comparison found exactly 4 changed blob paths, and each remote blob SHA matched the uploaded content.

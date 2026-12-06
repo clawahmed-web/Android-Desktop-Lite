@@ -16,8 +16,8 @@
 - Patch 005 implementation commit: 92142d2b31eccbd7439f4987b6998e39608fea39 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/92142d2b31eccbd7439f4987b6998e39608fea39)
 - Latest main before Patch 006: aa2f2a6f9fa043d9f061d0fc28f65ab882d9f53a
 - Patch 006 implementation commit: 106eb06e7f8b9477679a1fe444d68322c3034599 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/106eb06e7f8b9477679a1fe444d68322c3034599)
-- Current patch: 009 — runtime candidate comparison.
-- Completed patches: 8 of 200; 192 remain.
+- Current patch: 010 — runtime adapter contract.
+- Completed patches: 9 of 200; 191 remain.
 - Before Patch 001, the repository contained only AGENTS.md and a title-only README.md; no Android implementation existed.
 - Direct git clone was blocked because this environment could not resolve github.com. Local files are tested in the permitted scratch workspace; GitHub API is used for remote publication and verification.
 - No code from the separate AI project was read or changed.
@@ -146,6 +146,16 @@ Added a Windows host baseline checker with six pass/fail/unknown checks. Numeric
 - Test commands and live host result are recorded in TEST_REPORT.md.
 - Runtime guest proof of concept remains NOT RUN.
 
+## Patch 009 — verified
+
+Added an official-source comparison and qualitative scorecard for the four recorded runtime candidates. Runtime selection and redistribution remain unapproved; the Android guest POC remains NOT RUN.
+
+- Implementation commit: af5ff8a1ee09d9d49f7bb39ecdf217df32e96171
+- URL: https://github.com/clawahmed-web/Android-Desktop-Lite/commit/af5ff8a1ee09d9d49f7bb39ecdf217df32e96171
+- Parent: e36f9a79c498324919f2b7a7af37fe52e11eafec
+- Tree: 8447db1cb8865851ad5fbea70a07799c61846fe3; exactly five added or changed paths. All five remote blob SHAs matched uploaded content.
+- Checks: all eight tests/*.Tests.ps1 scripts PASS; tools/Test-LicenseInventory.ps1 PASS for 4 unapproved entries; roadmap check PASS with 200 unique IDs.
+- Research only: no runtime downloaded, installed, launched, or licensed for redistribution. Managed-host virtualization evidence remains QUERY_FAILED / ACCESS_DENIED as recorded by Patch 008.
 ## Patch 008 — verified
 
 Improved read-only firmware virtualization, hypervisor, and Windows Hypervisor Platform reporting. Confirmed true/false values remain distinct; unavailable fields now use stable field-specific reason codes without exposing provider messages.
@@ -161,4 +171,4 @@ Improved read-only firmware virtualization, hypervisor, and Windows Hypervisor P
 
 ## Next patch
 
-Patch 009 compares runtime candidates. Start from the latest main head and follow NEXT_PATCH.md; verify current primary sources before changing the comparison.
+Patch 010 — runtime adapter contract. Read the latest main and NEXT_PATCH.md; define a fakeable contract for enumeration, start, stop, and capability reporting, then test success and failure paths without claiming a real Android runtime launched.

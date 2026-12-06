@@ -4,7 +4,7 @@ A Windows x64 desktop host for a genuine Android guest runtime.
 
 ## Current status
 
-Patches 001–008 are verified on GitHub main. Patch 008 commit: 531c8e9616b5f76e3766158cdda029e0ac9aebbe. It adds stable reason codes for unavailable virtualization and WHPX queries. The repository still does not contain or launch an Android guest. The runtime choice remains open pending a real, licensed, reproducible proof of concept.
+Patches 001–009 are verified on GitHub main. Patch 009 comparison commit: af5ff8a1ee09d9d49f7bb39ecdf217df32e96171. The evidence review leaves runtime selection and redistribution unapproved; the repository still does not contain or launch an Android guest. The guest proof of concept remains NOT RUN.
 
 The requirements and limits are in PROJECT_SPEC.md and USER_REQUIREMENTS.md. The implementation plan is in ROADMAP.md. Verified patch state and next task are in PROGRESS.md and NEXT_PATCH.md.
 
@@ -50,12 +50,14 @@ The report follows docs/schemas/host-capabilities.schema.json. Unknown capabilit
 ~~~powershell
 pwsh -NoProfile -File tests/HostProbe.Tests.ps1
 pwsh -NoProfile -File tests/HostCapabilitiesSchema.Tests.ps1
+pwsh -NoProfile -File tests/HostBaseline.Tests.ps1
+pwsh -NoProfile -File tests/RuntimeCandidateComparison.Tests.ps1
 pwsh -NoProfile -File tests/RuntimePocPlan.Tests.ps1
 pwsh -NoProfile -File tests/LicenseInventory.Tests.ps1
 pwsh -NoProfile -File tests/ArtifactHash.Tests.ps1
+pwsh -NoProfile -File tests/SafeDiagnosticReport.Tests.ps1
 pwsh -NoProfile -File tools/Test-LicenseInventory.ps1
 ~~~
-
 ## Verify a user-selected runtime artifact
 
 Get the expected SHA-256 from the official source or another trusted channel. A matching hash proves the file matches that expected digest; it does not prove the source, license, or safety of the artifact.

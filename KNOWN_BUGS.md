@@ -4,7 +4,7 @@
 - No Android guest runtime is selected, integrated, or launched.
 - No APK installer, UI shell, Phone Link, controller layer, portable mode, or root mode exists yet.
 - Runtime licensing and redistribution require a component-level review before choosing a product image.
-- The runtime proof of concept has not been executed.
+- The runtime proof of concept has not been executed. Patch 009 source research did not verify guest boot, graphics, input, app compatibility, persistence, performance, or security.
 
 ## Environment limitations observed during Patch 001
 - CIM access is blocked in this managed execution environment.

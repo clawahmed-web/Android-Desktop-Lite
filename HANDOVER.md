@@ -42,12 +42,12 @@ URL: https://github.com/clawahmed-web/Android-Desktop-Lite/commit/531c8e9616b5f7
 Verified implementation tree: 50c082a41980fa5cc3acecd187a24e834c930132
 
 ## Current patch
-Patch 008 implementation is pushed to main and verified. Its tests and live managed-host result are in TEST_REPORT.md. Continue with Patch 009 from the newest main head.
+Patches 001–009 are complete and verified on main. Patch 009 implementation: af5ff8a1ee09d9d49f7bb39ecdf217df32e96171. The comparison, official evidence, checks, and managed-host limits are recorded in docs/decisions/runtime-comparison.md, PROGRESS.md, and TEST_REPORT.md. No runtime is selected and the Android guest POC remains NOT RUN.
 
-The current probe in this managed environment reports QUERY_FAILED for firmware virtualization and hypervisor presence and ACCESS_DENIED for the Windows Hypervisor Platform query. The actual states remain unknown; this is not evidence about the user's PC.
+The managed environment still reports QUERY_FAILED for firmware virtualization and hypervisor presence and ACCESS_DENIED for the Windows Hypervisor Platform query. This describes the managed environment only.
 
 ## Runtime status
-No Android guest is selected, downloaded, or launched. Hypervisor and GPU state are unknown in this environment. Do not accept SDK terms, enable Windows features, or install runtime software on the user's behalf.
+All four inventory entries remain unapproved for redistribution. QEMU is a backend only and requires a separate Android guest. No runtime or image was downloaded, installed, or launched.
 
 ## Next patch
-Patch 009 compares runtime candidates against current primary-source evidence. Start by reading AGENTS.md, PROGRESS.md, NEXT_PATCH.md, runtime-components.json, and docs/decisions/runtime-evaluation.md from latest main.
+Patch 010 defines a fakeable runtime adapter contract for enumerate, start, stop, and capability reporting. Begin from latest main, inspect existing files, test fake success/failure paths, and never present fake results as a real guest launch.
