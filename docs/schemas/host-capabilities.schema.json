@@ -71,7 +71,7 @@
     "limitations": {
       "type": "array",
       "items": { "type": "string", "minLength": 1 },
-      "description": "Every null capability value must have a limitation beginning with that value's dotted field path and a colon."
+      "description": "Every null capability value must have a limitation beginning with that value's dotted field path and a colon. Virtualization query limitations use stable reason codes ACCESS_DENIED, QUERY_FAILED, NO_RESULT, or UNSUPPORTED; raw provider error text is not included."
     }
   }
 }

@@ -1,5 +1,22 @@
 Set-StrictMode -Version Latest
 
+function Get-AndroidDesktopLiteQueryFailureCode {
+    [CmdletBinding()]
+    param([Parameter(Mandatory)][object]$ErrorRecord)
+
+    $category = if ($null -ne $ErrorRecord.CategoryInfo) { [string]$ErrorRecord.CategoryInfo.Category } else { '' }
+    $exception = $ErrorRecord.Exception
+    $message = if ($null -ne $exception) { [string]$exception.Message } else { '' }
+    $hresult = if ($null -ne $exception) { [long]$exception.HResult } else { 0 }
+    if ($exception -is [System.UnauthorizedAccessException] -or
+        $category -in @('PermissionDenied', 'SecurityError') -or
+        $hresult -eq -2147024891 -or
+        $message -match '(?i)(access is denied|permission denied|requires elevation|must be run as administrator)') {
+        return 'ACCESS_DENIED'
+    }
+    return 'QUERY_FAILED'
+}
+
 function Get-AndroidDesktopLiteSnapshotValue {
     param([object]$InputObject, [string]$Name)
     if ($null -eq $InputObject) { return $null }
@@ -16,8 +33,11 @@ function Get-AndroidDesktopLiteSystemSnapshot {
     $limitations = [System.Collections.Generic.List[string]]::new()
     $cpuName = $null
     $firmwareVirtualization = $null
+    $firmwareVirtualizationReasonCode = 'NO_RESULT'
     $hypervisorPresent = $null
+    $hypervisorPresentReasonCode = 'NO_RESULT'
     $windowsHypervisorPlatform = $null
+    $windowsHypervisorPlatformReasonCode = 'NO_RESULT'
     $physicalMemoryBytes = $null
     $systemVolumeFreeBytes = $null
     $gpuAdapters = $null
@@ -72,26 +92,22 @@ function Get-AndroidDesktopLiteSystemSnapshot {
         $processors = @(Get-CimInstance -ClassName Win32_Processor -ErrorAction Stop)
         if ($processors.Count -gt 0 -and $null -ne $processors[0].VirtualizationFirmwareEnabled) {
             $firmwareVirtualization = [bool]$processors[0].VirtualizationFirmwareEnabled
-        }
-        else {
-            $limitations.Add('host.virtualization.firmwareEnabled: Windows returned no virtualization value.')
+            $firmwareVirtualizationReasonCode = $null
         }
     }
     catch {
-        $limitations.Add('host.virtualization.firmwareEnabled: firmware virtualization status is unavailable in this environment.')
+        $firmwareVirtualizationReasonCode = Get-AndroidDesktopLiteQueryFailureCode $_
     }
 
     try {
         $computer = Get-CimInstance -ClassName Win32_ComputerSystem -ErrorAction Stop
         if ($null -ne $computer.HypervisorPresent) {
             $hypervisorPresent = [bool]$computer.HypervisorPresent
-        }
-        else {
-            $limitations.Add('host.virtualization.hypervisorPresent: Windows returned no hypervisor value.')
+            $hypervisorPresentReasonCode = $null
         }
     }
     catch {
-        $limitations.Add('host.virtualization.hypervisorPresent: hypervisor presence could not be queried through Windows management services.')
+        $hypervisorPresentReasonCode = Get-AndroidDesktopLiteQueryFailureCode $_
     }
 
     try {
@@ -100,17 +116,15 @@ function Get-AndroidDesktopLiteSystemSnapshot {
             $feature = Get-WindowsOptionalFeature -Online -FeatureName HypervisorPlatform -ErrorAction Stop
             if ($null -ne $feature.State -and -not [string]::IsNullOrWhiteSpace([string]$feature.State)) {
                 $windowsHypervisorPlatform = [string]$feature.State
-            }
-            else {
-                $limitations.Add('host.virtualization.windowsHypervisorPlatformState: Windows returned no feature state.')
+                $windowsHypervisorPlatformReasonCode = $null
             }
         }
         else {
-            $limitations.Add('host.virtualization.windowsHypervisorPlatformState: DISM PowerShell cmdlet is unavailable.')
+            $windowsHypervisorPlatformReasonCode = 'UNSUPPORTED'
         }
     }
     catch {
-        $limitations.Add('host.virtualization.windowsHypervisorPlatformState: state is unavailable; the query may require elevation.')
+        $windowsHypervisorPlatformReasonCode = Get-AndroidDesktopLiteQueryFailureCode $_
     }
 
     try {
@@ -151,8 +165,11 @@ function Get-AndroidDesktopLiteSystemSnapshot {
         logicalProcessorCount = [Environment]::ProcessorCount
         physicalMemoryBytes = $physicalMemoryBytes
         firmwareVirtualizationEnabled = $firmwareVirtualization
+        firmwareVirtualizationReasonCode = $firmwareVirtualizationReasonCode
         hypervisorPresent = $hypervisorPresent
+        hypervisorPresentReasonCode = $hypervisorPresentReasonCode
         windowsHypervisorPlatformState = $windowsHypervisorPlatform
+        windowsHypervisorPlatformReasonCode = $windowsHypervisorPlatformReasonCode
         gpuAdapters = $gpuAdapters
         androidTools = $androidTools
         limitations = @($limitations.ToArray())
@@ -173,9 +190,9 @@ function Get-AndroidDesktopLiteHostCapabilities {
         [pscustomobject]@{ path = 'host.cpu.model'; value = Get-AndroidDesktopLiteSnapshotValue $snapshot 'cpuName' },
         [pscustomobject]@{ path = 'host.physicalMemoryBytes'; value = Get-AndroidDesktopLiteSnapshotValue $snapshot 'physicalMemoryBytes' },
         [pscustomobject]@{ path = 'host.systemVolumeFreeBytes'; value = Get-AndroidDesktopLiteSnapshotValue $snapshot 'systemVolumeFreeBytes' },
-        [pscustomobject]@{ path = 'host.virtualization.firmwareEnabled'; value = Get-AndroidDesktopLiteSnapshotValue $snapshot 'firmwareVirtualizationEnabled' },
-        [pscustomobject]@{ path = 'host.virtualization.hypervisorPresent'; value = Get-AndroidDesktopLiteSnapshotValue $snapshot 'hypervisorPresent' },
-        [pscustomobject]@{ path = 'host.virtualization.windowsHypervisorPlatformState'; value = Get-AndroidDesktopLiteSnapshotValue $snapshot 'windowsHypervisorPlatformState' }
+        [pscustomobject]@{ path = 'host.virtualization.firmwareEnabled'; value = Get-AndroidDesktopLiteSnapshotValue $snapshot 'firmwareVirtualizationEnabled'; reasonCode = Get-AndroidDesktopLiteSnapshotValue $snapshot 'firmwareVirtualizationReasonCode' },
+        [pscustomobject]@{ path = 'host.virtualization.hypervisorPresent'; value = Get-AndroidDesktopLiteSnapshotValue $snapshot 'hypervisorPresent'; reasonCode = Get-AndroidDesktopLiteSnapshotValue $snapshot 'hypervisorPresentReasonCode' },
+        [pscustomobject]@{ path = 'host.virtualization.windowsHypervisorPlatformState'; value = Get-AndroidDesktopLiteSnapshotValue $snapshot 'windowsHypervisorPlatformState'; reasonCode = Get-AndroidDesktopLiteSnapshotValue $snapshot 'windowsHypervisorPlatformReasonCode' }
     )
     foreach ($unknown in $unknownValues) {
         if ($null -eq $unknown.value -or ($unknown.value -is [string] -and [string]::IsNullOrWhiteSpace($unknown.value))) {
@@ -183,7 +200,16 @@ function Get-AndroidDesktopLiteHostCapabilities {
             foreach ($limitation in $limitations) {
                 if ($limitation.StartsWith($unknown.path + ':', [StringComparison]::Ordinal)) { $hasFieldLimitation = $true; break }
             }
-            if (-not $hasFieldLimitation) { $limitations.Add($unknown.path + ': value is unknown in this environment.') }
+            if (-not $hasFieldLimitation) {
+                if ($unknown.path.StartsWith('host.virtualization.', [StringComparison]::Ordinal)) {
+                    $reasonCode = [string]$unknown.reasonCode
+                    if ($reasonCode -notin @('ACCESS_DENIED', 'QUERY_FAILED', 'NO_RESULT', 'UNSUPPORTED')) { $reasonCode = 'NO_RESULT' }
+                    $limitations.Add($unknown.path + ': ' + $reasonCode)
+                }
+                else {
+                    $limitations.Add($unknown.path + ': value is unknown in this environment.')
+                }
+            }
         }
     }
     $gpuSnapshot = $null
@@ -251,4 +277,4 @@ function Get-AndroidDesktopLiteHostCapabilities {
     }
 }
 
-Export-ModuleMember -Function Get-AndroidDesktopLiteHostCapabilities
+Export-ModuleMember -Function Get-AndroidDesktopLiteHostCapabilities, Get-AndroidDesktopLiteQueryFailureCode
