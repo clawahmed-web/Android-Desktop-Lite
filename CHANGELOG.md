@@ -1,5 +1,13 @@
 # Changelog
 
+## Patch 013 — guest storage layout design
+- Defined distinct logical roots for immutable runtime images, isolated per-instance user data, disposable per-instance cache, and user-owned backups.
+- Mapped installed, portable program, and full portable modes without fixed drive letters.
+- Documented permissions, low-space and interrupted-write behavior, removable-drive loss, and backup/restore boundaries.
+- Added an offline documentation contract test; all 12 test scripts, license inventory, manifest CLI, and roadmap numbering passed.
+- Implementation commit 01d4780a5ff5dc72cd944e3709b7461644ff7f50 is verified on main; no data was migrated and Android guest POC remains NOT RUN.
+
+
 # Patch 012 — opt-in runtime artifact acquisition design
 - Added an offline selection review that lists guest/backend identity, dependency links, pinned metadata, provenance references, and license-inventory statuses.
 - Added explicit confirmation and decline gates plus blocked, provider-unavailable, and simulation-only states; no production transfer or process APIs are present.

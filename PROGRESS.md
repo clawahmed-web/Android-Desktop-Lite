@@ -17,8 +17,9 @@
 - Latest main before Patch 006: aa2f2a6f9fa043d9f061d0fc28f65ab882d9f53a
 - Patch 006 implementation commit: 106eb06e7f8b9477679a1fe444d68322c3034599 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/106eb06e7f8b9477679a1fe444d68322c3034599)
 - Patch 012 implementation commit: fe14668b748dec24934f23bf1ddad82f11c4dcbb (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/fe14668b748dec24934f23bf1ddad82f11c4dcbb).
-- Current patch: 013 — guest storage layout design.
-- Completed patches: 12 of 200; 188 remain.
+- Patch 013 implementation commit: 01d4780a5ff5dc72cd944e3709b7461644ff7f50 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/01d4780a5ff5dc72cd944e3709b7461644ff7f50).
+- Current patch: 014 — runtime launch argument validation.
+- Completed patches: 13 of 200; 187 remain.
 - Before Patch 001, the repository contained only AGENTS.md and a title-only README.md; no Android implementation existed.
 - Direct git clone was blocked because this environment could not resolve github.com. Local files are tested in the permitted scratch workspace; GitHub API is used for remote publication and verification.
 - No code from the separate AI project was read or changed.
@@ -190,6 +191,15 @@ Improved read-only firmware virtualization, hypervisor, and Windows Hypervisor P
 - Current managed host reports QUERY_FAILED for CIM virtualization queries and ACCESS_DENIED for WHPX; actual states remain unknown.
 - Runtime guest proof of concept remains NOT RUN.
 
+## Patch 013 — verified
+
+Defined separate logical roots for shared immutable system images, isolated per-instance persistent user data, per-instance disposable cache, and user-owned backups. Mapped the roots across installed, portable program, and full portable modes without assuming drive letters. Documented permissions, low-space and interrupted-write handling, removable-drive loss, and backup/restore boundaries.
+
+- Implementation commit: 01d4780a5ff5dc72cd944e3709b7461644ff7f50; parent: 1c2ffe8b79f8c3a46d5ce4c3470fb69decba0bec.
+- Remote comparison found exactly four changed paths; all four remote blob hashes matched.
+- All 12 tests/*.Tests.ps1 scripts passed. License inventory, synthetic manifest CLI, and 200 unique roadmap IDs passed.
+- Design only: no folders were created, no user files changed, no data was migrated, and Android guest POC remains NOT RUN.
+
 ## Patch 012 — verified
 
 Added an offline acquisition review and explicit confirmation gate. The review displays exact guest and dependency metadata, provenance links, SHA-256, and current license inventory statuses. Current candidates are blocked; no transfer provider exists.
@@ -201,5 +211,5 @@ Added an offline acquisition review and explicit confirmation gate. The review d
 
 ## Next patch
 
-Patch 013 — guest storage layout design. Read the latest main. Document distinct roots and lifecycle rules for system image, user data, cache, and backups, including installed and portable modes. Keep this patch at design level and do not migrate or delete user data.
+Patch 014 — runtime launch argument validation. Read the latest main. Define and test a pure validator that rejects invalid or out-of-root paths and unsupported argument tokens before any process launch. Keep tests offline; do not start a runtime or process.
 

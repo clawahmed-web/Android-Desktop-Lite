@@ -1,4 +1,4 @@
-Warning: truncated output (original token count: 6313)
+Warning: truncated output (original token count: 6335)
 Total output lines: 237
 
 # 200-patch roadmap
@@ -19,7 +19,7 @@ Each patch is a separately reviewed change with its own tests, documentation, an
 - 010 — Runtime adapter contract. Acceptance: fake adapter can enumerate, start, stop, and report capabilities through tests. Status: complete on main in 9c11909; see docs/decisions/runtime-adapter-contract.md.
 - 011 — Runtime manifest format. Acceptance: manifest pins source, version, architecture, digest, and license references. Status: complete on main in 788d0ca; see docs/decisions/runtime-manifest.md.
 - 012 — Opt-in runtime artifact acquisition design. Acceptance: no download starts without an explicit selection and provenance is displayed. Status: complete on main in fe14668; offline review/confirmation only, with no transfer provider; see docs/decisions/runtime-acquisition.md.
-- 013 — Guest storage layout design. Acceptance: paths for system, user data, cache, and backups are separate and documented.
+- 013 — Guest storage layout design. Acceptance: paths for system, user data, cache, and backups are separate and documented. Status: complete on main in 01d4780; design only; see docs/decisions/storage-layout.md.
 - 014 — Runtime launch argument validation. Acceptance: invalid paths and unsupported arguments fail before any process starts.
 - 015 — Process lifecycle model. Acceptance: start, running, stop-requested, stopped, and failed transitions are unit tested.
 - 016 — ADB discovery policy. Acceptance: only a user-selected local guest endpoint is queried; no network scan occurs.
@@ -109,8 +109,7 @@ Each patch is a separately reviewed change with its own tests, documentation, an
 - 088 — Notification bridge. Acceptance: notification access is opt-in and can be revoked.
 - 089 — Quick settings access. Acceptance: guest quick settings can be opened and dismissed without hidden host shortcuts.
 - 090 — Recent-apps navigation. Acceptance: guest recent-app action is reachable and testable.
-- 091 — File manager entry point. Acceptance: guest and host file boundaries are shown clearly.
-- 092 — Widget display f…313 tokens truncated…s writable and has space before any guest is created.
+- 091 — File manager entry point. …335 tokens truncated…s writable and has space before any guest is created.
 - 103 — Portable program layout. Acceptance: executable and guest data remain separable, with relative paths documented.
 - 104 — Full portable layout. Acceptance: runtime, guest, apps, data, cache, and backups resolve on the chosen device.
 - 105 — USB footprint measurement. Acceptance: measured install sizes are reported and no 4 GB promise is made.

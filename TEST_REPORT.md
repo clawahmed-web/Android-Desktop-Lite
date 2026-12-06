@@ -1,5 +1,18 @@
 # Test report
 
+## Patch 013 — 2026-12-06
+
+Implementation commit `01d4780a5ff5dc72cd944e3709b7461644ff7f50` is verified on main; its parent is `1c2ffe8b79f8c3a46d5ce4c3470fb69decba0bec`. Remote comparison found exactly four changed paths and all four uploaded blob hashes matched.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Storage layout contract | PASS | `tests/StorageLayout.Tests.ps1` checks four distinct roots, three storage modes, no hard-coded drive letters, permissions, low-space behavior, removable-drive loss, and backup/restore boundaries. |
+| Patch 001–012 regression suite | PASS | All 12 `tests/*.Tests.ps1` scripts passed. |
+| License inventory | PASS | `tools/Test-LicenseInventory.ps1` validated four entries without implying approval. |
+| Manifest CLI | PASS | `tools/Test-RuntimeManifest.ps1` accepted the synthetic example and retained its metadata-only disclaimer. |
+| Roadmap numbering | PASS | 200 unique IDs from 001 through 200. |
+| Data migration and Android guest POC | NOT RUN | This patch is design/test only; no directories or user files were changed and no runtime was launched. |
+
 ## Patch 012 — 2026-12-06
 
 Implementation commit `fe14668b748dec24934f23bf1ddad82f11c4dcbb` is verified on main; its parent is `f7138824e525d1e519d672ace5266128b8d5524c`. Remote comparison found exactly five changed paths and all five uploaded blob hashes matched.
@@ -13,8 +26,6 @@ Implementation commit `fe14668b748dec24934f23bf1ddad82f11c4dcbb` is verified on 
 | Manifest CLI | PASS | `tools/Test-RuntimeManifest.ps1` accepted the synthetic example and retained its metadata-only disclaimer. |
 | Roadmap numbering | PASS | 200 unique IDs from 001 through 200. |
 | Runtime acquisition and Android guest POC | NOT RUN | No real transfer provider exists; no artifact was downloaded, installed, or launched. A separately trusted digest remains a prerequisite for a future provider. |
-
-## Patch 011 — 2026-12-06
 
 ## Patch 011 — 2026-12-06
 

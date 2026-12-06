@@ -2,7 +2,7 @@
 
 ## Status
 
-This is a target architecture for incremental work. Patches 001–009 implement read-only host capability reports, validation, privacy-safe export, a reference baseline checker, and runtime candidate evidence. Patch 009 selected no backend or Android guest. Patch 010 adds the runtime adapter contract and fake tests; Patch 011 adds artifact manifest validation; Patch 012 adds an offline acquisition review and confirmation gate. No production runtime adapter or acquisition provider, installer, UI, Phone Link, or controller layer exists yet. See docs/decisions/runtime-acquisition.md for the confirmation and provenance boundary.
+This is a target architecture for incremental work. Patches 001–009 implement read-only host capability reports, validation, privacy-safe export, a reference baseline checker, and runtime candidate evidence. Patch 009 selected no backend or Android guest. Patch 010 adds the runtime adapter contract and fake tests; Patch 011 adds artifact manifest validation; Patch 012 adds an offline acquisition review and confirmation gate; Patch 013 documents separate system, user-data, cache, and backup roots across storage modes. No production runtime adapter or acquisition provider, path manager, installer, UI, Phone Link, or controller layer exists yet. See docs/decisions/runtime-acquisition.md and docs/decisions/storage-layout.md for these design boundaries.
 
 ## Proposed layers
 
@@ -71,4 +71,8 @@ A manifest records pinned guest and backend artifacts separately and references 
 ## Patch 012 acquisition boundary
 
 The offline acquisition review requires an explicit guest ID, resolves backend dependencies, and displays pinned artifact metadata alongside current license inventory statuses. A separate explicit confirmation is required, but no production transfer provider exists. Any future provider must use a separately trusted expected digest and record provenance; the in-memory review and simulated callback are not an acquisition receipt. See docs/decisions/runtime-acquisition.md.
+
+## Patch 013 storage boundary
+
+The storage design separates shared immutable runtime images, persistent per-instance user data, regenerable per-instance cache, and user-owned backups. Installed, portable program, and full portable modes map to these logical roots without fixed drive letters. The design defines low-space, removable-drive loss, permission, and restore rules, but does not implement a path manager or change user data. See docs/decisions/storage-layout.md.
 

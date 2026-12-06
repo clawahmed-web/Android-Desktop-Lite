@@ -42,7 +42,7 @@ URL: https://github.com/clawahmed-web/Android-Desktop-Lite/commit/531c8e9616b5f7
 Verified implementation tree: 50c082a41980fa5cc3acecd187a24e834c930132
 
 ## Current patch
-Patches 001–012 are complete and verified on main. Patch 012 implementation commit: fe14668b748dec24934f23bf1ddad82f11c4dcbb (parent f7138824e525d1e519d672ace5266128b8d5524c). The offline acquisition review displays manifest provenance and live inventory status but has no transfer provider; current candidates remain blocked. Android guest POC remains NOT RUN.
+Patches 001–013 are complete and verified on main. Patch 013 implementation commit: 01d4780a5ff5dc72cd944e3709b7461644ff7f50 (parent 1c2ffe8b79f8c3a46d5ce4c3470fb69decba0bec). Storage is documented as four separate logical roots across installed and portable modes; no path manager or data migration is implemented. Android guest POC remains NOT RUN.
 
 The managed environment still reports QUERY_FAILED for firmware virtualization and hypervisor presence and ACCESS_DENIED for the Windows Hypervisor Platform query. This describes the managed environment only.
 
@@ -50,5 +50,5 @@ The managed environment still reports QUERY_FAILED for firmware virtualization a
 All four inventory entries remain unapproved for redistribution. QEMU is a backend only and requires a separate Android guest. No runtime or image was downloaded, installed, or launched.
 
 ## Next patch
-Patch 013 defines separate storage roots and lifecycle rules for the system image, per-instance user data, cache, and backups across installed and portable modes. Keep it at design/test level; do not migrate or delete user data or launch a runtime. See NEXT_PATCH.md.
+Patch 014 validates runtime launch paths and argument tokens before any process can start. Keep the validator pure and the tests offline; do not start a runtime or process. See NEXT_PATCH.md.
 

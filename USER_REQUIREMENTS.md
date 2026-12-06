@@ -26,5 +26,5 @@ This file records the approved product intent. It does not claim that features h
 | Quality | Patch-by-patch tests, docs, limitations, next step, and GitHub commit reference. | Each patch record contains commands, results, commit link, known gaps, and next patch. |
 ## Current implementation status
 
-These requirements remain planned. Patch 009 compares runtime candidates but approves none for licensing or redistribution. Patch 010 adds a simulation-only adapter contract, Patch 011 adds metadata validation, and Patch 012 adds an offline selection/confirmation review; no production transfer provider or Android guest exists. No Android guest POC has run, so no Android UI, app install, controller, Phone Link, portability, or root feature is available yet.
+These requirements remain planned. Patch 009 compares runtime candidates but approves none for licensing or redistribution. Patch 010 adds a simulation-only adapter contract, Patch 011 adds metadata validation, Patch 012 adds an offline selection/confirmation review, and Patch 013 documents storage roots without implementing them. No production transfer provider, path manager, or Android guest exists. No Android guest POC has run, so no Android UI, app install, controller, Phone Link, portability, or root feature is available yet.
 

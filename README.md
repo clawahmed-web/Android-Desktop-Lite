@@ -4,7 +4,7 @@ A Windows x64 desktop host for a genuine Android guest runtime.
 
 ## Current status
 
-Patches 001–012 are verified on GitHub main. Patch 012 acquisition-gate commit: fe14668b748dec24934f23bf1ddad82f11c4dcbb. Patch 012 adds only offline review and confirmation logic; there is no transfer provider, and current candidates remain blocked by their license inventory statuses. The Android guest proof of concept remains NOT RUN.
+Patches 001–013 are verified on GitHub main. Patch 013 storage-design commit: 01d4780a5ff5dc72cd944e3709b7461644ff7f50. Patch 013 defines logical storage boundaries only; it creates no directories or migrates data. The Android guest proof of concept remains NOT RUN.
 
 The requirements and limits are in PROJECT_SPEC.md and USER_REQUIREMENTS.md. The implementation plan is in ROADMAP.md. Verified patch state and next task are in PROGRESS.md and NEXT_PATCH.md.
 

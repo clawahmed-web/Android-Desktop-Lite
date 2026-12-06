@@ -1,7 +1,7 @@
 # Known bugs and blockers
 
 ## Product blockers
-- No Android guest runtime is selected, integrated, or launched. Patch 010 supplies only the callback contract and fake simulation adapter; Patch 011 validates artifact metadata; Patch 012 adds offline review/confirmation only. There is no production acquisition provider, and all candidates remain blocked by inventory review/redistribution statuses.
+- No Android guest runtime is selected, integrated, or launched. Patch 010 supplies only the callback contract and fake simulation adapter; Patch 011 validates artifact metadata; Patch 012 adds offline review/confirmation; Patch 013 documents storage roots only. There is no production acquisition provider or path manager, and all candidates remain blocked by inventory review/redistribution statuses.
 - No APK installer, UI shell, Phone Link, controller layer, portable mode, or root mode exists yet.
 - Runtime licensing and redistribution require a component-level review before choosing a product image.
 - The runtime proof of concept has not been executed. Patch 009 source research did not verify guest boot, graphics, input, app compatibility, persistence, performance, or security.
