@@ -1,5 +1,15 @@
 # Test report
 
+## Patch 021 preparation — Android Emulator reference
+
+| Check | Result | Evidence |
+|---|---|---|
+| Metadata inventory | PASS | `pwsh -NoProfile -File tests/AndroidEmulatorReference.Tests.ps1` verifies parsed package versions, expected paths and supported guest details, failure scenarios, privacy, and unchanged fixture contents. |
+| Temporary junction fixture | NOT RUN | Creating the fixture was denied by the task host. |
+| Existing Windows reparse point | PASS | The checker received an existing Windows reparse point as the SDK root and returned `UNSAFE_REFERENCE_PATH` without opening package files. |
+| Full regression suite | PASS | All 20 scripts passed with the junction fixture recorded separately above. |
+| Real installation and Android boot | NOT RUN | The configured/default SDK location was absent on the task host. The target host and live test are pending. |
+
 ## Patch 021 preparation — readiness and exit deadlines
 
 Verified deadline preparation commit on main: [a1d8b95](https://github.com/clawahmed-web/Android-Desktop-Lite/commit/a1d8b95638a9985f3feb996b8d50603daa0cf7f1).

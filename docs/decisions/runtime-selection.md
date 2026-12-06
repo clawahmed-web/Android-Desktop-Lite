@@ -26,6 +26,8 @@ See the [component inventory](../../runtime-components.json) and [candidate comp
 3. Run [Patch 018's live start and stop procedure](../../tests/runtime-poc/START_STOP.md) and record its acceptance. Complete the [runtime proof of concept](../../tests/runtime-poc/README.md) for rendering, input, bridge, networking, persistence, and representative app ABI/API compatibility as applicable.
 4. Capture the [Patch 019 baseline](runtime-performance-baseline.md) on the same approved configuration. Record unavailable measurements with reasons. Evaluate the evidence before choosing the runtime. Document the selected versions or keep the decision deferred with updated blockers.
 
+For an existing Windows Android Emulator setup, the [read-only reference check](android-emulator-reference-check.md) can collect exact installed package metadata for the first step. This is reference evidence for the candidate review.
+
 ## Integration after selection
 
 Start Patch 021 with a concrete provider for the approved runtime, behind the existing [adapter contract](runtime-adapter-contract.md). Enumeration should report only explicitly configured runtime and guest candidates. Capabilities should preserve unknown states. Start should report observed readiness for the selected guest and stop should report observed exit for the same instance. The provider needs contract checks and the target-host lifecycle evidence. An adapter with simulation results is suitable for exercising the contract while the runtime decision is deferred.

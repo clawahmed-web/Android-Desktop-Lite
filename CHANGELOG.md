@@ -1,5 +1,11 @@
 # Changelog
 
+## Patch 021 preparation — installed Android Emulator inventory
+
+- Added a read-only Windows check for the emulator, platform tools, and one AOSP x86_64 AVD.
+- Added tests for package metadata, missing files, unsupported paths or image configurations, and sanitized reporting.
+- All 20 test scripts passed. The temporary junction scenario was blocked by the host. A separate read-only reparse point check passed.
+
 ## Patch 021 preparation — readiness and exit deadlines
 
 - Added separate startup and shutdown deadlines and bounded checks for pending observations.

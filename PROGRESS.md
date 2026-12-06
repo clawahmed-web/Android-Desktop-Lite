@@ -18,7 +18,7 @@
 - Patch 006 implementation commit: 106eb06e7f8b9477679a1fe444d68322c3034599 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/106eb06e7f8b9477679a1fe444d68322c3034599)
 - Patch 012 implementation commit: fe14668b748dec24934f23bf1ddad82f11c4dcbb (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/fe14668b748dec24934f23bf1ddad82f11c4dcbb).
 - Patch 013 implementation commit: 01d4780a5ff5dc72cd944e3709b7461644ff7f50 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/01d4780a5ff5dc72cd944e3709b7461644ff7f50).
-- Patch 018 live guest acceptance deferred. Patches 019 and 020 are complete. Patch 021 observation validation and deadlines are prepared. Its concrete provider is blocked pending runtime selection.
+- Patch 018 live guest acceptance deferred. Patches 019 and 020 are complete. Patch 021 observation validation, deadlines, and the Android Emulator reference inventory are prepared. Its concrete provider is blocked pending runtime selection.
 - Completed patches: 19 of 200; 181 remain.
 - Before Patch 001, the repository contained only AGENTS.md and a title-only README.md; no Android implementation existed.
 - Direct git clone was blocked because this environment could not resolve github.com. Local files are tested in the permitted scratch workspace; GitHub API is used for remote publication and verification.
@@ -279,3 +279,7 @@ The [adapter contract](docs/decisions/runtime-adapter-contract.md) now requires 
 Verified deadline preparation commit on main: [a1d8b95](https://github.com/clawahmed-web/Android-Desktop-Lite/commit/a1d8b95638a9985f3feb996b8d50603daa0cf7f1).
 
 Added separate monotonic deadlines for Runtime-mode start and stop. Pending reports are checked again within the remaining time. A late confirmation returns `OBSERVATION_TIMEOUT` with unknown state. Startup diagnostics tell the user to check the selected instance before retrying. All 19 PowerShell scripts passed. The provider and live guest checks remain pending.
+
+### Patch 021 Android Emulator reference preparation
+
+The [reference check](docs/decisions/android-emulator-reference-check.md) reads installed emulator, platform tools, and AOSP x86_64 image metadata for one explicitly chosen SDK and AVD. All 20 PowerShell scripts passed. The temporary junction check was denied by the task host. A separate read-only check rejected an existing Windows reparse point. The checked SDK location on the task host was absent. The user's Windows test host, actual guest boot, and production runtime selection remain pending.

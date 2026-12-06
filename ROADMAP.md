@@ -27,7 +27,7 @@ Each patch is a separately reviewed change with its own tests, documentation, an
 
 ## 021–040 — Actual Android guest integration
 
-- 021 — Implement the selected runtime adapter. Acceptance: adapter passes contract tests and has no placeholder success path. Status: observation validation and deadlines prepared and tested with synthetic callbacks. Provider and live acceptance pending runtime selection.
+- 021 — Implement the selected runtime adapter. Acceptance: adapter passes contract tests and has no placeholder success path. Status: observation/deadline checks and a read-only Android Emulator reference inventory tested offline. Provider and live acceptance pending runtime selection.
 - 022 — Runtime discovery. Acceptance: installed runtime version and path are detected without scanning unrelated folders.
 - 023 — User-owned runtime registration. Acceptance: user can select a runtime and invalid binaries are rejected.
 - 024 — Guest profile configuration. Acceptance: validated CPU, RAM, display, and storage settings survive app restart.

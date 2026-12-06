@@ -13,7 +13,7 @@ This plan does not install software, download an image, enable Windows features,
 1. Read the current Android Emulator system requirements and Windows acceleration documentation.
 2. Confirm the test host is 64-bit Windows and has at least the documented memory and disk baseline.
 3. If the user chooses this path, the user downloads the official Android tools and accepts their license directly.
-4. Record Android Studio, command-line tools, emulator, platform tools, system image API level, ABI, and AVD configuration versions.
+4. Record Android Studio, command-line tools, emulator, platform tools, system image API level, ABI, and AVD configuration versions. For an already installed SDK with a standard AOSP x86_64 AVD, use the [read-only reference check](../../docs/decisions/android-emulator-reference-check.md) for the package metadata.
 5. Use Windows Hypervisor Platform where available. Record firmware VT-x/EPT/Unrestricted Guest or AMD virtualization/SVM state. Do not enable a feature or change firmware as part of this test.
 6. Treat this as a development reference only. SDK terms restrict redistribution; do not approve bundling based on a successful boot.
 
