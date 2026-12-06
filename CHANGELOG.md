@@ -1,5 +1,11 @@
 # Changelog
 
+## Patch 017 — runtime diagnostic codes
+- Added a pure mapper from known startup failure codes to stable diagnostic categories and human-readable next actions.
+- Unknown codes return one generic result; malformed requests and extra properties fail safely without echoing input.
+- All 16 test scripts, license inventory, manifest CLI, and 200-ID roadmap check passed.
+- Implementation commit a397c0f7b13f7da1754d228671b813c2ae739e1c is verified on main; all five changed file blobs matched. No process or runtime was started.
+
 ## Patch 016 — ADB discovery policy
 - Added offline validation for explicitly user-selected numeric IPv4/IPv6 loopback endpoints and valid ports.
 - Rejected wildcard, remote, DNS-name, malformed, invalid-port, and unselected inputs with stable codes.

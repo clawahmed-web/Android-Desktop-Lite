@@ -45,7 +45,7 @@ URL: https://github.com/clawahmed-web/Android-Desktop-Lite/commit/531c8e9616b5f7
 Verified implementation tree: 50c082a41980fa5cc3acecd187a24e834c930132
 
 ## Current patch
-Patches 001–016 are complete and verified on main. Patch 016 implementation commit: 68872518d64640c13d2358ae4c0f1f9150f7581c (parent def6b93745640df31ffe7e3b569d978efa118dc6). It validates explicit loopback endpoint selections only; no query, ADB command, network scan, or Android guest was used.
+Patches 001–017 are complete and verified on main. Patch 017 implementation commit: a397c0f7b13f7da1754d228671b813c2ae739e1c (parent 79baf3102131c9fb32f5fe2bd29d3f3df1895d51). Its pure mapper returns safe startup codes and next actions; no runtime or process was started.
 
 The managed environment still reports QUERY_FAILED for firmware virtualization and hypervisor presence and ACCESS_DENIED for the Windows Hypervisor Platform query. This describes the managed environment only.
 
@@ -53,4 +53,4 @@ The managed environment still reports QUERY_FAILED for firmware virtualization a
 All four inventory entries remain unapproved for redistribution. QEMU is a backend only and requires a separate Android guest. No runtime or image was downloaded, installed, or launched.
 
 ## Next patch
-Patch 017 defines stable startup diagnostic codes and human-readable next actions. Keep mapping pure and do not launch a runtime or process. See NEXT_PATCH.md.
+Patch 018 requires a safe, non-destructive start/stop test on an approved guest without changing boot settings. Verify runtime approval and host prerequisites first; see NEXT_PATCH.md.

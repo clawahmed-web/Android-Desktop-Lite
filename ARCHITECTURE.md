@@ -2,7 +2,7 @@
 
 ## Status
 
-This is a target architecture for incremental work. Patches 001–009 implement read-only host capability reports, validation, privacy-safe export, a reference baseline checker, and runtime candidate evidence. Patch 009 selected no backend or Android guest. Patch 010 adds the runtime adapter contract and fake tests; Patch 011 adds artifact manifest validation; Patch 012 adds an offline acquisition review and confirmation gate; Patch 013 documents storage roots; Patch 014 validates launch request paths and argument tokens without starting a process. Patch 015 adds a simulation-only in-memory lifecycle model; it does not implement process control. Patch 016 validates explicitly selected loopback ADB endpoints only and performs no query. No production runtime adapter, acquisition provider, path manager, installer, UI, Phone Link, or controller layer exists yet. See the relevant decision records under docs/decisions.
+This is a target architecture for incremental work. Patches 001–009 implement read-only host capability reports, validation, privacy-safe export, a reference baseline checker, and runtime candidate evidence. Patch 009 selected no backend or Android guest. Patch 010 adds the runtime adapter contract and fake tests; Patch 011 adds artifact manifest validation; Patch 012 adds an offline acquisition review and confirmation gate; Patch 013 documents storage roots; Patch 014 validates launch request paths and argument tokens without starting a process. Patch 015 adds a simulation-only in-memory lifecycle model; it does not implement process control. Patch 016 validates explicitly selected loopback ADB endpoints only and performs no query. Patch 017 maps known startup failures to safe, stable diagnostic codes without runtime access. No production runtime adapter, acquisition provider, path manager, installer, UI, Phone Link, or controller layer exists yet. See the relevant decision records under docs/decisions.
 
 ## Proposed layers
 
@@ -87,3 +87,7 @@ The in-memory lifecycle model exposes the states `stopped`, `start`, `running`, 
 ## Patch 016 ADB endpoint boundary
 
 The policy accepts only an explicit user selection containing a numeric IPv4 or bracketed IPv6 loopback endpoint and valid port. It rejects hostnames and remote or wildcard addresses without resolving them. The validated endpoint is not contacted in this patch; no ADB process or network discovery exists.
+
+## Patch 017 diagnostic boundary
+
+Startup diagnostics are a pure mapping from stable failure codes to generic messages and next actions. Unknown codes do not reveal their input. No production runtime exists to generate real startup errors yet.

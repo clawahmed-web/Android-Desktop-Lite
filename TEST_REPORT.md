@@ -1,5 +1,22 @@
 # Test report
 
+## Patch 017 — 2026-12-06
+
+Implementation commit `a397c0f7b13f7da1754d228671b813c2ae739e1c` is verified on main; parent `79baf3102131c9fb32f5fe2bd29d3f3df1895d51`; tree `1ba4ce09ddc252826407b146e3e12fdda14f423a`. Remote comparison found exactly five changed paths and all five remote blob hashes matched.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Known diagnostic mappings | PASS | `tests/RuntimeDiagnostics.Tests.ps1` covers runtime selection, invalid configuration, unsafe paths, arguments, access, resources, adapter, and simulated start failures. |
+| Unknown/malformed input | PASS | Unknown well-formed codes return `UNKNOWN_STARTUP_FAILURE`; malformed schemas and extra fields return generic `INVALID_DIAGNOSTIC_INPUT`. |
+| Sensitive data | PASS | Raw exception text, paths, and unrecognized code strings are not echoed into message or next action. |
+| Process/network boundary | PASS | Module source contains no process or network APIs; mapping is a pure lookup. |
+| Regression suite | PASS | All 16 `tests/*.Tests.ps1` scripts passed. |
+| Inventory and manifest CLIs | PASS | `tools/Test-LicenseInventory.ps1` and `tools/Test-RuntimeManifest.ps1 -ManifestPath .\examples\runtime-manifest.example.json` passed. |
+| Roadmap numbering | PASS | 200 unique IDs from 001 through 200. |
+| Android guest POC | NOT RUN | No runtime or process was started. |
+
+The first new-test run found the decision record did not include the exact `nextAction` field name. It was added before the full suite passed.
+
 ## Patch 016 — 2026-12-06
 
 Implementation commit `68872518d64640c13d2358ae4c0f1f9150f7581c` is verified on main; parent `def6b93745640df31ffe7e3b569d978efa118dc6`; tree `1007697874235a388a70f30d2bb68a3ae77ec54b`. Remote comparison found exactly five changed paths and all five remote blob hashes matched.

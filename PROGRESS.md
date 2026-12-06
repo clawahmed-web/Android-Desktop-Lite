@@ -18,8 +18,8 @@
 - Patch 006 implementation commit: 106eb06e7f8b9477679a1fe444d68322c3034599 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/106eb06e7f8b9477679a1fe444d68322c3034599)
 - Patch 012 implementation commit: fe14668b748dec24934f23bf1ddad82f11c4dcbb (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/fe14668b748dec24934f23bf1ddad82f11c4dcbb).
 - Patch 013 implementation commit: 01d4780a5ff5dc72cd944e3709b7461644ff7f50 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/01d4780a5ff5dc72cd944e3709b7461644ff7f50).
-- Current patch: 017 — runtime diagnostic codes.
-- Completed patches: 16 of 200; 184 remain.
+- Current patch: 018 — non-destructive runtime launch/stop spike.
+- Completed patches: 17 of 200; 183 remain.
 - Before Patch 001, the repository contained only AGENTS.md and a title-only README.md; no Android implementation existed.
 - Direct git clone was blocked because this environment could not resolve github.com. Local files are tested in the permitted scratch workspace; GitHub API is used for remote publication and verification.
 - No code from the separate AI project was read or changed.
@@ -209,6 +209,17 @@ Added an offline acquisition review and explicit confirmation gate. The review d
 - All 11 tests/*.Tests.ps1 scripts passed. License inventory, synthetic manifest CLI, and 200 unique roadmap IDs passed.
 - No network request, artifact transfer, install, SDK terms acceptance, or guest launch occurred. A separately trusted digest is documented as a prerequisite for any future real provider, not implemented here.
 
+## Patch 017 — verified
+
+Added a pure startup-diagnostic mapper that converts known failure codes into stable categories, generic user-facing messages, and actionable next steps. Unknown codes map to one safe generic result; malformed inputs and extra properties fail closed without echoing their content.
+
+- Implementation commit: a397c0f7b13f7da1754d228671b813c2ae739e1c (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/a397c0f7b13f7da1754d228671b813c2ae739e1c).
+- Parent: 79baf3102131c9fb32f5fe2bd29d3f3df1895d51; tree: 1ba4ce09ddc252826407b146e3e12fdda14f423a.
+- Remote comparison found exactly five changed paths and all five remote blob hashes matched the tested local files.
+- All 16 `tests/*.Tests.ps1` scripts passed, including known/unknown mappings, actionable guidance, malformed/sensitive inputs, and no-process/no-network source checks.
+- `tools/Test-LicenseInventory.ps1`, synthetic manifest CLI, and 200-ID roadmap check passed.
+- No process, network request, runtime, or Android guest was used. Android guest POC remains NOT RUN.
+
 ## Patch 016 — verified
 
 Added an offline ADB endpoint policy validator. It requires explicit user selection and accepts only numeric IPv4/IPv6 loopback endpoints with valid ports; it rejects remote, wildcard, hostname, malformed, and unselected inputs. It never queries an endpoint or scans the network.
@@ -233,4 +244,4 @@ Added a pure in-memory lifecycle model with explicit start, running, stop-reques
 
 ## Patch 014 — verified
 
-Patch 017 — runtime diagnostic codes. Read latest main and define stable diagnostic codes for startup failures with clear next actions. Keep the mapper pure, use generic messages without raw exception details, and do not start a runtime or process.
+Patch 018 — non-destructive runtime launch/stop spike. First verify that an approved test guest and safe host prerequisites are available. Do not download artifacts or accept terms without explicit user approval. Do not change boot settings. If the approval/runtime gate is unavailable, record NOT RUN and keep acceptance incomplete.

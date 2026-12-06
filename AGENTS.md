@@ -1,7 +1,7 @@
 # Codex handover — Android Desktop Lite
 
 ## Current state
-Repository is public and independent of the AI project. Patches 001–016 are complete and verified on main. Patch 016 ADB policy commit: 68872518d64640c13d2358ae4c0f1f9150f7581c. It validates a selected loopback endpoint only; no ADB process, network query, or Android guest was used.
+Repository is public and independent of the AI project. Patches 001–017 are complete and verified on main. Patch 017 diagnostic mapper commit: a397c0f7b13f7da1754d228671b813c2ae739e1c. It maps failures without starting a process or exposing raw exception data.
 
 ## Approved scope
 Build a lightweight Windows x64 application hosting a genuine Android runtime, like a more flexible BlueStacks, not a mandatory boot OS. Phone-like Android home, lock screen, notifications, quick settings, widgets, settings, recent apps, file manager, Arabic/English, portrait/landscape/tablet/desktop modes. Use a legally available upstream runtime; verify licensing, Windows hypervisor, graphics acceleration, x86/ARM compatibility and performance. No promise of 100% app compatibility. Local-first, no mandatory subscription or cloud.
@@ -25,4 +25,4 @@ Root Mode: manual per-instance switch only, OFF by default, explicit confirmatio
 Read this file and latest main before editing. Preserve existing changes; never reset or force-push. For each patch implement real changes, test, record changed files, commands, test results, known limitations, next steps, and commit references. Keep README.md, PROJECT_SPEC.md, ROADMAP.md, PROGRESS.md, CHANGELOG.md, NEXT_PATCH.md, KNOWN_BUGS.md, ARCHITECTURE.md, TEST_REPORT.md, USER_REQUIREMENTS.md, HANDOVER.md and patches/NNN.md current. One implementation commit per patch, push to GitHub when authorized; if using PR, record branch and PR, do not claim main updated until merged. Verify remote state. Never mark untested functionality as passed. Do not publish secrets, personal data, user APKs, proprietary runtime images or phone pairing credentials. Use GitHub as the cross-laptop source of truth. Do not modify the AI repository.
 
 ## Next patch
-Patch 017 maps startup failures to stable diagnostic codes and human-readable next actions. Keep the mapping pure; do not start a runtime or process. Read NEXT_PATCH.md for acceptance details.
+Patch 018 requires a non-destructive start/stop test on an approved test guest without changing boot settings. Verify that approval and host prerequisites are met first. Do not accept terms or download artifacts without explicit user approval. Read NEXT_PATCH.md for acceptance details.
