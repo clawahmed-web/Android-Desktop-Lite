@@ -1,5 +1,11 @@
 # Changelog
 
+## Patch 016 — ADB discovery policy
+- Added offline validation for explicitly user-selected numeric IPv4/IPv6 loopback endpoints and valid ports.
+- Rejected wildcard, remote, DNS-name, malformed, invalid-port, and unselected inputs with stable codes.
+- All 15 test scripts, license inventory, manifest CLI, and 200-ID roadmap check passed.
+- Implementation commit 68872518d64640c13d2358ae4c0f1f9150f7581c is verified on main; five changed file blobs matched. No endpoint was queried and no network scan occurred.
+
 ## Patch 015 — runtime lifecycle model
 - Added an in-memory lifecycle model for start, running, stop-requested, stopped, and failed states, including explicit simulated outcomes and failure recovery.
 - Repeated and invalid transitions preserve state; separate case-sensitive instance IDs remain isolated.

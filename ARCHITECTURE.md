@@ -2,7 +2,7 @@
 
 ## Status
 
-This is a target architecture for incremental work. Patches 001–009 implement read-only host capability reports, validation, privacy-safe export, a reference baseline checker, and runtime candidate evidence. Patch 009 selected no backend or Android guest. Patch 010 adds the runtime adapter contract and fake tests; Patch 011 adds artifact manifest validation; Patch 012 adds an offline acquisition review and confirmation gate; Patch 013 documents storage roots; Patch 014 validates launch request paths and argument tokens without starting a process. Patch 015 adds a simulation-only in-memory lifecycle model; it does not implement process control. No production runtime adapter, acquisition provider, path manager, installer, UI, Phone Link, or controller layer exists yet. See the relevant decision records under docs/decisions.
+This is a target architecture for incremental work. Patches 001–009 implement read-only host capability reports, validation, privacy-safe export, a reference baseline checker, and runtime candidate evidence. Patch 009 selected no backend or Android guest. Patch 010 adds the runtime adapter contract and fake tests; Patch 011 adds artifact manifest validation; Patch 012 adds an offline acquisition review and confirmation gate; Patch 013 documents storage roots; Patch 014 validates launch request paths and argument tokens without starting a process. Patch 015 adds a simulation-only in-memory lifecycle model; it does not implement process control. Patch 016 validates explicitly selected loopback ADB endpoints only and performs no query. No production runtime adapter, acquisition provider, path manager, installer, UI, Phone Link, or controller layer exists yet. See the relevant decision records under docs/decisions.
 
 ## Proposed layers
 
@@ -83,3 +83,7 @@ RuntimeArguments validates a versioned request, local canonical path containment
 ## Patch 015 lifecycle boundary
 
 The in-memory lifecycle model exposes the states `stopped`, `start`, `running`, `stop-requested`, and `failed`. Simulated failure outcomes move state to `failed`; only explicit reset returns it to `stopped`. Every result is marked simulation-only. No process handle, persistence, network, or guest implementation exists.
+
+## Patch 016 ADB endpoint boundary
+
+The policy accepts only an explicit user selection containing a numeric IPv4 or bracketed IPv6 loopback endpoint and valid port. It rejects hostnames and remote or wildcard addresses without resolving them. The validated endpoint is not contacted in this patch; no ADB process or network discovery exists.

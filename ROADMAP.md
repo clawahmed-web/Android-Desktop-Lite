@@ -19,7 +19,7 @@ Each patch is a separately reviewed change with its own tests, documentation, an
 - 013 — Guest storage layout design. Acceptance: paths for system, user data, cache, and backups are separate and documented. Status: complete on main in 01d4780; design only; see docs/decisions/storage-layout.md.
 - 014 — Runtime launch argument validation. Acceptance: invalid paths and unsupported arguments fail before any process starts. Status: complete on main in e84c8b4; pure validation only; see docs/decisions/runtime-launch-validation.md.
 - 015 — Process lifecycle model. Acceptance: start, running, stop-requested, stopped, and failed transitions are unit tested. Status: complete on main in 642d8c3; simulation-only, no real process started.
-- 016 — ADB discovery policy. Acceptance: only a user-selected local guest endpoint is queried; no network scan occurs.
+- 016 — ADB discovery policy. Acceptance: only a user-selected local guest endpoint is queried; no network scan occurs. Status: complete on main in 6887251; policy validation only, no endpoint contacted.
 - 017 — Runtime diagnostic codes. Acceptance: startup failures map to stable codes with a human-readable next action.
 - 018 — Non-destructive runtime launch/stop spike. Acceptance: approved test guest starts and stops without altering boot settings.
 - 019 — Baseline performance measurement method. Acceptance: cold boot, warm boot, idle CPU/RAM, and frame timing have repeatable definitions.

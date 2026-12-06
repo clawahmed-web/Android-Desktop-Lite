@@ -18,8 +18,8 @@
 - Patch 006 implementation commit: 106eb06e7f8b9477679a1fe444d68322c3034599 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/106eb06e7f8b9477679a1fe444d68322c3034599)
 - Patch 012 implementation commit: fe14668b748dec24934f23bf1ddad82f11c4dcbb (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/fe14668b748dec24934f23bf1ddad82f11c4dcbb).
 - Patch 013 implementation commit: 01d4780a5ff5dc72cd944e3709b7461644ff7f50 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/01d4780a5ff5dc72cd944e3709b7461644ff7f50).
-- Current patch: 016 — ADB discovery policy.
-- Completed patches: 15 of 200; 185 remain.
+- Current patch: 017 — runtime diagnostic codes.
+- Completed patches: 16 of 200; 184 remain.
 - Before Patch 001, the repository contained only AGENTS.md and a title-only README.md; no Android implementation existed.
 - Direct git clone was blocked because this environment could not resolve github.com. Local files are tested in the permitted scratch workspace; GitHub API is used for remote publication and verification.
 - No code from the separate AI project was read or changed.
@@ -209,6 +209,17 @@ Added an offline acquisition review and explicit confirmation gate. The review d
 - All 11 tests/*.Tests.ps1 scripts passed. License inventory, synthetic manifest CLI, and 200 unique roadmap IDs passed.
 - No network request, artifact transfer, install, SDK terms acceptance, or guest launch occurred. A separately trusted digest is documented as a prerequisite for any future real provider, not implemented here.
 
+## Patch 016 — verified
+
+Added an offline ADB endpoint policy validator. It requires explicit user selection and accepts only numeric IPv4/IPv6 loopback endpoints with valid ports; it rejects remote, wildcard, hostname, malformed, and unselected inputs. It never queries an endpoint or scans the network.
+
+- Implementation commit: 68872518d64640c13d2358ae4c0f1f9150f7581c (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/68872518d64640c13d2358ae4c0f1f9150f7581c).
+- Parent: def6b93745640df31ffe7e3b569d978efa118dc6; tree: 1007697874235a388a70f30d2bb68a3ae77ec54b.
+- Remote comparison found exactly five changed paths and all five remote blob hashes matched the tested local files.
+- All 15 `tests/*.Tests.ps1` scripts passed, including `tests/AdbDiscovery.Tests.ps1` for IPv4/IPv6 loopback, selection, normalization, wildcard/remote/DNS/port rejection, and no-query results.
+- `tools/Test-LicenseInventory.ps1`, synthetic manifest CLI, and 200-ID roadmap check passed.
+- No DNS lookup, endpoint query, process launch, ADB command, network scan, or Android guest was used. Android guest POC remains NOT RUN.
+
 ## Patch 015 — verified
 
 Added a pure in-memory lifecycle model with explicit start, running, stop-requested, stopped, and failed states. Start and stop outcomes are injected as simulation inputs; every result is marked simulation-only and says no process started or stopped.
@@ -222,4 +233,4 @@ Added a pure in-memory lifecycle model with explicit start, running, stop-reques
 
 ## Patch 014 — verified
 
-Patch 016 — ADB discovery policy. Read latest main and define how the user selects a local guest endpoint. Query only an explicitly selected loopback endpoint; do not scan the host or network. Keep policy tests offline and do not start a process.
+Patch 017 — runtime diagnostic codes. Read latest main and define stable diagnostic codes for startup failures with clear next actions. Keep the mapper pure, use generic messages without raw exception details, and do not start a runtime or process.

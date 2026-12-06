@@ -1,5 +1,21 @@
 # Test report
 
+## Patch 016 — 2026-12-06
+
+Implementation commit `68872518d64640c13d2358ae4c0f1f9150f7581c` is verified on main; parent `def6b93745640df31ffe7e3b569d978efa118dc6`; tree `1007697874235a388a70f30d2bb68a3ae77ec54b`. Remote comparison found exactly five changed paths and all five remote blob hashes matched.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Endpoint selection policy | PASS | `tests/AdbDiscovery.Tests.ps1` covers explicitly selected IPv4/IPv6 loopback literals, normalized ports, and missing selection. |
+| Rejected endpoints | PASS | Wildcards, remote/non-loopback addresses, DNS names, malformed syntax, unsupported schema, unknown fields, and invalid ports return stable codes. |
+| Network/process boundary | PASS | Result fields keep `queryPerformed=false` and `networkAccessed=false`; source scan found no ADB process, socket, or network APIs. |
+| Regression suite | PASS | All 15 `tests/*.Tests.ps1` scripts passed. |
+| Inventory and manifest CLIs | PASS | `tools/Test-LicenseInventory.ps1` and `tools/Test-RuntimeManifest.ps1 -ManifestPath .\examples\runtime-manifest.example.json` passed. |
+| Roadmap numbering | PASS | 200 unique IDs from 001 through 200. |
+| Android guest POC | NOT RUN | No endpoint was contacted; no runtime or process was started. |
+
+Early runs caught a case-sensitive contract wording check, an invalid test fixture property assignment, and a static scan false positive from an address-family enum type. The documentation, fixture, and enum comparison were corrected before the full suite passed.
+
 ## Patch 015 — 2026-12-06
 
 Implementation commit `642d8c3b7912fc1cc04e583afb4958e8d5d729b0` is verified on main; parent `2ae9bdf6ccad2dd779895a512eb1553477ca5796`; tree `5dd54e6f70573a028b8222c54e204e0496422425`. Remote comparison found exactly five changed paths and all five remote blob hashes matched.
