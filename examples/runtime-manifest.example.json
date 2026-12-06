@@ -1,0 +1,33 @@
+{
+  "formatVersion": 1,
+  "manifestId": "example-synthetic-runtime",
+  "components": [
+    {
+      "id": "example-android-guest",
+      "name": "Synthetic Android guest example — do not download",
+      "componentType": "guest",
+      "version": "0.0.0-example",
+      "architecture": "x86_64",
+      "sourceUrl": "https://example.invalid/source",
+      "downloadUrl": "https://example.invalid/not-a-real-artifact",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "licenseId": "EXAMPLE-NOT-A-LICENSE",
+      "licenseUrl": "https://example.invalid/license",
+      "exampleOnly": true,
+      "requiresComponentIds": ["example-backend"]
+    },
+    {
+      "id": "example-backend",
+      "name": "Synthetic virtualization backend example — do not download",
+      "componentType": "backend",
+      "version": "0.0.0-example",
+      "architecture": "x86_64",
+      "sourceUrl": "https://example.invalid/backend-source",
+      "downloadUrl": "https://example.invalid/not-a-real-backend",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "licenseId": "EXAMPLE-NOT-A-LICENSE",
+      "licenseUrl": "https://example.invalid/backend-license",
+      "exampleOnly": true
+    }
+  ]
+}

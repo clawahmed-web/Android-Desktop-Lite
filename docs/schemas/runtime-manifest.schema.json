@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/clawahmed-web/Android-Desktop-Lite/blob/main/docs/schemas/runtime-manifest.schema.json",
+  "title": "Android Desktop Lite runtime artifact manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formatVersion",
+    "manifestId",
+    "components"
+  ],
+  "properties": {
+    "formatVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "manifestId": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "contains": {
+        "type": "object",
+        "properties": {
+          "componentType": {
+            "const": "guest"
+          }
+        },
+        "required": [
+          "componentType"
+        ]
+      },
+      "items": {
+        "$ref": "#/$defs/component"
+      }
+    }
+  },
+  "$defs": {
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "componentType",
+        "version",
+        "architecture",
+        "sourceUrl",
+        "downloadUrl",
+        "sha256",
+        "licenseId",
+        "licenseUrl",
+        "exampleOnly"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "componentType": {
+          "type": "string",
+          "enum": [
+            "guest",
+            "backend"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "not": {
+            "pattern": "^(?:[Ll]atest|[Uu]nknown|[Nn]ot pinned)$"
+          }
+        },
+        "architecture": {
+          "type": "string",
+          "enum": [
+            "x86",
+            "x86_64",
+            "arm64",
+            "universal"
+          ]
+        },
+        "sourceUrl": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://\\S+$"
+        },
+        "downloadUrl": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://\\S+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[A-Fa-f0-9]{64}$"
+        },
+        "licenseId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "licenseUrl": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://\\S+$"
+        },
+        "exampleOnly": {
+          "type": "boolean"
+        },
+        "requiresComponentIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "exampleOnly": {
+                "const": true
+              }
+            },
+            "required": [
+              "exampleOnly"
+            ]
+          },
+          "then": {
+            "properties": {
+              "sha256": {
+                "pattern": "^0{64}$"
+              },
+              "sourceUrl": {
+                "pattern": "^https://[^/]*\\.invalid(?:/|$)"
+              },
+              "downloadUrl": {
+                "pattern": "^https://[^/]*\\.invalid(?:/|$)"
+              },
+              "licenseUrl": {
+                "pattern": "^https://[^/]*\\.invalid(?:/|$)"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "exampleOnly": {
+                "const": false
+              }
+            },
+            "required": [
+              "exampleOnly"
+            ]
+          },
+          "then": {
+            "properties": {
+              "sha256": {
+                "not": {
+                  "pattern": "^0{64}$"
+                }
+              },
+              "sourceUrl": {
+                "not": {
+                  "pattern": "^https://[^/]*\\.invalid(?:/|$)"
+                }
+              },
+              "downloadUrl": {
+                "not": {
+                  "pattern": "^https://[^/]*\\.invalid(?:/|$)"
+                }
+              },
+              "licenseUrl": {
+                "not": {
+                  "pattern": "^https://[^/]*\\.invalid(?:/|$)"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
