@@ -4,7 +4,7 @@ A Windows x64 desktop host for a genuine Android guest runtime.
 
 ## Current status
 
-Patches 001–016 are verified on GitHub main. Patch 016 implementation commit: 68872518d64640c13d2358ae4c0f1f9150f7581c. Its ADB endpoint policy accepts only explicit loopback IP selections and performs no query or network access. Android guest proof of concept remains NOT RUN.
+Patches 001–016 are verified on GitHub main. Patch 017 passes the complete local test suite; GitHub publication is pending. Its pure diagnostic mapper returns stable codes and safe next steps without starting a process. Android guest proof of concept remains NOT RUN.
 
 The requirements and limits are in PROJECT_SPEC.md and USER_REQUIREMENTS.md. The implementation plan is in ROADMAP.md. Verified patch state and next task are in PROGRESS.md and NEXT_PATCH.md.
 
@@ -63,6 +63,7 @@ pwsh -NoProfile -File tests/StorageLayout.Tests.ps1
 pwsh -NoProfile -File tests/RuntimeArguments.Tests.ps1
 pwsh -NoProfile -File tests/RuntimeLifecycle.Tests.ps1
 pwsh -NoProfile -File tests/AdbDiscovery.Tests.ps1
+pwsh -NoProfile -File tests/RuntimeDiagnostics.Tests.ps1
 pwsh -NoProfile -File tools/Test-LicenseInventory.ps1
 pwsh -NoProfile -File tools/Test-RuntimeManifest.ps1 -ManifestPath .\examples\runtime-manifest.example.json
 ~~~
