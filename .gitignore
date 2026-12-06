@@ -1,3 +1,4 @@
 /host-capabilities.json
 /tests/.artifact-hash-fixture-*.tmp
 /tests/.artifact-hash-cli-*.tmp
+/tests/.safe-diagnostic-*.json

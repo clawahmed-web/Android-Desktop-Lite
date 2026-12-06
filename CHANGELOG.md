@@ -1,5 +1,12 @@
 # Changelog
 
+## Patch 006 — Safe diagnostic report
+- Added an explicit field allowlist and versioned report schema.
+- Converted tool paths to detected flags, omitted raw limitations and unknown source properties, and redacted unsafe labels.
+- Added CLI guards against network paths and input overwrite plus sensitive redaction fixtures.
+
+
+
 ## Patch 005 — Versioned capability reports
 - Added the version 1 host report schema and a local validator.
 - Unknown capabilities remain null and require field-specific limitations; confirmed false values stay false.

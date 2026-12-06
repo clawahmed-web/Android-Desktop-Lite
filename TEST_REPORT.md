@@ -1,4 +1,15 @@
 # Test report
+
+## Patch 006 — 2026-12-06
+
+| Check | Result | Evidence |
+|---|---|---|
+| Safe report unit tests | PASS | pwsh -NoLogo -NoProfile -File tests/SafeDiagnosticReport.Tests.ps1; exact allowlist, unknown fields, safe JSON, and redaction cases passed. |
+| Sensitive values | PASS | Fixture user names, credentials, APK contents, and full personal paths do not appear in output. |
+| CLI file handling | PASS | Local output succeeded; input overwrite and UNC input were rejected with exit 2; source hash remained unchanged. |
+| Actual host report conversion | PASS | Existing host report converted to safe JSON with no filesystem path markers. |
+| Android guest proof of concept | NOT RUN | No runtime image was installed or launched; virtualization remains unknown. |
+
 ## Patch 005 — 2026-12-06
 
 Commit 92142d2b31eccbd7439f4987b6998e39608fea39 is verified on main; remote tree b508df87981d7daed1979795a681b5c89cd4a31b contains exactly the 14 documented changed files.

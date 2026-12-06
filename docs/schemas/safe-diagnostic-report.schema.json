@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/clawahmed-web/Android-Desktop-Lite/blob/main/docs/schemas/safe-diagnostic-report.schema.json",
+  "title": "Android Desktop Lite safe diagnostic report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["reportVersion", "sourceSchemaVersion", "createdAtUtc", "host", "unknownFields"],
+  "properties": {
+    "reportVersion": { "const": 1 },
+    "sourceSchemaVersion": { "const": 1 },
+    "createdAtUtc": { "type": "string", "format": "date-time" },
+    "host": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operatingSystem", "windowsBuild", "osArchitecture", "cpu", "physicalMemoryBytes", "virtualization", "gpuAdapters", "androidTools"],
+      "properties": {
+        "operatingSystem": { "type": ["string", "null"], "minLength": 1 },
+        "windowsBuild": { "type": ["integer", "null"], "minimum": 0 },
+        "osArchitecture": { "type": ["string", "null"], "minLength": 1 },
+        "cpu": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["model", "logicalProcessorCount"],
+          "properties": {
+            "model": { "type": ["string", "null"], "minLength": 1 },
+            "logicalProcessorCount": { "type": ["integer", "null"], "minimum": 1 }
+          }
+        },
+        "physicalMemoryBytes": { "type": ["integer", "null"], "minimum": 1 },
+        "virtualization": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["firmwareEnabled", "hypervisorPresent", "windowsHypervisorPlatformState"],
+          "properties": {
+            "firmwareEnabled": { "type": ["boolean", "null"] },
+            "hypervisorPresent": { "type": ["boolean", "null"] },
+            "windowsHypervisorPlatformState": { "type": ["string", "null"], "minLength": 1 }
+          }
+        },
+        "gpuAdapters": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "driverVersion", "adapterRamBytes"],
+            "properties": {
+              "name": { "type": ["string", "null"], "minLength": 1 },
+              "driverVersion": { "type": ["string", "null"], "minLength": 1 },
+              "adapterRamBytes": { "type": ["integer", "null"], "minimum": 0 }
+            }
+          }
+        },
+        "androidTools": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["adbDetected", "emulatorDetected", "sdkmanagerDetected", "avdmanagerDetected"],
+          "properties": {
+            "adbDetected": { "type": ["boolean", "null"] },
+            "emulatorDetected": { "type": ["boolean", "null"] },
+            "sdkmanagerDetected": { "type": ["boolean", "null"] },
+            "avdmanagerDetected": { "type": ["boolean", "null"] }
+          }
+        }
+      }
+    },
+    "unknownFields": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^host\\.(operatingSystem|windowsBuild|osArchitecture|cpu\\.(model|logicalProcessorCount)|physicalMemoryBytes|virtualization\\.(firmwareEnabled|hypervisorPresent|windowsHypervisorPlatformState)|gpuAdapters(\\[[0-9]+\\]\\.(name|driverVersion|adapterRamBytes))?|androidTools\\.(adb|emulator|sdkmanager|avdmanager))$"
+      }
+    }
+  }
+}

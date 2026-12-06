@@ -28,12 +28,13 @@ https://github.com/clawahmed-web/Android-Desktop-Lite/commit/085f4587b2fecb31360
 
 Patch 005 implementation commit: 92142d2b31eccbd7439f4987b6998e39608fea39
 URL: https://github.com/clawahmed-web/Android-Desktop-Lite/commit/92142d2b31eccbd7439f4987b6998e39608fea39
+Latest main before Patch 006: aa2f2a6f9fa043d9f061d0fc28f65ab882d9f53a
 
 ## Current patch
-Patch 006 is ready. First inspect the latest main head, then add privacy-safe diagnostic export and redaction tests.
+Patch 006 is implemented and locally verified; publish it after checking the current main head.
 
 ## Runtime status
 No Android guest is selected, downloaded, or launched. Hypervisor and GPU state are unknown in this environment. Do not accept SDK terms, enable Windows features, or install runtime software on the user's behalf.
 
 ## Next patch
-Patch 006 adds privacy-safe diagnostic export and redaction tests. Do not publish personal paths or sensitive data.
+Patch 007 adds a Windows host baseline checker. Start by checking Patch 006 verification and the latest main head.
