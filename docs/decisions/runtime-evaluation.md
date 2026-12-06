@@ -35,3 +35,9 @@ Before runtime integration, pin the backend and guest image, review the selected
 - [QEMU Windows Hypervisor Platform](https://www.qemu.org/docs/master/system/whpx.html)
 - [QEMU downloads](https://www.qemu.org/download/)
 - [QEMU license](https://www.qemu.org/docs/master/about/license.html)
+
+## Patch 018 preflight — 2026-12-06
+
+No guest/runtime was selected or approved for the start/stop spike. A read-only check in the current task execution environment found adb, emulator, sdkmanager, and avdmanager absent from PATH and the checked configured/default Android SDK locations. These results describe only this task environment and do not prove whether the intended Windows host has the tools. Firmware virtualization and WHPX remain unknown/unavailable in the managed-environment evidence.
+
+The guest POC is NOT RUN: no start/readiness/stop/timeout/cleanup checks were attempted. No SDK terms were accepted, no runtime artifact was downloaded or installed, and no boot setting changed. Patch 018 acceptance remains incomplete. A Cloud task can continue repository work while the PC is off, but it does not establish the intended Windows host's state or replace that host-specific POC.

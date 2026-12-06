@@ -230,3 +230,15 @@ Commit `4799dd1b31974f2e35ab70d1db1dd9a0d73f2151` verified on `main`; remote tre
 | Runtime boot | NOT RUN | No guest image or Android SDK tools are installed. |
 
 Unknown host capabilities remain null and include limitation messages. No system settings were changed and no telemetry was sent.
+
+## Patch 018 preflight — 2026-12-06; acceptance NOT RUN
+
+| Check | Result | Evidence |
+|---|---|---|
+| Android tooling presence in current task environment | NOT FOUND | adb, emulator, sdkmanager, and avdmanager were absent from PATH and the checked configured/default SDK locations. This does not establish the intended Windows host state. |
+| Guest selected and approved | BLOCKED | No candidate was selected; existing license and redistribution reviews remain unresolved. |
+| Host virtualization readiness | UNKNOWN | Managed-environment firmware/hypervisor queries remain unavailable and WHPX access is denied; no conclusion about the intended host. |
+| Guest start, readiness, stop, timeout, cleanup | NOT RUN | No Android guest was launched. |
+| SDK terms, artifact download/install, boot settings | NOT PERFORMED | No terms were accepted, no artifact was downloaded or installed, and no boot settings were changed. |
+
+Patch 018 acceptance is incomplete. Keep 17/200 complete and 183 remaining; do not advance to Patch 019 until the acceptance criteria pass or the user changes the roadmap order.

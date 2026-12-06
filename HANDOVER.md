@@ -7,8 +7,9 @@ https://github.com/clawahmed-web/Android-Desktop-Lite
 Use branch main. Start by reading AGENTS.md, PROGRESS.md, NEXT_PATCH.md, and the latest GitHub commit. Do not continue from a stale local copy.
 ## Continue when this PC is off
 
-To keep work running after this PC is shut down, start a separate Work task in a Cloud environment connected to this GitHub repository. Cloud tasks run remotely and can be followed from web or mobile. A local task cannot switch to Cloud mid-turn. Finish or push the current patch first, then start the Cloud task from latest `main` and tell it to read `AGENTS.md`, `PROGRESS.md`, and `NEXT_PATCH.md` before continuing.
+Start a separate Work task in Cloud; this local task cannot switch execution to Cloud mid-turn. The available Default environment is ready, but this session reports no repository attached. In a new Cloud task, choose Work in → Cloud → Default environment, connect GitHub and give Codex access to `clawahmed-web/Android-Desktop-Lite`; if repository access is not offered there, create a reusable Cloud environment, select this repository, publish it, and start the task from that environment. Official instructions: [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments) and [Get started with Work](https://learn.chatgpt.com/docs/get-started-with-work).
 
+Ask the Cloud task to read `AGENTS.md` in full, then `PROGRESS.md`, `NEXT_PATCH.md`, and the latest commit on `main`. Continue only in this Android Desktop Lite repository. Cloud can continue repository work while this PC is off; it does not establish this Windows host's virtualization state or satisfy Patch 018's real guest start/stop test by itself. Patch 018 is currently NOT RUN and acceptance is incomplete. Do not move to Patch 019 until it passes or the user explicitly changes the roadmap order.
 ## Verified patches
 Patch 001:
 144dc0255d5473fb773f405822254849e2aeaece
@@ -45,12 +46,11 @@ URL: https://github.com/clawahmed-web/Android-Desktop-Lite/commit/531c8e9616b5f7
 Verified implementation tree: 50c082a41980fa5cc3acecd187a24e834c930132
 
 ## Current patch
-Patches 001–017 are complete and verified on main. Patch 017 implementation commit: a397c0f7b13f7da1754d228671b813c2ae739e1c (parent 79baf3102131c9fb32f5fe2bd29d3f3df1895d51). Its pure mapper returns safe startup codes and next actions; no runtime or process was started.
+Patches 001–017 are complete and verified on main. Patch 017 implementation commit: a397c0f7b13f7da1754d228671b813c2ae739e1c. Current patch: 018, preflight reviewed; guest proof of concept NOT RUN. There are 17 completed patches and 183 remaining.
 
-The managed environment still reports QUERY_FAILED for firmware virtualization and hypervisor presence and ACCESS_DENIED for the Windows Hypervisor Platform query. This describes the managed environment only.
-
+Preflight evidence is limited to this task execution environment: adb, emulator, sdkmanager, and avdmanager were not found on PATH or in the checked standard SDK locations. This does not establish the state of the intended Windows host. No guest is selected/approved, no terms were accepted, and no boot settings changed.
 ## Runtime status
 All four inventory entries remain unapproved for redistribution. QEMU is a backend only and requires a separate Android guest. No runtime or image was downloaded, installed, or launched.
 
 ## Next patch
-Patch 018 requires a safe, non-destructive start/stop test on an approved guest without changing boot settings. Verify runtime approval and host prerequisites first; see NEXT_PATCH.md.
+Patch 018 is not complete. No approved guest is selected; test-host virtualization is unverified and all guest lifecycle checks are NOT RUN. See NEXT_PATCH.md and patches/018.md. Do not claim acceptance or advance to Patch 019 yet.

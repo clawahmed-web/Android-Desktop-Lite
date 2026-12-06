@@ -1,5 +1,11 @@
 # Changelog
 
+## Patch 018 — preflight checkpoint (incomplete)
+- Recorded that the approved-guest start/stop proof of concept is NOT RUN.
+- No guest/runtime is selected; license/redistribution approval and intended-host virtualization remain unresolved.
+- No code or host settings changed; no terms accepted and no artifact downloaded or installed.
+- Patch count remains 17 of 200 complete; 183 remain. This checkpoint does not mark Patch 018 complete.
+
 ## Patch 017 — runtime diagnostic codes
 - Added a pure mapper from known startup failure codes to stable diagnostic categories and human-readable next actions.
 - Unknown codes return one generic result; malformed requests and extra properties fail safely without echoing input.

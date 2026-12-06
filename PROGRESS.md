@@ -244,4 +244,15 @@ Added a pure in-memory lifecycle model with explicit start, running, stop-reques
 
 ## Patch 014 — verified
 
-Patch 018 — non-destructive runtime launch/stop spike. First verify that an approved test guest and safe host prerequisites are available. Do not download artifacts or accept terms without explicit user approval. Do not change boot settings. If the approval/runtime gate is unavailable, record NOT RUN and keep acceptance incomplete.
+Added launch-argument validation for the runtime boundary. Invalid paths and unsupported arguments are rejected before a process can start.
+
+- Implementation commit: e84c8b4c09f0073c978f6e341a809ebc6e147d35.
+- Documentation follow-up: 2ae9bdf6ccad2dd779895a512eb1553477ca5796.
+- All 13 test scripts, the inventory and manifest checks, and the 200-ID roadmap check passed.
+- No Android guest was launched.
+
+## Patch 018 — preflight reviewed; acceptance NOT RUN
+
+On 2026-12-06, a read-only tool-presence check in this task execution environment found adb, emulator, sdkmanager, and avdmanager absent from PATH and the checked Android SDK locations. This is limited evidence about the task environment, not a conclusion about the intended Windows host. No guest/runtime is selected or approved; candidate license and redistribution reviews remain unresolved, and managed-environment virtualization evidence is unknown/unavailable.
+
+Guest start/readiness/stop/timeout/cleanup checks: NOT RUN. No terms were accepted, no artifact downloaded or installed, and no boot settings changed. Patch 018 is incomplete; 17 of 200 patches are complete and 183 remain. Do not advance to Patch 019 until acceptance passes or the user changes the roadmap order.
