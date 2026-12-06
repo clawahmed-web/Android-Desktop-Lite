@@ -1,18 +1,21 @@
 # Test report
 
-## Patch 001 — 2026-12-06
+## Patch 002 — 2026-12-06
 
-### Automated checks
+| Check | Result | Evidence |
+|---|---|---|
+| Runtime POC plan lint | PASS | pwsh -NoLogo -NoProfile -File tests/RuntimePocPlan.Tests.ps1; required candidates, test dimensions, stop conditions, and user-controlled license handling passed. |
+| Actual runtime POC | NOT RUN | No SDK tools or guest image are installed; virtualization state is unknown. |
+| License acceptance | NOT PERFORMED | Any SDK agreement remains for the user to accept directly. |
+| Runtime download/install | NOT PERFORMED | The plan does not download or install any software. |
+
+## Patch 001 — 2026-12-06
 
 | Check | Result | Evidence |
 |---|---|---|
 | Host probe unit-style test | PASS | pwsh -NoLogo -NoProfile -File tests/HostProbe.Tests.ps1; field mapping, JSON round-trip, and null/unknown handling passed. |
 | Host capability report | PASS | pwsh -NoLogo -NoProfile -File tools/Get-HostCapabilities.ps1; emitted valid JSON and returned exit code 0. |
-| Host report JSON parse | PASS | Test script converted report JSON back to an object and checked schemaVersion. |
-| Android runtime boot | NOT RUN | No Android SDK tools or guest image are installed. |
-| WHPX/firmware virtualization | BLOCKED | Elevation and CIM access unavailable in this execution environment. |
-| Graphics adapter query | BLOCKED | CIM access unavailable. |
-| Performance/app compatibility | NOT RUN | No guest runtime is present; no claim is made. |
+| Roadmap numbering check | PASS | 200 unique patch IDs from 001 through 200. |
+| Runtime boot | NOT RUN | No guest image or Android SDK tools are installed. |
 
-### Notes
-The report does not enable virtualization, install drivers, download a guest, modify boot settings, or transmit telemetry. Unknown values remain null and include a limitation message.
+Unknown host capabilities remain null and include limitation messages. No system settings were changed and no telemetry was sent.

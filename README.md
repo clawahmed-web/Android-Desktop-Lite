@@ -4,9 +4,9 @@ A Windows x64 desktop host for a genuine Android guest runtime.
 
 ## Current status
 
-Patch 001 adds a read-only host capability report, tests, project documentation, and a runtime feasibility review. The repository does not yet contain or launch an Android guest. The runtime choice is deliberately open pending a reproducible proof of concept and a component-by-component license review.
+Patch 001 is complete: it added a read-only Windows host capability report, tests, project documents, a runtime feasibility review, and the explicit 200-patch roadmap. Patch 002 adds a reproducible runtime proof-of-concept plan and a documentation check. The repository still does not contain or launch an Android guest. The runtime choice remains open pending a real, licensed, reproducible proof of concept.
 
-The product requirements and implementation limits are in PROJECT_SPEC.md and USER_REQUIREMENTS.md. The 200-patch plan is in ROADMAP.md. Current verified work and the next task are in PROGRESS.md and NEXT_PATCH.md.
+The requirements and limits are in PROJECT_SPEC.md and USER_REQUIREMENTS.md. The implementation plan is in ROADMAP.md. Verified patch state and next task are in PROGRESS.md and NEXT_PATCH.md.
 
 ## Planned product
 
@@ -41,6 +41,7 @@ pwsh -NoProfile -File tools/Get-HostCapabilities.ps1 -OutputPath .\host-capabili
 
 ~~~powershell
 pwsh -NoProfile -File tests/HostProbe.Tests.ps1
+pwsh -NoProfile -File tests/RuntimePocPlan.Tests.ps1
 ~~~
 
 ## Safety and scope

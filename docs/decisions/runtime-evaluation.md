@@ -23,7 +23,7 @@
 
 ## Decision and next gate
 
-Keep the runtime behind an adapter and do not download, install, or bundle an image automatically. Patch 002 should prepare a reproducible user-controlled Android Emulator reference test and a Bliss/Android-x86 guest test plan. The user must accept any SDK terms directly; the project must not accept on their behalf. Record image checksum, source, license files, guest boot, acceleration, ADB, orientation, input, networking, and persistence results. If no legal and maintainable runtime passes, stop runtime integration and report the blocker instead of advertising an emulator.
+Keep the runtime behind an adapter and do not download, install, or bundle an image automatically. Patch 002 prepared a reproducible user-controlled Android Emulator reference test and a Bliss/Android-x86 guest test plan; the actual guest proof of concept remains NOT RUN because no SDK or image is installed and host virtualization state is unknown. The user must accept any SDK terms directly; the project must not accept on their behalf. Record image checksum, source, license files, guest boot, acceleration, ADB, orientation, input, networking, and data persistence results. Patch 003 adds the component license inventory. Do not begin runtime integration until a legal, maintained candidate passes a real host proof of concept; otherwise record the blocker.
 
 ## Primary sources
 
