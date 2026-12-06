@@ -2,6 +2,8 @@
 
 ## Patch 004 — 2026-12-06
 
+Commit `4799dd1b31974f2e35ab70d1db1dd9a0d73f2151` verified on `main`; remote tree `36e434912519a129d182b7dc373f904493f811fb` contains the 14 documented changed files.
+
 | Check | Result | Evidence |
 |---|---|---|
 | Artifact hash unit-style tests | PASS | pwsh -NoLogo -NoProfile -File tests/ArtifactHash.Tests.ps1; match, mismatch, missing file, invalid digest, and no-modification checks passed. |

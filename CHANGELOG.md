@@ -5,6 +5,7 @@
 - Added tests proving case-insensitive digest matching and that the artifact is not modified.
 - Added ignore rules for temporary test fixtures and local host reports.
 - The verifier does not download or establish the trustworthiness or licensing of an artifact.
+- Commit `4799dd1b31974f2e35ab70d1db1dd9a0d73f2151` is verified on `main`.
 
 ## Patch 003 — Runtime component license inventory
 - Added a JSON schema and inventory for Android Emulator, Bliss OS, Android-x86, and QEMU.

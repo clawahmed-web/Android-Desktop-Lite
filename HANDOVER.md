@@ -20,7 +20,7 @@ Patch 003:
 https://github.com/clawahmed-web/Android-Desktop-Lite/commit/800edaabbb5d737605cda2c788f001c7d2feeb5e
 
 ## Current patch
-Patch 004 adds a local-only SHA-256 artifact verifier and tests. Local checks pass; its commit is not yet on main.
+Patch 004 is complete and remotely verified on main. Commit: 4799dd1b31974f2e35ab70d1db1dd9a0d73f2151. Local checks and exact changed files are in PROGRESS.md.
 
 ## Runtime status
 No Android guest is selected, downloaded, or launched. Hypervisor and GPU state are unknown in this environment. Do not accept SDK terms, enable Windows features, or install runtime software on the user's behalf.

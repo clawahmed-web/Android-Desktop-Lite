@@ -10,8 +10,8 @@
 - Patch 002 URL: https://github.com/clawahmed-web/Android-Desktop-Lite/commit/2a37d0f48b6a06f75b7ac3b55c8b3952c0ca9f3c
 - Patch 003 commit: 800edaabbb5d737605cda2c788f001c7d2feeb5e
 - Patch 003 URL: https://github.com/clawahmed-web/Android-Desktop-Lite/commit/800edaabbb5d737605cda2c788f001c7d2feeb5e
-- Current patch: 004 — implementation and tests pass locally; GitHub publication is pending.
-- Completed patches: 3 of 200. Do not count Patch 004 complete until its commit and remote tree are verified.
+- Current patch: 005 — ready to start; Patch 004 is remotely verified.
+- Completed patches: 4 of 200; 196 remain.
 - Before Patch 001, the repository contained only AGENTS.md and a title-only README.md; no Android implementation existed.
 - Direct git clone was blocked because this environment could not resolve github.com. Local files are tested in the permitted scratch workspace; GitHub API is used for remote publication and verification.
 - No code from the separate AI project was read or changed.
@@ -50,16 +50,28 @@ Checks:
 - pwsh -NoLogo -NoProfile -File tests/LicenseInventory.Tests.ps1 — PASS.
 - pwsh -NoLogo -NoProfile -File tools/Test-LicenseInventory.ps1 — PASS.
 
-## Patch 004 — current work
+## Patch 004 — verified
 
-Added a local-only SHA-256 verifier with distinct statuses for match, mismatch, missing file, malformed digest, and read error. It does not download or alter the artifact.
+Added a local-only SHA-256 verifier with match, mismatch, missing-file, invalid-digest, and read-error statuses. It does not download or alter artifacts.
+
+- Commit: 4799dd1b31974f2e35ab70d1db1dd9a0d73f2151
+- URL: https://github.com/clawahmed-web/Android-Desktop-Lite/commit/4799dd1b31974f2e35ab70d1db1dd9a0d73f2151
+- Parent: 800edaabbb5d737605cda2c788f001c7d2feeb5e
+- Verified main head: 4799dd1b31974f2e35ab70d1db1dd9a0d73f2151
+- Remote tree: 36e434912519a129d182b7dc373f904493f811fb; exactly 14 changed file blobs verified against the Patch 003 tree.
 
 Checks:
-- pwsh -NoLogo -NoProfile -File tests/ArtifactHash.Tests.ps1 — PASS.
-- Command-line verifier on a temporary fixture — PASS.
-- Earlier host, license, runtime-plan, and roadmap regression checks — PASS.
-- No runtime image was downloaded or verified; actual runtime POC — NOT RUN.
+- `pwsh -NoLogo -NoProfile -File tests/ArtifactHash.Tests.ps1` — PASS.
+- Command-line verifier on a temporary fixture — PASS; Match, exit code 0.
+- `tests/LicenseInventory.Tests.ps1`, `tests/HostProbe.Tests.ps1`, `tests/RuntimePocPlan.Tests.ps1`, and `tools/Test-LicenseInventory.ps1` — PASS.
+- Roadmap check — PASS; 200 unique patch IDs from 001 through 200.
+- Runtime image verification and Android guest POC — NOT RUN; no guest/runtime image was downloaded or installed, and host virtualization remains unknown.
 
-## Patch 004 remote completion record
+Changed files:
+- `.gitignore`, `AGENTS.md`, `README.md`, `PROGRESS.md`, `CHANGELOG.md`, `NEXT_PATCH.md`, `HANDOVER.md`, `TEST_REPORT.md`
+- `patches/003.md`, `patches/004.md`, `docs/decisions/runtime-evaluation.md`
+- `src/ArtifactVerification/ArtifactHash.psm1`, `tools/Test-ArtifactHash.ps1`, `tests/ArtifactHash.Tests.ps1`
 
-Fill in the Patch 004 commit SHA, URL, updated main head, exact changed-file list, and remote tree verification after publication.
+## Next patch
+
+Patch 005 adds a versioned schema and validator for host/runtime capability reports. Start by checking this main head and the Patch 005 acceptance criteria in NEXT_PATCH.md.
