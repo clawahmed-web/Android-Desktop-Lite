@@ -18,8 +18,8 @@
 - Patch 006 implementation commit: 106eb06e7f8b9477679a1fe444d68322c3034599 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/106eb06e7f8b9477679a1fe444d68322c3034599)
 - Patch 012 implementation commit: fe14668b748dec24934f23bf1ddad82f11c4dcbb (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/fe14668b748dec24934f23bf1ddad82f11c4dcbb).
 - Patch 013 implementation commit: 01d4780a5ff5dc72cd944e3709b7461644ff7f50 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/01d4780a5ff5dc72cd944e3709b7461644ff7f50).
-- Patch 018 live guest acceptance deferred. Next independent work: Patch 019 measurement method.
-- Completed patches: 17 of 200; 183 remain.
+- Patch 018 live guest acceptance deferred. Patch 019 method complete. Next independent work: Patch 020 runtime selection gate.
+- Completed patches: 18 of 200; 182 remain.
 - Before Patch 001, the repository contained only AGENTS.md and a title-only README.md; no Android implementation existed.
 - Direct git clone was blocked because this environment could not resolve github.com. Local files are tested in the permitted scratch workspace; GitHub API is used for remote publication and verification.
 - No code from the separate AI project was read or changed.
@@ -256,4 +256,8 @@ Added launch-argument validation for the runtime boundary. Invalid paths and uns
 Preflight documentation checkpoint: fb91b643a51f425bfbd27cd8edd27171b019c77c (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/fb91b643a51f425bfbd27cd8edd27171b019c77c). Parent main: da4f547e057d126abf79b1cedafda1acf60b9487.
 On 2026-12-06, a read-only tool-presence check in this task execution environment found adb, emulator, sdkmanager, and avdmanager absent from PATH and the checked Android SDK locations. This is limited evidence about the task environment, not a conclusion about the intended Windows host. No guest/runtime is selected or approved; candidate license and redistribution reviews remain unresolved, and managed-environment virtualization evidence is unknown/unavailable.
 
-Guest start/readiness/stop/timeout/cleanup checks: NOT RUN. No terms were accepted, no artifact downloaded or installed, and no boot settings changed. Patch 018 is incomplete; 17 of 200 patches are complete and 183 remain. The user deferred the live guest test and requested that work continue. The [start and stop procedure](tests/runtime-poc/START_STOP.md) and private evidence template are ready. Patch 019 measurement preparation can proceed independently.
+Guest start/readiness/stop/timeout/cleanup checks: NOT RUN. No terms were accepted, no artifact downloaded or installed, and no boot settings changed. Patch 018 is incomplete. The user deferred the live guest test and requested that work continue. The [start and stop procedure](tests/runtime-poc/START_STOP.md) and private evidence template are ready. Patch 019 measurement preparation proceeded independently.
+
+## Patch 019 — verified offline
+
+Defined cold and warm boot, normalized idle CPU, summed working set, and frame timing in the [performance protocol](docs/decisions/runtime-performance-baseline.md). Added a private worksheet and a PowerShell summary calculator that accepts recorded numeric samples and rejects invalid or insufficient captures. 17 PowerShell regression scripts passed, including the baseline calculator and worksheet checks. Real guest measurements are NOT RUN. Patch 018 preparation commit: 592ffb20d1a13506ee726383e495e8a74e33dc55. Next: Patch 020 records the runtime selection decision.

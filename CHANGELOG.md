@@ -1,5 +1,10 @@
 # Changelog
 
+## Patch 019 — runtime performance baseline
+- Defined cold boot, warm reboot, idle CPU and working set, and frame presentation timing.
+- Added the private measurement worksheet and PowerShell summary calculator. 17 PowerShell regression scripts passed, including the baseline calculator and worksheet checks.
+- Guest performance measurements remain NOT RUN.
+
 ## Patch 018 — preflight checkpoint (incomplete)
 - Added a bounded live start/stop procedure and a private result template for instance ownership, readiness, graceful stop, timeout, cleanup, and before/after boot comparison. Procedure lint passed. Live acceptance is deferred and NOT RUN.
 - No guest/runtime is selected; license/redistribution approval and intended-host virtualization remain unresolved.

@@ -2,7 +2,7 @@
 
 ## Delivery status
 
-The product areas below are approved requirements, not implemented features. Patches 001–017 include host reports, runtime evidence, simulation-only adapter and metadata contracts, offline acquisition review, storage design, pure launch-request validation, an in-memory lifecycle model, an offline ADB endpoint selection policy, and startup diagnostic mappings. There is no production runtime adapter, transfer provider, path manager, or Android guest; the Android guest POC remains NOT RUN.
+The product areas below are approved requirements, not implemented features. Patches 001–017 include host reports, runtime evidence, simulation-only adapter and metadata contracts, offline acquisition review, storage design, pure launch-request validation, an in-memory lifecycle model, an offline ADB endpoint selection policy, and startup diagnostic mappings. Patch 019 defines the runtime performance protocol and implements a summary calculator. A production runtime adapter, transfer provider, path manager, and Android guest are pending. The Android guest POC and target-host performance measurements remain NOT RUN.
 
 ## Product goal
 

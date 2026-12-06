@@ -1,6 +1,10 @@
 # Next patch
 
-## Patch 018 — non-destructive runtime launch/stop spike
+## Patch 020 — runtime selection gate
+
+Use the candidate comparison, license inventory, the deferred Patch 018 live test, and the [measurement protocol](docs/decisions/runtime-performance-baseline.md) to decide whether integration can begin. Record the exact blocking reasons if no candidate clears the required checks. Patch 019's measurement method is complete. Target-host measurements remain pending.
+
+## Patch 018 — deferred live start and stop test
 
 ### Goal
 Prove that an approved Android test guest can start and stop without altering Windows boot settings or damaging existing host configuration.
@@ -25,9 +29,9 @@ Patch 017 implementation commit a397c0f7b13f7da1754d228671b813c2ae739e1c and par
 ### Status — preflight reviewed; acceptance NOT RUN
 Checked on 2026-12-06. No specific Android guest/runtime has been selected and approved. Candidate license and redistribution reviews remain unresolved. In the current task execution environment, adb, emulator, sdkmanager, and avdmanager were not on PATH and were not found under the configured Android SDK roots or the standard per-user SDK location. This does not prove those tools are absent from the intended Windows host. Firmware virtualization and WHPX remain unavailable/unknown in the managed-environment evidence.
 
-No guest start, readiness, stop, timeout, or cleanup test was run. No SDK terms were accepted, no artifact was downloaded or installed, and no boot setting was changed. Patch 018 acceptance remains incomplete; keep the count at 17 complete and 183 remaining.
+No guest start, readiness, stop, timeout, or cleanup test was run. No SDK terms were accepted, no artifact was downloaded or installed, and no boot setting was changed. Patch 018 acceptance remains incomplete. The total is 18 complete and 182 remaining.
 
-To resume, the user must select a specific guest and provide an intended Windows test host with the guest ready. The user must review and accept any applicable terms personally. Any acquisition or installation authorization is a separate decision. Verify virtualization and the reversible start/stop plan on that host before launch. The user deferred the live guest test while repository work continues. Prepare Patch 019's measurement method next. Keep Patch 018 open and follow [the start and stop procedure](tests/runtime-poc/START_STOP.md) when a test guest is ready.
+To resume, the user must select a specific guest and provide an intended Windows test host with the guest ready. The user must review and accept any applicable terms personally. Any acquisition or installation authorization is a separate decision. Verify virtualization and the reversible start/stop plan on that host before launch. The user deferred the live guest test while repository work continues. Use Patch 019's completed measurement method for the later guest check while Patch 020 records the integration decision. Keep Patch 018 open and follow [the start and stop procedure](tests/runtime-poc/START_STOP.md) when a test guest is ready.
 
 Work Cloud can continue repository-only work while this PC is off, but it does not establish the state of this Windows host or by itself satisfy Patch 018's guest start/stop acceptance. See HANDOVER.md.
 

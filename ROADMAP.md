@@ -22,7 +22,7 @@ Each patch is a separately reviewed change with its own tests, documentation, an
 - 016 — ADB discovery policy. Acceptance: only a user-selected local guest endpoint is queried; no network scan occurs. Status: complete on main in 6887251; policy validation only, no endpoint contacted.
 - 017 — Runtime diagnostic codes. Acceptance: startup failures map to stable codes with a human-readable next action. Status: complete on main in a397c0f; pure mapping only, no runtime started.
 - 018 — Non-destructive runtime launch/stop spike. Acceptance: approved test guest starts and stops without altering boot settings. Status: live acceptance deferred and NOT RUN. [Start and stop procedure](tests/runtime-poc/START_STOP.md) and results template prepared. No guest selected or approved.
-- 019 — Baseline performance measurement method. Acceptance: cold boot, warm boot, idle CPU/RAM, and frame timing have repeatable definitions.
+- 019 — Baseline performance measurement method. Acceptance: cold boot, warm boot, idle CPU/RAM, and frame timing have repeatable definitions. Status: complete. See the [protocol](docs/decisions/runtime-performance-baseline.md) and tested calculator. Measurements on a real guest are NOT RUN.
 - 020 — Runtime selection gate. Acceptance: decision names chosen runtime or records a blocking reason and defers integration.
 
 ## 021–040 — Actual Android guest integration

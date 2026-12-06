@@ -1,5 +1,14 @@
 # Test report
 
+## Patch 019 — performance baseline
+
+| Check | Result | Evidence |
+|---|---|---|
+| Measurement protocol and private worksheet | PASS | `pwsh -NoLogo -NoProfile -File tests/RuntimePerformanceBaseline.Tests.ps1` verifies metric definitions and the six separate boot attempt rows. |
+| Summary calculator | PASS | Synthetic durations and traces verify medians, normalized CPU, working set and nearest-rank p95. Rejection checks cover invalid numbers, incomplete idle inputs, short capture windows and excess CPU time. |
+| Regression suite | PASS | 17 PowerShell regression scripts passed, including the baseline calculator and worksheet checks. |
+| Actual target-host boot, CPU/RAM, and frame capture | NOT RUN | Awaiting the approved guest and the deferred Patch 018 test. |
+
 ## Patch 017 — 2026-12-06
 
 Implementation commit `a397c0f7b13f7da1754d228671b813c2ae739e1c` is verified on main; parent `79baf3102131c9fb32f5fe2bd29d3f3df1895d51`; tree `1ba4ce09ddc252826407b146e3e12fdda14f423a`. Remote comparison found exactly five changed paths and all five remote blob hashes matched.

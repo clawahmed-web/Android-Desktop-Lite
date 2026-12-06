@@ -91,3 +91,7 @@ The policy accepts only an explicit user selection containing a numeric IPv4 or 
 ## Patch 017 diagnostic boundary
 
 Startup diagnostics are a pure mapping from stable failure codes to generic messages and next actions. Unknown codes do not reveal their input. No production runtime exists to generate real startup errors yet.
+
+## Patch 019 measurement boundary
+
+The [runtime performance protocol](docs/decisions/runtime-performance-baseline.md) defines comparable cold and warm boot, idle CPU and working set, and frame timing. The offline summary calculator accepts sanitized numeric samples. Measurements originate from the approved runtime on the intended Windows test host.
