@@ -53,4 +53,6 @@ Preflight evidence is limited to this task execution environment: adb, emulator,
 All four inventory entries remain unapproved for redistribution. QEMU is a backend only and requires a separate Android guest. The next test requires a specific approved guest and the intended Windows machine.
 
 ## Next patch
+
+Verified Patch 020 commit on main: [33e2c08](https://github.com/clawahmed-web/Android-Desktop-Lite/commit/33e2c08e8be23aa2ca66360120e2a5c745308f73).
 Patch 018 is not complete. No approved guest is selected; test-host virtualization is unverified and all guest lifecycle checks are NOT RUN. Follow [the live test procedure](tests/runtime-poc/START_STOP.md) when the approved guest and host are ready. Patch 019's offline [measurement protocol](docs/decisions/runtime-performance-baseline.md) and calculator are complete on main at [9230f90](https://github.com/clawahmed-web/Android-Desktop-Lite/commit/9230f90f2bf1f75426169eb10cbe902e3d74ddc8). [Patch 020's decision](docs/decisions/runtime-selection.md) defers selection. Patch 021 waits for the approved guest/backend pair and the documented evidence.

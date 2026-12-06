@@ -2,6 +2,8 @@
 
 ## Patch 021 — selected runtime adapter
 
+Verified Patch 020 commit on main: [33e2c08](https://github.com/clawahmed-web/Android-Desktop-Lite/commit/33e2c08e8be23aa2ca66360120e2a5c745308f73).
+
 Status is BLOCKED pending selection of an approved guest and Windows backend. [Patch 020's decision](docs/decisions/runtime-selection.md) records the required evidence and reasons for deferral. Patch 019's [measurement method](docs/decisions/runtime-performance-baseline.md) is complete on main at [9230f90](https://github.com/clawahmed-web/Android-Desktop-Lite/commit/9230f90f2bf1f75426169eb10cbe902e3d74ddc8). Target-host measurements remain pending.
 
 Resume by identifying a specific guest and confirming its use on the intended Windows host. Run the deferred Patch 018 procedure when the user is ready for the live test. Use the resulting evidence and the performance protocol to revisit the selection, then connect the selected runtime to the adapter contract and verify its behavior.

@@ -264,4 +264,6 @@ Defined cold and warm boot, normalized idle CPU, summed working set, and frame t
 
 ## Patch 020 — selection gate recorded
 
+Verified Patch 020 commit on main: [33e2c08](https://github.com/clawahmed-web/Android-Desktop-Lite/commit/33e2c08e8be23aa2ca66360120e2a5c745308f73).
+
 The [runtime selection decision](docs/decisions/runtime-selection.md) is DEFERRED for the four recorded entries. It records candidate-specific reasons, the evidence required to reopen the decision, and the condition for implementing Patch 021. The decision check and all 18 PowerShell regression scripts passed. Guest and performance checks remain NOT RUN. Next action follows the deferred Patch 018 procedure once a specific guest and Windows test host are available.

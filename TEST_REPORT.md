@@ -2,6 +2,8 @@
 
 ## Patch 020 — runtime selection gate
 
+Verified Patch 020 commit on main: [33e2c08](https://github.com/clawahmed-web/Android-Desktop-Lite/commit/33e2c08e8be23aa2ca66360120e2a5c745308f73).
+
 | Check | Result | Evidence |
 |---|---|---|
 | Decision coverage | PASS | `pwsh -NoLogo -NoProfile -File tests/RuntimeSelectionDecision.Tests.ps1` checks every inventory entry, recorded blockers, pending evidence, and the linked procedures. |
