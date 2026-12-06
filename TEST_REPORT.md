@@ -2,6 +2,8 @@
 
 ## Patch 021 preparation — runtime observation requirement
 
+Verified preparation commit on main: [34911ff](https://github.com/clawahmed-web/Android-Desktop-Lite/commit/34911ff3a48a3d82b6175ee223da775b96661968).
+
 | Check | Result | Evidence |
 |---|---|---|
 | Runtime-mode transition confirmations | PASS | `pwsh -NoLogo -NoProfile -File tests/RuntimeAdapterObservation.Tests.ps1` exercises both entry points with synthetic callbacks, including rejection before dispatch when the observer is absent, privacy of error details and session IDs, and refusal of stale or unconfirmed evidence. |

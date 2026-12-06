@@ -270,4 +270,6 @@ The [runtime selection decision](docs/decisions/runtime-selection.md) is DEFERRE
 
 ## Patch 021 — adapter preparation verified offline
 
+Verified preparation commit on main: [34911ff](https://github.com/clawahmed-web/Android-Desktop-Lite/commit/34911ff3a48a3d82b6175ee223da775b96661968).
+
 The [adapter contract](docs/decisions/runtime-adapter-contract.md) now requires Runtime-mode start and stop to confirm Android readiness and process exit for the selected guest and launch session. It rejects missing, malformed, stale, and inconclusive observations and keeps existing simulation and query behavior. The targeted test and all 19 PowerShell test scripts passed. The production provider and actual Android test remain pending. Patch 021 is incomplete. 19 of 200 patches are complete and 181 remain.

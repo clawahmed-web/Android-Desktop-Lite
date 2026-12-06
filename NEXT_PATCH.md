@@ -2,6 +2,8 @@
 
 ## Patch 021 — selected runtime adapter
 
+Verified preparation commit on main: [34911ff](https://github.com/clawahmed-web/Android-Desktop-Lite/commit/34911ff3a48a3d82b6175ee223da775b96661968).
+
 Verified Patch 020 commit on main: [33e2c08](https://github.com/clawahmed-web/Android-Desktop-Lite/commit/33e2c08e8be23aa2ca66360120e2a5c745308f73).
 
 The shared start/stop verification is prepared and tested with synthetic callbacks. Patch 021's concrete provider is BLOCKED pending selection of an approved guest and Windows backend. [Patch 020's decision](docs/decisions/runtime-selection.md) records the required evidence and reasons for deferral. Patch 019's [measurement method](docs/decisions/runtime-performance-baseline.md) is complete on main at [9230f90](https://github.com/clawahmed-web/Android-Desktop-Lite/commit/9230f90f2bf1f75426169eb10cbe902e3d74ddc8). Target-host measurements remain pending.
