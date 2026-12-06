@@ -59,6 +59,7 @@ pwsh -NoProfile -File tests/LicenseInventory.Tests.ps1
 pwsh -NoProfile -File tests/ArtifactHash.Tests.ps1
 pwsh -NoProfile -File tests/SafeDiagnosticReport.Tests.ps1
 pwsh -NoProfile -File tests/RuntimeAcquisition.Tests.ps1
+pwsh -NoProfile -File tests/StorageLayout.Tests.ps1
 pwsh -NoProfile -File tools/Test-LicenseInventory.ps1
 pwsh -NoProfile -File tools/Test-RuntimeManifest.ps1 -ManifestPath .\examples\runtime-manifest.example.json
 ~~~
