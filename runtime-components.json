@@ -16,14 +16,14 @@
     {
       "id": "bliss-os-foss-vanilla",
       "name": "Bliss OS FOSS or Vanilla x86_64 guest",
-      "version": "Not pinned; evaluate an official current release",
+      "version": "No new public images; new-tree date unknown (reviewed 2026-12-06)",
       "sourceUrl": "https://blissos.org/",
       "licenseId": "AOSP Apache-2.0 plus mixed project and third-party licenses",
       "licenseFile": "https://blissos.org/licensing.html",
       "licenseReviewStatus": "unreviewed",
       "redistributionStatus": "not-evaluated",
       "proprietaryComponentsUnresolved": true,
-      "evidenceNotes": "Project licensing notes that public images may include proprietary firmware, drivers, codecs, translation libraries, Widevine, or other components. Inventory the exact image before any product decision."
+      "evidenceNotes": "Official status says new public images are paused while a new tree is built; older builds are archived without updates or official support. Licensing identifies proprietary firmware, drivers, codecs, and other parts that may appear in public FOSS/Vanilla builds. Exact image contents and redistribution rights remain unresolved."
     },
     {
       "id": "android-x86-8-1-r6",
@@ -35,14 +35,14 @@
       "licenseReviewStatus": "unreviewed",
       "redistributionStatus": "not-evaluated",
       "proprietaryComponentsUnresolved": true,
-      "evidenceNotes": "Legacy comparison only. Individual packages and current security maintenance have not been reviewed."
+      "evidenceNotes": "Stable 8.1-r6 was published 2021-06-23; the official source page identifies the r-x86 developer branch as Android 11. The reviewed official history does not establish a current security-patch cadence. Exact image dependencies and distribution obligations require review."
     },
     {
       "id": "qemu-system-backend",
       "name": "QEMU Windows system-emulation backend",
       "version": "Not pinned; exact build must be selected",
       "sourceUrl": "https://www.qemu.org/docs/master/system/",
-      "licenseId": "GPL-2.0-or-later plus per-file component licenses",
+      "licenseId": "GPL-2.0 plus per-file component licenses",
       "licenseFile": "https://www.qemu.org/docs/master/about/license.html",
       "licenseReviewStatus": "unreviewed",
       "redistributionStatus": "not-evaluated",
