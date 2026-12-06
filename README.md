@@ -4,7 +4,7 @@ A Windows x64 desktop host for a genuine Android guest runtime.
 
 ## Current status
 
-Patches 001–004 are complete on GitHub main. Patch 004 adds a local SHA-256 artifact verifier. The repository still does not contain or launch an Android guest. The runtime choice remains open pending a real, licensed, reproducible proof of concept.
+Patches 001–004 are verified on GitHub main. Patch 005 adds a versioned host capability report schema and local validator; its checks pass locally while publication is prepared. The repository still does not contain or launch an Android guest. The runtime choice remains open pending a real, licensed, reproducible proof of concept.
 
 The requirements and limits are in PROJECT_SPEC.md and USER_REQUIREMENTS.md. The implementation plan is in ROADMAP.md. Verified patch state and next task are in PROGRESS.md and NEXT_PATCH.md.
 
@@ -29,7 +29,7 @@ PowerShell 7 or Windows PowerShell can run the read-only report:
 pwsh -NoProfile -File tools/Get-HostCapabilities.ps1
 ~~~
 
-The report is JSON. It does not download software, change Windows settings, enable virtualization, or send telemetry. Queries that need unavailable management services or elevated access are reported as unknown.
+The report is JSON. It does not download software, change Windows settings, enable virtualization, or send telemetry. Queries that need unavailable management services or elevated access are reported as null with a limitation naming the affected field. A null Android tool path means that executable was not found on the current process PATH.
 
 To write a report to a chosen local file:
 
@@ -37,10 +37,19 @@ To write a report to a chosen local file:
 pwsh -NoProfile -File tools/Get-HostCapabilities.ps1 -OutputPath .\host-capabilities.json
 ~~~
 
+## Validate a saved report
+
+~~~powershell
+pwsh -NoProfile -File tools/Test-HostCapabilities.ps1 -ReportPath .\host-capabilities.json
+~~~
+
+The report follows docs/schemas/host-capabilities.schema.json. Unknown capability fields must be null and have a matching limitation beginning with the field path.
+
 ## Run checks
 
 ~~~powershell
 pwsh -NoProfile -File tests/HostProbe.Tests.ps1
+pwsh -NoProfile -File tests/HostCapabilitiesSchema.Tests.ps1
 pwsh -NoProfile -File tests/RuntimePocPlan.Tests.ps1
 pwsh -NoProfile -File tests/LicenseInventory.Tests.ps1
 pwsh -NoProfile -File tests/ArtifactHash.Tests.ps1

@@ -1,21 +1,21 @@
 # Next patch
 
-## Patch 005 — Versioned capability report schema
+## Patch 006 — Safe diagnostic report format
 
 ### Goal
-Define a versioned schema for host and runtime capability reports and validate real and fixture reports against it.
+Create a local diagnostic report that is useful for troubleshooting without disclosing identity, secrets, APKs, or full personal paths.
 
 ### Tasks
-1. Specify required host, CPU, memory, virtualization, graphics, tooling, and limitation fields.
-2. Define how unknown values are represented without false failure.
-3. Add a schema-validation check that does not contact a network service.
-4. Update the host probe tests and report docs to match the schema.
+1. Define an allowlist of host/runtime fields that can be exported.
+2. Redact user names, credentials, pairing tokens, APK contents, and full paths.
+3. Add tests with sensitive fixture values and verify they do not appear in exported output.
+4. Keep report generation local and read-only.
 
 ### Acceptance criteria
-- Valid complete and partial reports pass.
-- Missing required fields, wrong types, and unsupported schema versions fail.
-- Unknown capabilities remain null with a corresponding limitation.
-- No host configuration is changed.
+- Export contains only allowlisted diagnostic fields.
+- User names, secrets, APK contents, pairing tokens, and full personal paths are absent.
+- Tests prove redaction and stable report structure.
+- No network access or host configuration changes occur.
 
 ### Status
-Not started. Patch 004 must be verified on GitHub main first.
+Ready after Patch 005 is verified on main.

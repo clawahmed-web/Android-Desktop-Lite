@@ -32,6 +32,9 @@ $sample = [ordered]@{
 $result = Get-AndroidDesktopLiteHostCapabilities -SnapshotProvider { $sample }
 Assert-Equal $result.schemaVersion 1 'Schema version is incorrect.'
 Assert-Equal $result.host.operatingSystem 'Windows Test' 'Operating system was not preserved.'
+Assert-Equal $result.host.windowsBuild 26200 'Windows build was not preserved.'
+Assert-Equal $result.host.osArchitecture 'X64' 'OS architecture was not preserved.'
+Assert-Equal $result.host.virtualization.hypervisorPresent $false 'Hypervisor presence was not preserved.'
 Assert-Equal $result.host.cpu.model 'Test CPU' 'CPU model was not preserved.'
 Assert-Equal $result.host.cpu.logicalProcessorCount 8 'Processor count was not preserved.'
 Assert-Equal $result.host.physicalMemoryBytes 17179869184 'Memory size was not preserved.'
@@ -62,6 +65,8 @@ $unavailable = [ordered]@{
 $unavailableResult = Get-AndroidDesktopLiteHostCapabilities -SnapshotProvider { $unavailable }
 Assert-Equal $unavailableResult.host.physicalMemoryBytes $null 'Unavailable memory must remain unknown.'
 Assert-Equal $unavailableResult.host.virtualization.firmwareEnabled $null 'Unavailable virtualization must remain unknown.'
-Assert-Equal $unavailableResult.limitations.Count 1 'Limitations must be retained.'
+Assert-Equal (@($unavailableResult.limitations | Where-Object { $_.StartsWith('host.cpu.model:', [StringComparison]::Ordinal) }).Count) 1 'Unknown CPU must have a matching limitation.'
+Assert-Equal (@($unavailableResult.limitations | Where-Object { $_.StartsWith('host.physicalMemoryBytes:', [StringComparison]::Ordinal) }).Count) 1 'Unknown memory must have a matching limitation.'
+Assert-Equal (@($unavailableResult.limitations | Where-Object { $_.StartsWith('host.virtualization.firmwareEnabled:', [StringComparison]::Ordinal) }).Count) 1 'Unknown virtualization must have a matching limitation.'
 
 Write-Output 'PASS: host probe serialization, field mapping, and unavailable-value handling.'

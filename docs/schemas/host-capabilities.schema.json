@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/clawahmed-web/Android-Desktop-Lite/blob/main/docs/schemas/host-capabilities.schema.json",
+  "title": "Android Desktop Lite host capability report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "capturedAtUtc", "host", "limitations"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "capturedAtUtc": { "type": "string", "format": "date-time" },
+    "host": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operatingSystem", "windowsBuild", "osArchitecture", "cpu", "physicalMemoryBytes", "virtualization", "gpuAdapters", "androidTools"],
+      "properties": {
+        "operatingSystem": { "type": "string", "minLength": 1 },
+        "windowsBuild": { "type": "integer", "minimum": 0 },
+        "osArchitecture": { "type": "string", "minLength": 1 },
+        "cpu": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["model", "logicalProcessorCount"],
+          "properties": {
+            "model": { "type": ["string", "null"], "minLength": 1 },
+            "logicalProcessorCount": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "physicalMemoryBytes": { "type": ["integer", "null"], "minimum": 1 },
+        "virtualization": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["firmwareEnabled", "hypervisorPresent", "windowsHypervisorPlatformState"],
+          "properties": {
+            "firmwareEnabled": { "type": ["boolean", "null"] },
+            "hypervisorPresent": { "type": ["boolean", "null"] },
+            "windowsHypervisorPlatformState": { "type": ["string", "null"], "minLength": 1 }
+          }
+        },
+        "gpuAdapters": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "driverVersion", "adapterRamBytes"],
+            "properties": {
+              "name": { "type": ["string", "null"], "minLength": 1 },
+              "driverVersion": { "type": ["string", "null"], "minLength": 1 },
+              "adapterRamBytes": { "type": ["integer", "null"], "minimum": 0 }
+            }
+          }
+        },
+        "androidTools": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Each path is null when that executable was not found on the current process PATH.",
+          "required": ["adb", "emulator", "sdkmanager", "avdmanager"],
+          "properties": {
+            "adb": { "type": ["string", "null"], "minLength": 1 },
+            "emulator": { "type": ["string", "null"], "minLength": 1 },
+            "sdkmanager": { "type": ["string", "null"], "minLength": 1 },
+            "avdmanager": { "type": ["string", "null"], "minLength": 1 }
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Every null capability value must have a limitation beginning with that value's dotted field path and a colon."
+    }
+  }
+}

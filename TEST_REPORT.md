@@ -1,4 +1,14 @@
 # Test report
+## Patch 005 — 2026-12-06
+
+| Check | Result | Evidence |
+|---|---|---|
+| Host probe regression | PASS | pwsh -NoLogo -NoProfile -File tests/HostProbe.Tests.ps1; nested fields and field-specific unknown states pass. |
+| Schema and validator tests | PASS | pwsh -NoLogo -NoProfile -File tests/HostCapabilitiesSchema.Tests.ps1; complete/partial reports, missing fields, wrong types, timestamps, and version gate. |
+| Current host report | PASS | tools/Get-HostCapabilities.ps1 output validated against docs/schemas/host-capabilities.schema.json. |
+| CLI acceptance/rejection | PASS | tools/Test-HostCapabilities.ps1 accepted current report and rejected schemaVersion 99 with exit 1. |
+| Android guest proof of concept | NOT RUN | No runtime image was installed or launched; virtualization remains unknown. |
+
 
 ## Patch 004 — 2026-12-06
 

@@ -18,12 +18,19 @@ https://github.com/clawahmed-web/Android-Desktop-Lite/commit/2a37d0f48b6a06f75b7
 Patch 003:
 800edaabbb5d737605cda2c788f001c7d2feeb5e
 https://github.com/clawahmed-web/Android-Desktop-Lite/commit/800edaabbb5d737605cda2c788f001c7d2feeb5e
+Patch 004 implementation:
+4799dd1b31974f2e35ab70d1db1dd9a0d73f2151
+https://github.com/clawahmed-web/Android-Desktop-Lite/commit/4799dd1b31974f2e35ab70d1db1dd9a0d73f2151
+Verification record and latest main before Patch 005:
+085f4587b2fecb31360761cba9cd35a84b018958
+https://github.com/clawahmed-web/Android-Desktop-Lite/commit/085f4587b2fecb31360761cba9cd35a84b018958
+
 
 ## Current patch
-Patch 004 is complete and remotely verified on main. Commit: 4799dd1b31974f2e35ab70d1db1dd9a0d73f2151. Local checks and exact changed files are in PROGRESS.md.
+Patch 005 is implemented and locally verified; publish it only after checking the current main head.
 
 ## Runtime status
 No Android guest is selected, downloaded, or launched. Hypervisor and GPU state are unknown in this environment. Do not accept SDK terms, enable Windows features, or install runtime software on the user's behalf.
 
 ## Next patch
-Patch 005 adds versioned validation for host/runtime capability reports. Never commit runtime images, user APKs, credentials, or phone-pairing secrets.
+Patch 006 adds privacy-safe diagnostic export and redaction tests. Do not publish personal paths or sensitive data.

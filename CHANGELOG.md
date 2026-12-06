@@ -1,5 +1,11 @@
 # Changelog
 
+## Patch 005 — Versioned capability reports
+- Added the version 1 host report schema and a local validator.
+- Unknown capabilities remain null and require field-specific limitations; confirmed false values stay false.
+- Added tests and a CLI check for complete, partial, and invalid reports.
+
+
 ## Patch 004 — Local artifact SHA-256 verifier
 - Added local digest verification with distinct match, mismatch, missing-file, invalid-digest, and read-error statuses.
 - Added tests proving case-insensitive digest matching and that the artifact is not modified.
