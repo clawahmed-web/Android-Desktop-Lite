@@ -2,6 +2,8 @@
 
 ## Patch 021 preparation — readiness and exit deadlines
 
+Verified deadline preparation commit on main: [a1d8b95](https://github.com/clawahmed-web/Android-Desktop-Lite/commit/a1d8b95638a9985f3feb996b8d50603daa0cf7f1).
+
 | Check | Result | Evidence |
 |---|---|---|
 | Start and stop deadlines | PASS | `tests/RuntimeAdapterObservation.Tests.ps1` covers decreasing budgets, pending readiness and exit, expired dispatch, late confirmation, and mismatched guest identity. |

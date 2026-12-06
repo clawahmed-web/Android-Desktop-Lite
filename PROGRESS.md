@@ -276,4 +276,6 @@ The [adapter contract](docs/decisions/runtime-adapter-contract.md) now requires 
 
 ### Patch 021 deadline preparation
 
+Verified deadline preparation commit on main: [a1d8b95](https://github.com/clawahmed-web/Android-Desktop-Lite/commit/a1d8b95638a9985f3feb996b8d50603daa0cf7f1).
+
 Added separate monotonic deadlines for Runtime-mode start and stop. Pending reports are checked again within the remaining time. A late confirmation returns `OBSERVATION_TIMEOUT` with unknown state. Startup diagnostics tell the user to check the selected instance before retrying. All 19 PowerShell scripts passed. The provider and live guest checks remain pending.
