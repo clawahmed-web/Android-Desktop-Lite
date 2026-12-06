@@ -15,8 +15,9 @@
 - Patch 005 main verification commit: 92142d2b31eccbd7439f4987b6998e39608fea39.
 - Patch 005 implementation commit: 92142d2b31eccbd7439f4987b6998e39608fea39 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/92142d2b31eccbd7439f4987b6998e39608fea39)
 - Latest main before Patch 006: aa2f2a6f9fa043d9f061d0fc28f65ab882d9f53a
-- Current patch: 006 — implementation and tests pass locally; GitHub publication is pending.
-- Completed patches: 5 of 200; 195 remain.
+- Patch 006 implementation commit: 106eb06e7f8b9477679a1fe444d68322c3034599 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/106eb06e7f8b9477679a1fe444d68322c3034599)
+- Current patch: 007 — ready to start; Patch 006 is remotely verified.
+- Completed patches: 6 of 200; 194 remain.
 - Before Patch 001, the repository contained only AGENTS.md and a title-only README.md; no Android implementation existed.
 - Direct git clone was blocked because this environment could not resolve github.com. Local files are tested in the permitted scratch workspace; GitHub API is used for remote publication and verification.
 - No code from the separate AI project was read or changed.
@@ -106,22 +107,33 @@ Changed files (14):
 - tools/Test-HostCapabilities.ps1
 - tests/HostProbe.Tests.ps1, tests/HostCapabilitiesSchema.Tests.ps1
 
-## Patch 006 — current work
+## Patch 006 — verified
 
-Added the safe diagnostic schema, allowlist exporter, and CLI. Executable paths are summarized as booleans; raw limitations, extra source properties, user names, secrets, APK content, pairing credentials, and full paths are omitted or reduced to safe field identifiers.
+Added a safe diagnostic report schema and allowlist exporter. Tool paths become detection booleans; free-form limitations and unknown source properties are excluded; unsafe labels become null and safe field identifiers.
+
+- Commit: 106eb06e7f8b9477679a1fe444d68322c3034599
+- URL: https://github.com/clawahmed-web/Android-Desktop-Lite/commit/106eb06e7f8b9477679a1fe444d68322c3034599
+- Parent / main before Patch 006: aa2f2a6f9fa043d9f061d0fc28f65ab882d9f53a
+- Verified main head: 106eb06e7f8b9477679a1fe444d68322c3034599
+- Remote tree: daf1a8765da995341f85f7899f9aa11136429066; exactly 13 changed file blobs verified.
 
 Checks:
 - tests/SafeDiagnosticReport.Tests.ps1 — PASS.
-- CLI safe output, source preservation, input/output collision, and UNC rejection — PASS.
-- Actual host capability report converted to safe JSON without filesystem paths — PASS.
-- No temporary fixture files remain.
-- No host settings changed and no network access was used.
-- Android guest POC remains NOT RUN.
+- All Patch 001–005 regression tests — PASS.
+- Actual host capability report converted to safe JSON without filesystem path markers — PASS.
+- Sensitive names, credentials, APK data, paths, and tool locations did not appear in output — PASS.
+- CLI refused input overwrite and UNC paths; source hash stayed unchanged — PASS.
+- Roadmap numbering — PASS; 200 unique patch IDs.
+- No host settings changed and no network access was used by the exporter.
+- Android guest POC — NOT RUN; runtime and virtualization remain unverified.
 
-## Patch 006 remote completion record
-
-Fill in the Patch 006 implementation commit, verified main head, remote tree, exact changed files, and final remote verification after publication.
+Changed files (13):
+- .gitignore, README.md, AGENTS.md, PROGRESS.md, CHANGELOG.md, NEXT_PATCH.md, HANDOVER.md, TEST_REPORT.md, patches/006.md
+- docs/schemas/safe-diagnostic-report.schema.json
+- src/SafeDiagnostics/SafeDiagnosticReport.psm1
+- tools/New-SafeDiagnosticReport.ps1
+- tests/SafeDiagnosticReport.Tests.ps1
 
 ## Next patch
 
-Patch 007 adds a Windows host baseline checker with pass/fail/unknown results.
+Patch 007 adds a Windows host baseline checker with pass/fail/unknown results. Start from the latest main head and compare it with NEXT_PATCH.md.

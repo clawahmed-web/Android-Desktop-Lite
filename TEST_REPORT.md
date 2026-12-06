@@ -2,6 +2,8 @@
 
 ## Patch 006 — 2026-12-06
 
+Commit 106eb06e7f8b9477679a1fe444d68322c3034599 is verified on main; remote tree daf1a8765da995341f85f7899f9aa11136429066 contains exactly the 13 documented changed files.
+
 | Check | Result | Evidence |
 |---|---|---|
 | Safe report unit tests | PASS | pwsh -NoLogo -NoProfile -File tests/SafeDiagnosticReport.Tests.ps1; exact allowlist, unknown fields, safe JSON, and redaction cases passed. |

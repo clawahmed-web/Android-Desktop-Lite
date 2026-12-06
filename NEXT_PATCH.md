@@ -17,4 +17,4 @@ Report whether the host meets the project's documented minimum OS, architecture,
 - No host configuration changes or network access occur.
 
 ### Status
-Ready after Patch 006 is verified on main.
+Ready. Patch 006 is verified on main; begin by checking the latest main head and the Patch 007 acceptance criteria.

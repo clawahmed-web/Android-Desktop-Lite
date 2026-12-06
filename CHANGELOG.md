@@ -4,6 +4,7 @@
 - Added an explicit field allowlist and versioned report schema.
 - Converted tool paths to detected flags, omitted raw limitations and unknown source properties, and redacted unsafe labels.
 - Added CLI guards against network paths and input overwrite plus sensitive redaction fixtures.
+- Commit 106eb06e7f8b9477679a1fe444d68322c3034599 is verified on main.
 
 
 

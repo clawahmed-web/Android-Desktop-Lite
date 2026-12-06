@@ -30,8 +30,11 @@ Patch 005 implementation commit: 92142d2b31eccbd7439f4987b6998e39608fea39
 URL: https://github.com/clawahmed-web/Android-Desktop-Lite/commit/92142d2b31eccbd7439f4987b6998e39608fea39
 Latest main before Patch 006: aa2f2a6f9fa043d9f061d0fc28f65ab882d9f53a
 
+Patch 006 implementation commit: 106eb06e7f8b9477679a1fe444d68322c3034599
+URL: https://github.com/clawahmed-web/Android-Desktop-Lite/commit/106eb06e7f8b9477679a1fe444d68322c3034599
+
 ## Current patch
-Patch 006 is implemented and locally verified; publish it after checking the current main head.
+Patch 007 is ready. First verify the latest main head, then implement the Windows host baseline checker.
 
 ## Runtime status
 No Android guest is selected, downloaded, or launched. Hypervisor and GPU state are unknown in this environment. Do not accept SDK terms, enable Windows features, or install runtime software on the user's behalf.

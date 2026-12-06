@@ -1,7 +1,7 @@
 # Codex handover — Android Desktop Lite
 
 ## Current state
-Repository is public and independent of the AI project. Patches 001–005 are complete and verified on main. Patch 006 implements a privacy-safe diagnostic exporter; its redaction tests pass locally and publication is pending.
+Repository is public and independent of the AI project. Patches 001–006 are complete and verified on main. Patch 006 commit: 106eb06e7f8b9477679a1fe444d68322c3034599. Android guest POC remains NOT RUN.
 
 ## Approved scope
 Build a lightweight Windows x64 application hosting a genuine Android runtime, like a more flexible BlueStacks, not a mandatory boot OS. Phone-like Android home, lock screen, notifications, quick settings, widgets, settings, recent apps, file manager, Arabic/English, portrait/landscape/tablet/desktop modes. Use a legally available upstream runtime; verify licensing, Windows hypervisor, graphics acceleration, x86/ARM compatibility and performance. No promise of 100% app compatibility. Local-first, no mandatory subscription or cloud.
