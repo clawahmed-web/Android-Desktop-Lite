@@ -4,6 +4,7 @@
 
 - Repository: clawahmed-web/Android-Desktop-Lite
 - Active branch: main
+- Patch archive: [all 200 entries and verified work records](patches/README.md).
 - Patch 001 commit: 144dc0255d5473fb773f405822254849e2aeaece
 - Patch 001 URL: https://github.com/clawahmed-web/Android-Desktop-Lite/commit/144dc0255d5473fb773f405822254849e2aeaece
 - Patch 002 commit: 2a37d0f48b6a06f75b7ac3b55c8b3952c0ca9f3c

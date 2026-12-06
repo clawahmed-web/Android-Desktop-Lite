@@ -2,6 +2,8 @@
 
 A Windows x64 desktop host for a genuine Android guest runtime.
 
+**Patch archive:** [project overview, all 200 patch entries, work log, and implementation commits](patches/README.md).
+
 ## Current status
 
 Patches 001–017, 019, and 020 are complete. 19 of 200 patches are complete and 181 remain. [Patch 020's decision](docs/decisions/runtime-selection.md) defers runtime selection. Patch 021's shared adapter code requires a matching readiness or exit observation before its operation deadline. An optional [Android Emulator reference check](docs/decisions/android-emulator-reference-check.md) records installed package revisions without running them. The concrete provider depends on an approved guest and backend. Patch 019 defines a repeatable [runtime performance baseline](docs/decisions/runtime-performance-baseline.md) with a private worksheet and a tested summary calculator. Real measurements are pending the live guest test. Patch 018 is deferred and its runtime guest proof of concept is NOT RUN: no guest has been selected and approved, Android tools were not found in the current task execution environment, and virtualization state is unknown there. This environment check does not establish the state of the intended Windows host. No runtime was downloaded, installed, or launched, and no boot settings were changed.

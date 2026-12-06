@@ -5,6 +5,8 @@ The source of truth is the public GitHub repository:
 https://github.com/clawahmed-web/Android-Desktop-Lite
 
 Use branch main. Start by reading AGENTS.md, PROGRESS.md, NEXT_PATCH.md, and the latest GitHub commit. Do not continue from a stale local copy.
+
+The [patch archive](patches/README.md) links every recorded patch, the full plan, and the implementation history on GitHub. Update its status and work log when new patch evidence is published.
 ## Continue when this PC is off
 
 Start a separate Work task in Cloud; this local task cannot switch execution to Cloud mid-turn. The available Default environment is ready, but this session reports no repository attached. In a new Cloud task, choose Work in → Cloud → Default environment, connect GitHub and give Codex access to `clawahmed-web/Android-Desktop-Lite`; if repository access is not offered there, create a reusable Cloud environment, select this repository, publish it, and start the task from that environment. Official instructions: [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments) and [Get started with Work](https://learn.chatgpt.com/docs/get-started-with-work).
