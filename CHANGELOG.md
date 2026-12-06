@@ -1,5 +1,13 @@
 # Changelog
 
+## Patch 011 — runtime manifest format
+- Added a strict, versioned JSON Schema and PowerShell validator for guest/backend artifact metadata.
+- Pinned component version, architecture, HTTPS source/download/license references, SHA-256, and dependency IDs.
+- Kept license approval in the existing license inventory; the manifest contains references only.
+- Added a reserved-domain synthetic example and negative validation tests.
+- All ten test scripts, both inventory/manifest CLI checks, and 200 roadmap IDs passed.
+- Implementation commit 788d0ca60dba2d264f86f2f9aab2148c3386ee79 is verified on main.
+
 ## Patch 010 — runtime adapter contract
 - Added a version 1 callback interface for runtime enumeration, capabilities, start, and stop.
 - Normalized stable result codes/states, rejected malformed responses and invalid transitions, and kept raw adapter errors out of results.

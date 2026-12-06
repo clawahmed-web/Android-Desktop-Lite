@@ -2,7 +2,7 @@
 
 ## Status
 
-This is a target architecture for incremental work. Patches 001–009 implement read-only host capability reports, validation, privacy-safe export, a reference baseline checker, and runtime candidate evidence. Patch 009 selected no backend or Android guest. Patch 010 adds the runtime adapter contract and fake tests; no production runtime adapter, installer, UI, Phone Link, or controller layer exists yet.
+This is a target architecture for incremental work. Patches 001–009 implement read-only host capability reports, validation, privacy-safe export, a reference baseline checker, and runtime candidate evidence. Patch 009 selected no backend or Android guest. Patch 010 adds the runtime adapter contract and fake tests; Patch 011 adds artifact manifest validation. No production runtime adapter, download flow, installer, UI, Phone Link, or controller layer exists yet.
 
 ## Proposed layers
 
@@ -63,3 +63,7 @@ The candidate comparison keeps the runtime behind an adapter and distinguishes Q
 ## Patch 010 implementation
 
 The RuntimeAdapter module normalizes enumerate, capability, start, and stop operations behind callbacks. Results include schemaVersion 1, a stable result code and state, and isSimulation. Guest and backend candidates remain distinct; backend candidates cannot start or stop as Android guests. The only adapter exercised is a fake simulation. No process or Android image is launched.
+
+## Patch 011 manifest boundary
+
+A manifest records pinned guest and backend artifacts separately and references license terms without duplicating approval state. License review remains in runtime-components.json. Validation checks schema and internal references only; it does not verify external provenance, a downloaded file, license rights, or runtime compatibility.

@@ -1,5 +1,21 @@
 # Test report
 
+## Patch 011 — 2026-12-06
+
+Implementation commit 788d0ca60dba2d264f86f2f9aab2148c3386ee79 is verified on main. Parent-to-commit comparison found seven new paths, and all seven remote blob SHAs matched the uploaded local content.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Manifest validation | PASS | tests/RuntimeManifest.Tests.ps1 covers schema metadata, exact version, HTTPS, SHA-256, architectures, IDs, dependency links, guest/backend separation, approval-field exclusion, and example-only placeholders. |
+| Manifest CLI | PASS | tools/Test-RuntimeManifest.ps1 accepts the synthetic example and states that validation grants no license or distribution approval. |
+| Patch 001–010 regressions | PASS | All ten tests/*.Tests.ps1 scripts passed, including prior adapter, candidate comparison, host, hash, inventory, and diagnostic tests. |
+| License inventory | PASS | tools/Test-LicenseInventory.ps1 accepted all four unapproved entries. |
+| Roadmap numbering | PASS | 200 unique IDs from 001 through 200. |
+| Remote verification | PASS | Parent 656b233 to 788d0ca; exactly seven added paths and all seven blob hashes verified. |
+| Runtime acquisition and Android guest POC | NOT RUN | Example uses reserved .invalid URLs and an all-zero placeholder digest. No runtime was downloaded, installed, or launched. |
+
+Development checks caught JSON integer width and single-item array handling in PowerShell; both were corrected before the final full suite passed.
+
 ## Patch 010 — 2026-12-06
 
 Implementation commit 9c11909f8a2a27c048a414e36b5448c65033a651 is verified on main. The parent-to-commit comparison found exactly four added paths, and each remote blob SHA matched the uploaded local content.

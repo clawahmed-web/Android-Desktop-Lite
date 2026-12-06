@@ -1,27 +1,27 @@
 # Next patch
 
-## Patch 011 — runtime manifest format
+## Patch 012 — opt-in runtime artifact acquisition design
 
 ### Goal
-Define and validate a strict, versioned manifest for runtime components so a later implementation can pin source, version, architecture, digest, and license references before considering acquisition.
+Design a safe, user-controlled flow for acquiring a specifically selected runtime artifact from a pinned manifest without starting any download before the user explicitly selects it.
 
 ### Tasks
-1. Re-read AGENTS.md, PROGRESS.md, ROADMAP.md, runtime-components.json, and runtime decision documents from latest main.
-2. Design a versioned manifest schema for a backend and an Android guest as distinct component types.
-3. Require a stable ID, name, source URL, exact version, architecture, SHA-256 digest, and license ID/reference; reject empty, malformed, or inconsistent records.
-4. Keep approval separate from evidence. No manifest should imply a license or redistribution approval that is absent from the license inventory.
-5. Add tests for valid guest/backend records, bad hashes, missing fields, duplicate IDs, invalid URLs, wrong types, and approval inconsistencies.
-6. Do not select, download, install, or launch a runtime. Update docs and cross-device continuation instructions.
+1. Re-read AGENTS.md, PROGRESS.md, ROADMAP.md, the runtime manifest schema/example, and license inventory from latest main.
+2. Define the selection state and user confirmation boundary. No default candidate, implicit selection, background transfer, installation, or SDK terms acceptance.
+3. Before confirmation, display component type (guest/backend), exact name/version/architecture, source and download URLs, expected SHA-256, license identifier/reference, and current inventory review/redistribution statuses.
+4. Define how provenance is kept with the acquired artifact and how its SHA-256 is checked against a separately trusted expected digest.
+5. Add offline tests proving no transfer callback runs before explicit selection/confirmation, and failure/decline paths do not alter files.
+6. Keep Patch 012 at design/test level; do not download, install, or launch any runtime or guest.
 
 ### Acceptance criteria
-- A versioned JSON Schema and example manifest define all required fields.
-- Guest images and virtualization backends cannot be confused.
-- The validator rejects malformed records, non-HTTPS sources/license links, invalid SHA-256 values, and unsupported schema versions.
-- The example remains clearly synthetic or unselected and grants no redistribution rights.
-- Patch 001–010 regression tests, inventory validation, and 200-item roadmap check pass.
+- Selection, provenance display, confirmation, decline, and failure states are explicit.
+- No network call is possible in the test implementation before confirmation.
+- Guest and backend artifacts remain distinct and linked through manifest component IDs.
+- License status comes from runtime-components.json; a manifest alone never authorizes distribution.
+- Patch 001–011 regressions, manifest tests, license inventory checks, and roadmap count pass.
 
 ### Baseline
-Patch 010 implementation commit 9c11909f8a2a27c048a414e36b5448c65033a651 is in main history. Read the latest main head before editing. No production runtime adapter exists, runtime selection remains open, and Android guest POC remains NOT RUN.
+Patch 011 implementation commit 788d0ca60dba2d264f86f2f9aab2148c3386ee79 is in main history. Read the latest main before editing. No production runtime adapter or acquisition flow exists, no candidate is selected, and Android guest POC remains NOT RUN.
 
 ### Status
-Ready to begin. The manifest is metadata and validation only; it does not authorize or start an Android runtime.
+Ready to begin. This patch must not start a transfer or install an artifact.
