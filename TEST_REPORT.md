@@ -1,5 +1,14 @@
 # Test report
 
+## Patch 021 preparation — readiness and exit deadlines
+
+| Check | Result | Evidence |
+|---|---|---|
+| Start and stop deadlines | PASS | `tests/RuntimeAdapterObservation.Tests.ps1` covers decreasing budgets, pending readiness and exit, expired dispatch, late confirmation, and mismatched guest identity. |
+| Startup timeout guidance | PASS | `tests/RuntimeDiagnostics.Tests.ps1` verifies `OBSERVATION_TIMEOUT` maps to `START_TIMEOUT` and advises checking the selected instance before retry. |
+| Regression suite | PASS | All 19 PowerShell scripts passed. |
+| Live Android provider and lifecycle | NOT RUN | Waiting for the approved runtime and Windows test host. |
+
 ## Patch 021 preparation — runtime observation requirement
 
 Verified preparation commit on main: [34911ff](https://github.com/clawahmed-web/Android-Desktop-Lite/commit/34911ff3a48a3d82b6175ee223da775b96661968).

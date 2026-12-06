@@ -18,7 +18,7 @@
 - Patch 006 implementation commit: 106eb06e7f8b9477679a1fe444d68322c3034599 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/106eb06e7f8b9477679a1fe444d68322c3034599)
 - Patch 012 implementation commit: fe14668b748dec24934f23bf1ddad82f11c4dcbb (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/fe14668b748dec24934f23bf1ddad82f11c4dcbb).
 - Patch 013 implementation commit: 01d4780a5ff5dc72cd944e3709b7461644ff7f50 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/01d4780a5ff5dc72cd944e3709b7461644ff7f50).
-- Patch 018 live guest acceptance deferred. Patches 019 and 020 are complete. Patch 021 observation validation is prepared. Its concrete provider is blocked pending runtime selection.
+- Patch 018 live guest acceptance deferred. Patches 019 and 020 are complete. Patch 021 observation validation and deadlines are prepared. Its concrete provider is blocked pending runtime selection.
 - Completed patches: 19 of 200; 181 remain.
 - Before Patch 001, the repository contained only AGENTS.md and a title-only README.md; no Android implementation existed.
 - Direct git clone was blocked because this environment could not resolve github.com. Local files are tested in the permitted scratch workspace; GitHub API is used for remote publication and verification.
@@ -273,3 +273,7 @@ The [runtime selection decision](docs/decisions/runtime-selection.md) is DEFERRE
 Verified preparation commit on main: [34911ff](https://github.com/clawahmed-web/Android-Desktop-Lite/commit/34911ff3a48a3d82b6175ee223da775b96661968).
 
 The [adapter contract](docs/decisions/runtime-adapter-contract.md) now requires Runtime-mode start and stop to confirm Android readiness and process exit for the selected guest and launch session. It rejects missing, malformed, stale, and inconclusive observations and keeps existing simulation and query behavior. The targeted test and all 19 PowerShell test scripts passed. The production provider and actual Android test remain pending. Patch 021 is incomplete. 19 of 200 patches are complete and 181 remain.
+
+### Patch 021 deadline preparation
+
+Added separate monotonic deadlines for Runtime-mode start and stop. Pending reports are checked again within the remaining time. A late confirmation returns `OBSERVATION_TIMEOUT` with unknown state. Startup diagnostics tell the user to check the selected instance before retrying. All 19 PowerShell scripts passed. The provider and live guest checks remain pending.

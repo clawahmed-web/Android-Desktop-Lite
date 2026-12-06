@@ -1,5 +1,11 @@
 # Changelog
 
+## Patch 021 preparation — readiness and exit deadlines
+
+- Added separate startup and shutdown deadlines and bounded checks for pending observations.
+- Added stable timeout reporting and startup guidance to check the selected instance before retrying.
+- All 19 test scripts passed. Android guest checks remain deferred.
+
 ## Patch 021 preparation — start and stop confirmations
 
 - Runtime-mode transitions require an observation tied to the selected guest and launch session.

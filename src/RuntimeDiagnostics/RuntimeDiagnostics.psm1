@@ -53,6 +53,11 @@ function Get-AndroidDesktopLiteStartupDiagnosticCatalog {
     foreach ($sourceCode in @('ADAPTER_FAILURE', 'INVALID_ADAPTER_RESPONSE', 'SIMULATED_START_FAILURE')) {
         $catalog[$sourceCode] = @{ code = 'START_FAILED'; message = 'The runtime adapter did not complete startup.'; nextAction = 'Review the runtime configuration and retry only after its source, license, and validation checks pass.' }
     }
+    $catalog['OBSERVATION_TIMEOUT'] = @{
+        code = 'START_TIMEOUT'
+        message = 'The adapter could not confirm Android was ready before the startup deadline.'
+        nextAction = 'Check the selected instance and confirm it has stopped before retrying.'
+    }
     return $catalog
 }
 

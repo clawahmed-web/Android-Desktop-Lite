@@ -120,4 +120,80 @@ foreach ($inconclusive in @('unknown', 'wrong-state', 'throws', 'nonterminating-
     }
 }
 
-Write-Output 'PASS: runtime start and stop require matching observations for the exact guest and launch instance.'
+$guest = @{ CandidateId = 'test-guest' }
+$fixture.observation = 'matching'
+$fixture.observations = 0
+$fixture.budgets = [System.Collections.Generic.List[int]]::new()
+$pending = {
+    param($candidate, $operation, $instanceId, $remainingMilliseconds)
+    $fixture.budgets.Add($remainingMilliseconds)
+    $state = 'pending'
+    if ($fixture.budgets.Count -eq 2) {
+        $state = if ($operation -eq 'start') { 'ready' } else { 'exited' }
+    }
+    @{ candidateId = $candidate.id; instanceId = $instanceId; state = $state }
+}.GetNewClosure()
+$timedAdapter = New-AndroidDesktopLiteRuntimeAdapter @parameters -ObserveGuestState $pending `
+    -StartTimeoutMilliseconds 4000 -StopTimeoutMilliseconds 3000
+Assert-Transition (Start-AndroidDesktopLiteRuntime -Adapter $timedAdapter @guest) $true 'OK' 'running'
+if ($fixture.budgets.Count -ne 2 -or $fixture.budgets[0] -gt 4000 -or
+    $fixture.budgets[1] -ge $fixture.budgets[0] -or $fixture.budgets[1] -lt 1) {
+    throw 'Pending readiness must be rechecked with a decreasing positive budget.'
+}
+$fixture.budgets.Clear()
+Assert-Transition (Stop-AndroidDesktopLiteRuntime -Adapter $timedAdapter @guest) $true 'OK' 'stopped'
+if ($fixture.budgets.Count -ne 2 -or $fixture.budgets[0] -gt 3000 -or
+    $fixture.budgets[1] -ge $fixture.budgets[0] -or $fixture.budgets[1] -lt 1) {
+    throw 'Pending exit must use its own decreasing deadline.'
+}
+
+$stopParameters = $parameters.Clone()
+$stopParameters.Stop = {
+    param($candidate, $timeoutMilliseconds)
+    if ($timeoutMilliseconds -ne 40) { throw 'Incorrect stop dispatch budget.' }
+    @{ success = $true; code = 'OK'; state = 'stopped'; instanceId = $fixture.instanceId }
+}.GetNewClosure()
+$neverExits = {
+    param($candidate, $operation, $instanceId, $remainingMilliseconds)
+    @{ candidateId = $candidate.id; instanceId = $instanceId; state = 'pending' }
+}
+$stuckAdapter = New-AndroidDesktopLiteRuntimeAdapter @stopParameters `
+    -ObserveGuestState $neverExits -StopTimeoutMilliseconds 40
+Assert-Transition (Stop-AndroidDesktopLiteRuntime -Adapter $stuckAdapter @guest) $false 'OBSERVATION_TIMEOUT' 'unknown'
+
+$lateObserver = {
+    param($candidate, $operation, $instanceId, $remainingMilliseconds)
+    Start-Sleep -Milliseconds ($remainingMilliseconds + 15)
+    @{ candidateId = $candidate.id; instanceId = $instanceId; state = 'ready' }
+}
+$lateAdapter = New-AndroidDesktopLiteRuntimeAdapter @parameters -ObserveGuestState $lateObserver -StartTimeoutMilliseconds 200
+Assert-Transition (Start-AndroidDesktopLiteRuntime -Adapter $lateAdapter @guest) $false 'OBSERVATION_TIMEOUT' 'unknown'
+
+$slowStart = {
+    param($candidate, $timeoutMilliseconds)
+    if ($timeoutMilliseconds -ne 50) { throw 'Incorrect dispatch budget.' }
+    Start-Sleep -Milliseconds ($timeoutMilliseconds + 15)
+    @{ success = $true; code = 'OK'; state = 'running'; instanceId = $fixture.instanceId }
+}.GetNewClosure()
+$dispatchParameters = $parameters.Clone()
+$dispatchParameters.Start = $slowStart
+$dispatchAdapter = New-AndroidDesktopLiteRuntimeAdapter @dispatchParameters `
+    -ObserveGuestState $observe -StartTimeoutMilliseconds 50
+Assert-Transition (Start-AndroidDesktopLiteRuntime -Adapter $dispatchAdapter @guest) $false 'OBSERVATION_TIMEOUT' 'unknown'
+if ($fixture.observations -ne 0) { throw 'An expired dispatch must not start the observation loop.' }
+
+$mutatingStart = {
+    param($candidate)
+    $candidate.id = 'other-guest'
+    @{ success = $true; code = 'OK'; state = 'running'; instanceId = $fixture.instanceId }
+}.GetNewClosure()
+$dispatchParameters.Start = $mutatingStart
+$mutatingAdapter = New-AndroidDesktopLiteRuntimeAdapter @dispatchParameters -ObserveGuestState $observe
+Assert-Transition (Start-AndroidDesktopLiteRuntime -Adapter $mutatingAdapter @guest) $false 'INVALID_ADAPTER_RESPONSE' 'unknown'
+
+$timedAdapter.startTimeoutMilliseconds = '4000'
+$requestsBefore = $fixture.requests
+Assert-Transition (Start-AndroidDesktopLiteRuntime -Adapter $timedAdapter @guest) $false 'INVALID_ADAPTER' 'failed'
+if ($fixture.requests -ne $requestsBefore) { throw 'An invalid timeout must block dispatch.' }
+
+Write-Output 'PASS: instance-bound readiness and exit observations, bounded pending probes, and timeout reporting.'

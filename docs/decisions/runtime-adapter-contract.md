@@ -1,6 +1,6 @@
 # Runtime adapter contract
 
-**Status:** Patch 010 added the contract and its simulation tests. Patch 021 preparation adds an observation requirement for Runtime-mode transitions. The production provider and Windows guest test remain pending.
+**Status:** Patch 010 added the contract and its simulation tests. Patch 021 preparation adds an observation requirement and time limits for Runtime-mode transitions. The production provider and Windows guest test remain pending.
 
 ## Adapter descriptor
 
@@ -48,9 +48,17 @@ Start succeeds only with state running; stop succeeds only with state stopped. R
 Runtime mode requires the provider to register an `ObserveGuestState` callback before either transition is allowed. Enumeration and capability queries remain available. Simulation mode is unchanged.
 
 1. The start or stop callback performs the operation for the selected guest. With its successful result, it returns `instanceId`, a nonempty GUID naming the launch session in the provider's private ownership records. Allocate a new ID per launch. Stop uses the same instance ID as the session it stopped. The provider verifies ownership **before** acting.
-2. The adapter invokes `ObserveGuestState` with the selected candidate, operation (`start` or `stop`), and instance ID. The observer returns one record with the observed `candidateId`, the same GUID in `instanceId`, and a `state` of `ready`, `exited`, or `unknown`.
-3. Return `ready` only when the provider's documented Android readiness probe has confirmed this specific live session. Return `exited` only after observing the owned process and helpers exit. The observer needs a bounded wait. The provider retains ownership for cleanup if observation fails or is unavailable. A GUID ties the report to a session; it does not establish the underlying process or guest state.
+2. The adapter invokes `ObserveGuestState` with the selected candidate, operation (`start` or `stop`), instance ID, and remaining milliseconds. The observer returns one record with the observed `candidateId`, the same GUID in `instanceId`, and a `state` of `ready`, `exited`, `pending`, or `unknown`.
+3. Return `ready` only when the provider's documented Android readiness probe has confirmed this specific live session. Return `exited` only after observing the owned process and helpers exit. Use `pending` only when another observation may succeed within the budget. Use `unknown` when the provider cannot verify the state. The provider retains ownership for cleanup if observation fails or is unavailable. A GUID ties the report to a session; it does not establish the underlying process or guest state.
 
-Start success requires `ready` and stop success requires `exited`. Missing observer returns `INVALID_ADAPTER` before dispatch. Missing or mismatched identity, malformed observations, or multiple results return `INVALID_ADAPTER_RESPONSE`. Unknown or unexpected state and observer errors return `ADAPTER_FAILURE`. A failed confirmation leaves the public state `unknown`. The result still uses schema version 1 and omits private instance IDs and observer error details.
+Start success requires `ready` and stop success requires `exited`. Missing observer returns `INVALID_ADAPTER` before dispatch. Missing or mismatched identity, malformed observations, or multiple results return `INVALID_ADAPTER_RESPONSE`. Unknown or unexpected state and observer errors return `ADAPTER_FAILURE`. An expired operation returns `OBSERVATION_TIMEOUT`. A failed confirmation leaves the public state `unknown`. The result still uses schema version 1 and omits private instance IDs and observer error details.
 
 The test runs synthetic callbacks through both Runtime-mode entry points. The live test requires the selected runtime's actual readiness and exit observers.
+
+### Transition deadlines
+
+The Runtime-mode deadline starts before the start or stop callback and uses a monotonic clock. The constructor sets a default of 180,000 milliseconds for startup and 30,000 for shutdown. The `StartTimeoutMilliseconds` and `StopTimeoutMilliseconds` options accept whole milliseconds from 1 to 600,000. The initial time budget is the optional second positional argument to the Runtime-mode start or stop callback.
+
+The observer receives the remaining time on each probe. A matching `pending` result is rechecked after up to 100 milliseconds, capped by the remaining budget. A result that arrives at or after the deadline cannot confirm success. A timeout reports the state as unknown and skips further probes. The [startup diagnostic](runtime-diagnostic-codes.md) advises checking the selected instance before retrying.
+
+Callbacks are synchronous. Each provider must honor the supplied time budget for its own waits and child commands. The deadline prevents another probe or a late success, but cannot interrupt a blocked callback. The provider retains ownership on timeout for controlled cleanup. Simulation callbacks keep their existing signature.

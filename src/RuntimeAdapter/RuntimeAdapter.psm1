@@ -67,7 +67,9 @@ function New-AndroidDesktopLiteRuntimeAdapter {
         [Parameter(Mandatory)][scriptblock]$GetCapabilities,
         [Parameter(Mandatory)][scriptblock]$Start,
         [Parameter(Mandatory)][scriptblock]$Stop,
-        [scriptblock]$ObserveGuestState
+        [scriptblock]$ObserveGuestState,
+        [ValidateRange(1, 600000)][int]$StartTimeoutMilliseconds = 180000,
+        [ValidateRange(1, 600000)][int]$StopTimeoutMilliseconds = 30000
     )
     return [pscustomobject]@{
         schemaVersion = 1
@@ -78,6 +80,8 @@ function New-AndroidDesktopLiteRuntimeAdapter {
         start = $Start
         stop = $Stop
         observeGuestState = $ObserveGuestState
+        startTimeoutMilliseconds = $StartTimeoutMilliseconds
+        stopTimeoutMilliseconds = $StopTimeoutMilliseconds
     }
 }
 
@@ -171,21 +175,18 @@ function Get-AndroidDesktopLiteRuntimeCapabilities {
     return New-AndroidDesktopLiteRuntimeResult -Operation 'capabilities' -AdapterId $adapterId -IsSimulation $isSimulation -Success $true -Code 'OK' -State 'reported' -CandidateId $CandidateId -Capabilities $capabilities
 }
 
-function Get-AndroidDesktopLiteRuntimeObservationCode {
+function Read-AndroidDesktopLiteRuntimeObservation {
     param(
         [scriptblock]$ObserveGuestState,
         [object]$Candidate,
+        [string]$CandidateId,
         [string]$Operation,
-        [object]$Transition
+        [guid]$InstanceId,
+        [int]$RemainingMilliseconds
     )
 
-    $instanceId = Get-AndroidDesktopLiteRuntimeProperty $Transition 'instanceId'
-    if ($instanceId -isnot [guid] -or $instanceId -eq [guid]::Empty) {
-        return 'INVALID_ADAPTER_RESPONSE'
-    }
-
     try {
-        $observation = @(& $ObserveGuestState $Candidate $Operation $instanceId 2>&1)
+        $observation = @(& $ObserveGuestState $Candidate $Operation $InstanceId $RemainingMilliseconds 2>&1)
     }
     catch {
         return 'ADAPTER_FAILURE'
@@ -200,17 +201,47 @@ function Get-AndroidDesktopLiteRuntimeObservationCode {
     $observedCandidateId = Get-AndroidDesktopLiteRuntimeProperty $observation[0] 'candidateId'
     $observedInstanceId = Get-AndroidDesktopLiteRuntimeProperty $observation[0] 'instanceId'
     $observedState = Get-AndroidDesktopLiteRuntimeProperty $observation[0] 'state'
-    if ($observedCandidateId -isnot [string] -or $observedCandidateId -cne $Candidate.id -or
-        $observedInstanceId -isnot [guid] -or $observedInstanceId -ne $instanceId -or
-        $observedState -isnot [string] -or $observedState -cnotin @('ready', 'exited', 'unknown')) {
+    if ($observedCandidateId -isnot [string] -or $observedCandidateId -cne $CandidateId -or
+        $observedInstanceId -isnot [guid] -or $observedInstanceId -ne $InstanceId -or
+        $observedState -isnot [string] -or $observedState -cnotin @('ready', 'exited', 'pending', 'unknown')) {
+        return 'INVALID_ADAPTER_RESPONSE'
+    }
+    return $observedState
+}
+
+function Wait-AndroidDesktopLiteRuntimeObservation {
+    param(
+        [scriptblock]$ObserveGuestState,
+        [object]$Candidate,
+        [string]$CandidateId,
+        [string]$Operation,
+        [object]$Transition,
+        [System.Diagnostics.Stopwatch]$Clock,
+        [int]$TimeoutMilliseconds
+    )
+
+    $instanceId = Get-AndroidDesktopLiteRuntimeProperty $Transition 'instanceId'
+    if ($instanceId -isnot [guid] -or $instanceId -eq [guid]::Empty) {
         return 'INVALID_ADAPTER_RESPONSE'
     }
 
     $expectedState = if ($Operation -eq 'start') { 'ready' } else { 'exited' }
-    if ($observedState -cne $expectedState) {
-        return 'ADAPTER_FAILURE'
+    while ($true) {
+        $remaining = $TimeoutMilliseconds - $Clock.ElapsedMilliseconds
+        if ($remaining -le 0) { return 'OBSERVATION_TIMEOUT' }
+        $observedState = Read-AndroidDesktopLiteRuntimeObservation -ObserveGuestState $ObserveGuestState `
+            -Candidate $Candidate -CandidateId $CandidateId -Operation $Operation -InstanceId $instanceId `
+            -RemainingMilliseconds $remaining
+
+        # A late callback result cannot confirm success after the shared deadline.
+        $remaining = $TimeoutMilliseconds - $Clock.ElapsedMilliseconds
+        if ($remaining -le 0) { return 'OBSERVATION_TIMEOUT' }
+        if ($observedState -ceq $expectedState) { return 'OK' }
+        if ($observedState -eq 'INVALID_ADAPTER_RESPONSE') { return $observedState }
+        if ($observedState -cne 'pending') { return 'ADAPTER_FAILURE' }
+
+        Start-Sleep -Milliseconds ([int][Math]::Min(100, $remaining))
     }
-    return 'OK'
 }
 
 function Invoke-AndroidDesktopLiteRuntimeTransition {
@@ -225,8 +256,18 @@ function Invoke-AndroidDesktopLiteRuntimeTransition {
     $adapterId = [string](Get-AndroidDesktopLiteRuntimeProperty $Adapter 'adapterId')
     $isSimulation = ([string](Get-AndroidDesktopLiteRuntimeProperty $Adapter 'mode') -eq 'Simulation')
     $observeGuestState = Get-AndroidDesktopLiteRuntimeProperty $Adapter 'observeGuestState'
-    if (-not $isSimulation -and $observeGuestState -isnot [scriptblock]) {
-        return New-AndroidDesktopLiteRuntimeResult -Operation $Operation -AdapterId $adapterId -Code 'INVALID_ADAPTER' -CandidateId $CandidateId
+    if (-not $isSimulation) {
+        if ($Operation -eq 'start') {
+            $timeout = Get-AndroidDesktopLiteRuntimeProperty $Adapter 'startTimeoutMilliseconds'
+            if ($null -eq $timeout) { $timeout = 180000 }
+        }
+        else {
+            $timeout = Get-AndroidDesktopLiteRuntimeProperty $Adapter 'stopTimeoutMilliseconds'
+            if ($null -eq $timeout) { $timeout = 30000 }
+        }
+        if ($observeGuestState -isnot [scriptblock] -or $timeout -isnot [int] -or $timeout -lt 1 -or $timeout -gt 600000) {
+            return New-AndroidDesktopLiteRuntimeResult -Operation $Operation -AdapterId $adapterId -Code 'INVALID_ADAPTER' -CandidateId $CandidateId
+        }
     }
 
     $resolved = Get-AndroidDesktopLiteRuntimeCandidate -Adapter $Adapter -CandidateId $CandidateId -Operation $Operation
@@ -237,7 +278,13 @@ function Invoke-AndroidDesktopLiteRuntimeTransition {
 
     try {
         $callback = Get-AndroidDesktopLiteRuntimeProperty $Adapter $Operation
-        $raw = @(& $callback $resolved.candidate)
+        if ($isSimulation) {
+            $raw = @(& $callback $resolved.candidate)
+        }
+        else {
+            $clock = [System.Diagnostics.Stopwatch]::StartNew()
+            $raw = @(& $callback $resolved.candidate $timeout)
+        }
     }
     catch {
         return New-AndroidDesktopLiteRuntimeResult -Operation $Operation -AdapterId $adapterId -IsSimulation $isSimulation -Code 'ADAPTER_FAILURE' -CandidateId $CandidateId
@@ -255,8 +302,9 @@ function Invoke-AndroidDesktopLiteRuntimeTransition {
         return New-AndroidDesktopLiteRuntimeResult -Operation $Operation -AdapterId $adapterId -IsSimulation $isSimulation -Code 'INVALID_ADAPTER_RESPONSE' -CandidateId $CandidateId
     }
     if ($success -and -not $isSimulation) {
-        $observationCode = Get-AndroidDesktopLiteRuntimeObservationCode -ObserveGuestState $observeGuestState `
-            -Candidate $resolved.candidate -Operation $Operation -Transition $raw[0]
+        $observationCode = Wait-AndroidDesktopLiteRuntimeObservation -ObserveGuestState $observeGuestState `
+            -Candidate $resolved.candidate -CandidateId $CandidateId -Operation $Operation -Transition $raw[0] `
+            -Clock $clock -TimeoutMilliseconds $timeout
         if ($observationCode -ne 'OK') {
             return New-AndroidDesktopLiteRuntimeResult -Operation $Operation -AdapterId $adapterId `
                 -Code $observationCode -State 'unknown' -CandidateId $CandidateId

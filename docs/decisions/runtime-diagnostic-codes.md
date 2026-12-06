@@ -16,6 +16,7 @@ Version 1 accepts exactly `schemaVersion` (integer `1`) and `failureCode` (an up
 | `UNSUPPORTED_ARGUMENT`, `INVALID_ARGUMENT_ALLOWLIST` | `UNSUPPORTED_ARGUMENT` | The runtime arguments are not supported by the selected adapter. | Remove unsupported tokens using options documented for the selected adapter. |
 | `PERMISSION_DENIED` | `ACCESS_DENIED` | The runtime could not access a required user-selected resource. | Choose a location available to your account and review its permissions. |
 | `RESOURCE_UNAVAILABLE` | `RESOURCE_UNAVAILABLE` | The host does not currently meet the selected runtime resource needs. | Close optional apps or choose a less demanding supported profile. |
+| `OBSERVATION_TIMEOUT` | `START_TIMEOUT` | Android readiness could not be confirmed before the startup deadline. | Check the selected instance and confirm it has stopped before retrying. |
 | `ADAPTER_FAILURE`, `INVALID_ADAPTER_RESPONSE`, `SIMULATED_START_FAILURE` | `START_FAILED` | The runtime adapter did not complete startup. | Review the runtime configuration and retry only after source, license, and validation checks pass. |
 
 Each result includes a stable `code`, generic `message`, and human-readable `nextAction`. Unknown but well-formed codes map to `UNKNOWN_STARTUP_FAILURE` and a generic next action without echoing the unknown identifier. Results contain only the stable diagnostic code, generic message, next action, and known/unknown state. They never contain raw exception text or input paths.

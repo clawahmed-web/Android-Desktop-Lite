@@ -42,6 +42,11 @@ foreach ($failureCode in @('ADAPTER_FAILURE', 'INVALID_ADAPTER_RESPONSE', 'SIMUL
     $null = Assert-KnownDiagnostic $failureCode 'START_FAILED'
 }
 
+$timeout = Assert-KnownDiagnostic 'OBSERVATION_TIMEOUT' 'START_TIMEOUT'
+if ($timeout.nextAction -notmatch 'stopped before retrying') {
+    throw 'Timeout recovery guidance must call for checking the selected instance before a retry.'
+}
+
 $unknown = Resolve-AndroidDesktopLiteStartupDiagnostic -Request (New-DiagnosticRequest 'FUTURE_PRIVATE_CODE')
 if (-not $unknown.success -or $unknown.knownCode -or $unknown.code -ne 'UNKNOWN_STARTUP_FAILURE' -or
     ($unknown | ConvertTo-Json -Compress) -match 'FUTURE_PRIVATE_CODE') {
@@ -69,3 +74,4 @@ if ((Resolve-AndroidDesktopLiteStartupDiagnostic -Request $null).code -ne 'INVAL
 }
 
 Write-Output 'PASS: known and unknown startup mappings, actionable guidance, malformed/sensitive input redaction, and no process/network APIs.'
+
