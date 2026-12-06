@@ -27,7 +27,7 @@ Checked on 2026-12-06. No specific Android guest/runtime has been selected and a
 
 No guest start, readiness, stop, timeout, or cleanup test was run. No SDK terms were accepted, no artifact was downloaded or installed, and no boot setting was changed. Patch 018 acceptance remains incomplete; keep the count at 17 complete and 183 remaining.
 
-To resume, the user must select a specific guest and provide an intended Windows test host with the guest ready. The user must review and accept any applicable terms personally unless explicitly authorizing a specific install/acquisition step. Verify virtualization and the reversible start/stop plan on that host before launch. Do not proceed to Patch 019 until Patch 018 passes or the user explicitly changes the roadmap order.
+To resume, the user must select a specific guest and provide an intended Windows test host with the guest ready. The user must review and accept any applicable terms personally. Any acquisition or installation authorization is a separate decision. Verify virtualization and the reversible start/stop plan on that host before launch. The user deferred the live guest test while repository work continues. Prepare Patch 019's measurement method next. Keep Patch 018 open and follow [the start and stop procedure](tests/runtime-poc/START_STOP.md) when a test guest is ready.
 
 Work Cloud can continue repository-only work while this PC is off, but it does not establish the state of this Windows host or by itself satisfy Patch 018's guest start/stop acceptance. See HANDOVER.md.
 

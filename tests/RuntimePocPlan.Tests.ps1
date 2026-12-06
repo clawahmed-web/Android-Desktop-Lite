@@ -44,4 +44,20 @@ if ($plan -match 'sdkmanager\s+--licenses') {
     throw 'Plan must not automate acceptance of SDK terms.'
 }
 
-Write-Output 'PASS: runtime POC plan includes candidate, provenance, host, test, stop, and consent gates.'
+$lifecyclePath = Join-Path $PSScriptRoot 'runtime-poc\START_STOP.md'
+$lifecycle = [System.IO.File]::ReadAllText($lifecyclePath)
+if (-not $plan.Contains('](START_STOP.md)')) {
+    throw 'Runtime POC plan must link to the live start and stop procedure.'
+}
+foreach ($scenario in @('Start and ready', 'Graceful stop', 'Readiness timeout', 'Cleanup and host comparison')) {
+    if (-not $lifecycle.Contains("| $scenario |")) {
+        throw "Lifecycle procedure is missing scenario: $scenario"
+    }
+}
+foreach ($check in @('Target instance reports Android ready', 'Documented graceful shutdown', 'Readiness timeout and recovery', 'Owned process and helper cleanup', 'Windows boot configuration comparison')) {
+    if (-not $template.Contains("| $check | NOT RUN |")) {
+        throw "Lifecycle results template is missing an untested check: $check"
+    }
+}
+
+Write-Output 'PASS: runtime POC procedures and templates include the lifecycle acceptance checks.'

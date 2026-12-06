@@ -1,7 +1,7 @@
 # Changelog
 
 ## Patch 018 — preflight checkpoint (incomplete)
-- Recorded that the approved-guest start/stop proof of concept is NOT RUN.
+- Added a bounded live start/stop procedure and a private result template for instance ownership, readiness, graceful stop, timeout, cleanup, and before/after boot comparison. Procedure lint passed. Live acceptance is deferred and NOT RUN.
 - No guest/runtime is selected; license/redistribution approval and intended-host virtualization remain unresolved.
 - No code or host settings changed; no terms accepted and no artifact downloaded or installed.
 - Patch count remains 17 of 200 complete; 183 remain. This checkpoint does not mark Patch 018 complete.

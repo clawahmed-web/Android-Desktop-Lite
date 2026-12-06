@@ -44,6 +44,20 @@ Status values: PASS / FAIL / BLOCKED / NOT RUN
 | Shutdown/process cleanup | NOT RUN | |
 | CPU/RAM observations | NOT RUN | |
 
+## Patch 018 lifecycle acceptance
+
+- Runtime and guest profile reference:
+- Clock source and readiness/shutdown deadlines:
+- Instance ownership evidence type:
+
+| Check | Status | Sanitized observation |
+|---|---|---|
+| Target instance reports Android ready | NOT RUN | |
+| Documented graceful shutdown | NOT RUN | |
+| Readiness timeout and recovery | NOT RUN | |
+| Owned process and helper cleanup | NOT RUN | |
+| Windows boot configuration comparison | NOT RUN | |
+
 ## Conclusion
 
 - Product runtime decision: NOT SELECTED

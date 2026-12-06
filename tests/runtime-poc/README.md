@@ -50,6 +50,8 @@ Before running any guest, copy tests/runtime-poc/results/TEMPLATE.md to a privat
 - Start/end time and whether the test was cold or warm.
 - Sanitized logs and screenshots only. Do not commit user data, account credentials, app data, or proprietary images.
 
+For Patch 018, follow the [live start and stop procedure](START_STOP.md) and fill in the lifecycle acceptance section in the private result record.
+
 ## Test sequence
 
 1. Host gate: run tools/Get-HostCapabilities.ps1 and save the JSON privately. If virtualization state is unknown, classify acceleration as BLOCKED.

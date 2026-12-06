@@ -241,6 +241,6 @@ Unknown host capabilities remain null and include limitation messages. No system
 | Guest start, readiness, stop, timeout, cleanup | NOT RUN | No Android guest was launched. |
 | SDK terms, artifact download/install, boot settings | NOT PERFORMED | No terms were accepted, no artifact was downloaded or installed, and no boot settings were changed. |
 
-Patch 018 acceptance is incomplete. Keep 17/200 complete and 183 remaining; do not advance to Patch 019 until the acceptance criteria pass or the user changes the roadmap order.
+Patch 018 preparation: `pwsh -NoLogo -NoProfile -File tests/RuntimePocPlan.Tests.ps1` — PASS. The test verifies the procedures and private template. Real guest launch and acceptance remain NOT RUN. Prepare the independent Patch 019 method while live acceptance is deferred.
 
 Preflight documentation checkpoint: fb91b643a51f425bfbd27cd8edd27171b019c77c (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/fb91b643a51f425bfbd27cd8edd27171b019c77c). Parent main: da4f547e057d126abf79b1cedafda1acf60b9487.

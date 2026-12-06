@@ -9,7 +9,7 @@ Use branch main. Start by reading AGENTS.md, PROGRESS.md, NEXT_PATCH.md, and the
 
 Start a separate Work task in Cloud; this local task cannot switch execution to Cloud mid-turn. The available Default environment is ready, but this session reports no repository attached. In a new Cloud task, choose Work in → Cloud → Default environment, connect GitHub and give Codex access to `clawahmed-web/Android-Desktop-Lite`; if repository access is not offered there, create a reusable Cloud environment, select this repository, publish it, and start the task from that environment. Official instructions: [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments) and [Get started with Work](https://learn.chatgpt.com/docs/get-started-with-work).
 
-Ask the Cloud task to read `AGENTS.md` in full, then `PROGRESS.md`, `NEXT_PATCH.md`, and the latest commit on `main`. Continue only in this Android Desktop Lite repository. Cloud can continue repository work while this PC is off; it does not establish this Windows host's virtualization state or satisfy Patch 018's real guest start/stop test by itself. Patch 018 is currently NOT RUN and acceptance is incomplete. Do not move to Patch 019 until it passes or the user explicitly changes the roadmap order.
+Ask the Cloud task to read `AGENTS.md` in full, then `PROGRESS.md`, `NEXT_PATCH.md`, and the latest commit on `main`. Continue only in this Android Desktop Lite repository. Cloud can continue repository work while this PC is off; it does not establish this Windows host's virtualization state or satisfy Patch 018's real guest start/stop test by itself. Patch 018 is currently NOT RUN and acceptance is incomplete. The user deferred the live guest test while repository work continues.
 ## Verified patches
 Patch 001:
 144dc0255d5473fb773f405822254849e2aeaece
@@ -53,4 +53,4 @@ Preflight evidence is limited to this task execution environment: adb, emulator,
 All four inventory entries remain unapproved for redistribution. QEMU is a backend only and requires a separate Android guest. No runtime or image was downloaded, installed, or launched.
 
 ## Next patch
-Patch 018 is not complete. No approved guest is selected; test-host virtualization is unverified and all guest lifecycle checks are NOT RUN. See NEXT_PATCH.md and patches/018.md. Do not claim acceptance or advance to Patch 019 yet.
+Patch 018 is not complete. No approved guest is selected; test-host virtualization is unverified and all guest lifecycle checks are NOT RUN. Follow [the live test procedure](tests/runtime-poc/START_STOP.md) when the approved guest and host are ready. Continue Patch 019's offline measurement preparation first.
