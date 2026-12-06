@@ -1,5 +1,21 @@
 # Test report
 
+## Patch 007 — 2026-12-06
+
+Implementation commit d2594f2a8522f1115158d0bf38beabd87930f816 is verified on main. The parent-to-commit tree comparison found exactly the 14 documented changed blobs, with every remote blob SHA matching the uploaded content.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Baseline fixtures | PASS | tests/HostBaseline.Tests.ps1; complete, failing, unknown, mixed-known-failure, old report without optional storage, CPU parsing, invalid input, strict output shape, and local CLI cases. |
+| Host capability schema and regression | PASS | tests/HostProbe.Tests.ps1 and tests/HostCapabilitiesSchema.Tests.ps1; system-volume measurement plus backward-compatible reports without it. |
+| Existing patch regressions | PASS | tests/RuntimePocPlan.Tests.ps1, tests/LicenseInventory.Tests.ps1, tests/ArtifactHash.Tests.ps1, tests/SafeDiagnosticReport.Tests.ps1, and tools/Test-LicenseInventory.ps1. |
+| Roadmap numbering | PASS | 200 unique patch IDs from 001 through 200. |
+| Current managed-host result | UNKNOWN overall | Windows 10+, x64, recognized Intel Core generation 12, and 16.87 GB physical memory passed. Firmware virtualization and system-volume free space were unavailable. |
+| Host mutation/network review | PASS | Checker source and tests confirm no configuration-setting or download commands; live check did not change host settings. |
+| Android guest proof of concept | NOT RUN | No runtime image was installed or launched; this baseline is not runtime compatibility evidence. |
+
+The 16 GB memory/storage and CPU-generation values are an Android Studio/Emulator reference profile, not product-wide approved requirements. Disk free space is measured on the Windows system volume and may differ from a future user-selected runtime volume.
+
 ## Patch 006 — 2026-12-06
 
 Commit 106eb06e7f8b9477679a1fe444d68322c3034599 is verified on main; remote tree daf1a8765da995341f85f7899f9aa11136429066 contains exactly the 13 documented changed files.

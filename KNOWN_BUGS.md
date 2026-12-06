@@ -4,6 +4,7 @@
 - No Android guest runtime is selected, integrated, or launched.
 - No APK installer, UI shell, Phone Link, controller layer, portable mode, or root mode exists yet.
 - Runtime licensing and redistribution require a component-level review before choosing a product image.
+- The runtime proof of concept has not been executed.
 
 ## Environment limitations observed during Patch 001
 - CIM access is blocked in this managed execution environment.
@@ -11,5 +12,6 @@
 - GPU adapter details and firmware virtualization status therefore remain unknown.
 - Android SDK tools are not installed or discoverable on PATH.
 - Direct git clone could not resolve github.com; the connected GitHub API is available for read/write operations.
+- Patch 007 could not read firmware virtualization or Windows system-volume free space in this managed execution environment; the checker correctly returned UNKNOWN for both.
 
 These are unverified environment capabilities, not confirmed defects on the user's personal PC.

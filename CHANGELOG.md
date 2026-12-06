@@ -5,6 +5,7 @@
 - Added a backward-compatible optional free-space measurement to host report schema version 1.
 - Kept all external numeric and CPU values labeled as Android Studio/Emulator reference values; no universal Android Desktop Lite hardware minimum was introduced.
 - Added complete, failing, unknown, legacy-report, CPU-generation, CLI, and no-mutation tests.
+- Implementation commit d2594f2a8522f1115158d0bf38beabd87930f816 is verified on main.
 
 ## Patch 006 — Safe diagnostic report
 - Added an explicit field allowlist and versioned report schema.

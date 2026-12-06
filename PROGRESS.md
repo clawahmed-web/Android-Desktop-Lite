@@ -16,8 +16,8 @@
 - Patch 005 implementation commit: 92142d2b31eccbd7439f4987b6998e39608fea39 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/92142d2b31eccbd7439f4987b6998e39608fea39)
 - Latest main before Patch 006: aa2f2a6f9fa043d9f061d0fc28f65ab882d9f53a
 - Patch 006 implementation commit: 106eb06e7f8b9477679a1fe444d68322c3034599 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/106eb06e7f8b9477679a1fe444d68322c3034599)
-- Current patch: 007 — ready to start; Patch 006 is remotely verified.
-- Completed patches: 6 of 200; 194 remain.
+- Current patch: 008 — virtualization and Windows Hypervisor Platform probe improvements.
+- Completed patches: 7 of 200; 193 remain.
 - Before Patch 001, the repository contained only AGENTS.md and a title-only README.md; no Android implementation existed.
 - Direct git clone was blocked because this environment could not resolve github.com. Local files are tested in the permitted scratch workspace; GitHub API is used for remote publication and verification.
 - No code from the separate AI project was read or changed.
@@ -134,6 +134,18 @@ Changed files (13):
 - tools/New-SafeDiagnosticReport.ps1
 - tests/SafeDiagnosticReport.Tests.ps1
 
+## Patch 007 — verified
+
+Added a Windows host baseline checker with six pass/fail/unknown checks. Numeric RAM and storage thresholds, supported CPU examples, and Windows requirements are labeled as an Android Studio/Emulator reference profile; they are not product-wide requirements. Added an optional, backward-compatible Windows system-volume free-space measurement to host report schema version 1.
+
+- Implementation commit: d2594f2a8522f1115158d0bf38beabd87930f816
+- URL: https://github.com/clawahmed-web/Android-Desktop-Lite/commit/d2594f2a8522f1115158d0bf38beabd87930f816
+- Parent: 1b9042ec52be1ae5fe3e3210de4bc04dee9a3589
+- Verified main head at implementation: d2594f2a8522f1115158d0bf38beabd87930f816
+- Tree: 83e60a53e29f412e22976e3cf4adb8074baf230e; exactly 14 changed file blobs verified against the parent tree.
+- Test commands and live host result are recorded in TEST_REPORT.md.
+- Runtime guest proof of concept remains NOT RUN.
+
 ## Next patch
 
-Patch 007 adds a Windows host baseline checker with pass/fail/unknown results. Start from the latest main head and compare it with NEXT_PATCH.md.
+Patch 008 improves read-only virtualization and WHPX state reporting. Start from the latest main head and compare it with NEXT_PATCH.md.
