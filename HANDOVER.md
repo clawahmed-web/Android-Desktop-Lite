@@ -54,6 +54,8 @@ All four inventory entries remain unapproved for redistribution. QEMU is a backe
 
 ## Next patch
 
+Verified reference preparation commit on main: [87eb301](https://github.com/clawahmed-web/Android-Desktop-Lite/commit/87eb3010e4ef4fbeed5f77ac1636e033e1b77efa).
+
 Verified deadline preparation commit on main: [a1d8b95](https://github.com/clawahmed-web/Android-Desktop-Lite/commit/a1d8b95638a9985f3feb996b8d50603daa0cf7f1).
 
 Verified preparation commit on main: [34911ff](https://github.com/clawahmed-web/Android-Desktop-Lite/commit/34911ff3a48a3d82b6175ee223da775b96661968).

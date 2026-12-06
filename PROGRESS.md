@@ -282,4 +282,6 @@ Added separate monotonic deadlines for Runtime-mode start and stop. Pending repo
 
 ### Patch 021 Android Emulator reference preparation
 
+Verified reference preparation commit on main: [87eb301](https://github.com/clawahmed-web/Android-Desktop-Lite/commit/87eb3010e4ef4fbeed5f77ac1636e033e1b77efa).
+
 The [reference check](docs/decisions/android-emulator-reference-check.md) reads installed emulator, platform tools, and AOSP x86_64 image metadata for one explicitly chosen SDK and AVD. All 20 PowerShell scripts passed. The temporary junction check was denied by the task host. A separate read-only check rejected an existing Windows reparse point. The checked SDK location on the task host was absent. The user's Windows test host, actual guest boot, and production runtime selection remain pending.

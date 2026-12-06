@@ -2,6 +2,8 @@
 
 ## Patch 021 preparation — Android Emulator reference
 
+Verified reference preparation commit on main: [87eb301](https://github.com/clawahmed-web/Android-Desktop-Lite/commit/87eb3010e4ef4fbeed5f77ac1636e033e1b77efa).
+
 | Check | Result | Evidence |
 |---|---|---|
 | Metadata inventory | PASS | `pwsh -NoProfile -File tests/AndroidEmulatorReference.Tests.ps1` verifies parsed package versions, expected paths and supported guest details, failure scenarios, privacy, and unchanged fixture contents. |
