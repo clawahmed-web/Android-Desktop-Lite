@@ -1,0 +1,28 @@
+# Codex handover — Android Desktop Lite
+
+## Current state
+Repository is public and independent of the AI project. No implementation patch has been completed. Begin Patch 001. This document records the user's requirements, not implemented features.
+
+## Approved scope
+Build a lightweight Windows x64 application hosting a genuine Android runtime, like a more flexible BlueStacks, not a mandatory boot OS. Phone-like Android home, lock screen, notifications, quick settings, widgets, settings, recent apps, file manager, Arabic/English, portrait/landscape/tablet/desktop modes. Use a legally available upstream runtime; verify licensing, Windows hypervisor, graphics acceleration, x86/ARM compatibility and performance. No promise of 100% app compatibility. Local-first, no mandatory subscription or cloud.
+
+Storage: installed, portable (USB program with guest/app/game/data/cache storage on chosen PC disk), and full portable modes. Small USB footprint desirable; 4 GB not guaranteed. USB boot only optional future extension.
+
+Installer: APK, split APK/APKS/APKM, XAPK, OBB, drag/drop and batch installs, app manager, signature/version/ABI/min SDK validation, dependency diagnostics. Identify missing OBB/splits when feasible; import from phone/PC or offer authorized official/licensed downloads with version/hash checks and user consent. If unavailable, report it. Play Store optional; Lite without Google services, Google edition using legitimate images/services per terms. External stores and APK installs remain independent. Never bypass Play Integrity or anti-cheat.
+
+Controller Studio: Xbox/PlayStation/generic controllers over USB/Bluetooth, XInput/DirectInput/HID where supported. Native controller input preferred; touch mapping where allowed. Visual draggable mapping editor, resize, opacity, analog sensitivity/dead zone, profiles per game, multiple profiles, live test, quick edit, import/export. Save & Play hides all mapping marks by default while controls keep working. Keyboard/mouse, multi-controller, FPS, recording, resolution, graphics profiles, fullscreen and vibration if supported.
+
+Phone Link: bidirectional file/folder transfer between real phone, Windows and Android guest; explicitly authorized shared folders, touchpad/mouse, Arabic/English keyboard, mobile gamepad, screen mirroring, guest control, optional separate authorization for Windows control, app launch, clipboard/audio/notifications opt-in. LAN without internet and USB where feasible; authenticated QR pairing, encryption, device revocation, no exposed unauthenticated control. Internet remote access optional/off by default. Camera, microphone, GPS and sensors consent-based. Host must be awake.
+
+Theme & Design Studio: icons, fonts, backgrounds, themes, lock screen, boot screen, animations, navigation, folders, quick settings and system UI where feasible; import/export. Hardware manager: safe CPU/RAM/GPU allocation, renderer, resolution/FPS profiles, Lite/Normal/Gaming/Custom modes, multi-instance and separate Windows app windows where feasible. Do not promise full native GPU performance.
+
+Root Mode: manual per-instance switch only, OFF by default, explicit confirmation and guest restart if needed, preserve data where feasible, per-app privileges and audit if supported. Separate images if needed. No automatic root or integrity bypass.
+
+## 200-patch roadmap
+001–020 foundation and runtime evaluation; 021–040 actual Android guest integration; 041–060 compatibility and smart installer; 061–080 graphics and performance; 081–100 UI/themes; 101–120 storage/portable; 121–140 Phone Link; 141–160 gaming/controllers; 161–180 security/backups/updates/root; 181–200 testing/stability. Move high-risk gaming, Play Store and Phone Link feasibility tests earlier as needed. Generate explicit numbered tasks with acceptance criteria.
+
+## Agent workflow
+Read this file and latest main before editing. Preserve existing changes; never reset or force-push. For each patch implement real changes, test, record changed files, commands, test results, known limitations, next steps. Create README.md, PROJECT_SPEC.md, ROADMAP.md, PROGRESS.md, CHANGELOG.md, NEXT_PATCH.md, KNOWN_BUGS.md, ARCHITECTURE.md, TEST_REPORT.md, USER_REQUIREMENTS.md, HANDOVER.md and patches/NNN.md. Keep them current. One commit per patch, push to GitHub when authorized; if using PR, record branch and PR, do not claim main updated until merged. Verify remote state. Never mark untested functionality as passed. Do not publish secrets, personal data, user APKs, proprietary runtime images or phone pairing credentials. Use GitHub as the cross-laptop source of truth. Do not modify the AI repository.
+
+## Next: Patch 001
+Create documented repository foundation, host capability probe and tests, runtime decision matrix (evaluate official Android Emulator and suitable open-source alternatives with current licensing and Windows support), then establish a minimal reproducible proof of concept plan. Record exact results and blockers. A diagnostic prototype is not an emulator. Continue sequentially from latest verified patch.
