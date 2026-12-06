@@ -18,7 +18,7 @@
 - Patch 006 implementation commit: 106eb06e7f8b9477679a1fe444d68322c3034599 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/106eb06e7f8b9477679a1fe444d68322c3034599)
 - Patch 012 implementation commit: fe14668b748dec24934f23bf1ddad82f11c4dcbb (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/fe14668b748dec24934f23bf1ddad82f11c4dcbb).
 - Patch 013 implementation commit: 01d4780a5ff5dc72cd944e3709b7461644ff7f50 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/01d4780a5ff5dc72cd944e3709b7461644ff7f50).
-- Patch 018 live guest acceptance deferred. Patches 019 and 020 are complete. Patch 021 is blocked pending runtime selection.
+- Patch 018 live guest acceptance deferred. Patches 019 and 020 are complete. Patch 021 observation validation is prepared. Its concrete provider is blocked pending runtime selection.
 - Completed patches: 19 of 200; 181 remain.
 - Before Patch 001, the repository contained only AGENTS.md and a title-only README.md; no Android implementation existed.
 - Direct git clone was blocked because this environment could not resolve github.com. Local files are tested in the permitted scratch workspace; GitHub API is used for remote publication and verification.
@@ -267,3 +267,7 @@ Defined cold and warm boot, normalized idle CPU, summed working set, and frame t
 Verified Patch 020 commit on main: [33e2c08](https://github.com/clawahmed-web/Android-Desktop-Lite/commit/33e2c08e8be23aa2ca66360120e2a5c745308f73).
 
 The [runtime selection decision](docs/decisions/runtime-selection.md) is DEFERRED for the four recorded entries. It records candidate-specific reasons, the evidence required to reopen the decision, and the condition for implementing Patch 021. The decision check and all 18 PowerShell regression scripts passed. Guest and performance checks remain NOT RUN. Next action follows the deferred Patch 018 procedure once a specific guest and Windows test host are available.
+
+## Patch 021 — adapter preparation verified offline
+
+The [adapter contract](docs/decisions/runtime-adapter-contract.md) now requires Runtime-mode start and stop to confirm Android readiness and process exit for the selected guest and launch session. It rejects missing, malformed, stale, and inconclusive observations and keeps existing simulation and query behavior. The targeted test and all 19 PowerShell test scripts passed. The production provider and actual Android test remain pending. Patch 021 is incomplete. 19 of 200 patches are complete and 181 remain.

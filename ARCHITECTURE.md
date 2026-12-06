@@ -95,3 +95,7 @@ Startup diagnostics are a pure mapping from stable failure codes to generic mess
 ## Patch 019 measurement boundary
 
 The [runtime performance protocol](docs/decisions/runtime-performance-baseline.md) defines comparable cold and warm boot, idle CPU and working set, and frame timing. The offline summary calculator accepts sanitized numeric samples. Measurements originate from the approved runtime on the intended Windows test host.
+
+## Patch 021 preparation
+
+The shared Runtime-mode adapter validates a separate readiness or exit observation for the chosen guest and launch session. Providers will supply the actual Windows process ownership and Android readiness probes behind this boundary. See the [adapter contract](docs/decisions/runtime-adapter-contract.md).

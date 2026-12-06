@@ -1,7 +1,7 @@
 # Codex handover — Android Desktop Lite
 
 ## Current state
-Repository is public and independent of the AI project. Patches 001–017, 019, and 020 are complete. Patch 018 live acceptance is deferred. Patch 021 requires the selected runtime. Patch 017 diagnostic mapper commit: a397c0f7b13f7da1754d228671b813c2ae739e1c. It maps failures without starting a process or exposing raw exception data.
+Repository is public and independent of the AI project. Patches 001–017, 019, and 020 are complete. Patch 018 live acceptance is deferred. Patch 021 has a tested start/stop observation requirement. Its provider still requires the selected runtime. Patch 017 diagnostic mapper commit: a397c0f7b13f7da1754d228671b813c2ae739e1c. It maps failures without starting a process or exposing raw exception data.
 
 ## Approved scope
 Build a lightweight Windows x64 application hosting a genuine Android runtime, like a more flexible BlueStacks, not a mandatory boot OS. Phone-like Android home, lock screen, notifications, quick settings, widgets, settings, recent apps, file manager, Arabic/English, portrait/landscape/tablet/desktop modes. Use a legally available upstream runtime; verify licensing, Windows hypervisor, graphics acceleration, x86/ARM compatibility and performance. No promise of 100% app compatibility. Local-first, no mandatory subscription or cloud.

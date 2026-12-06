@@ -1,5 +1,13 @@
 # Test report
 
+## Patch 021 preparation — runtime observation requirement
+
+| Check | Result | Evidence |
+|---|---|---|
+| Runtime-mode transition confirmations | PASS | `pwsh -NoLogo -NoProfile -File tests/RuntimeAdapterObservation.Tests.ps1` exercises both entry points with synthetic callbacks, including rejection before dispatch when the observer is absent, privacy of error details and session IDs, and refusal of stale or unconfirmed evidence. |
+| Regression suite | PASS | All 19 `tests/*.Tests.ps1` scripts passed. |
+| Selected runtime adapter and live guest | NOT RUN | Waiting for an approved runtime pair and target-host evidence. |
+
 ## Patch 020 — runtime selection gate
 
 Verified Patch 020 commit on main: [33e2c08](https://github.com/clawahmed-web/Android-Desktop-Lite/commit/33e2c08e8be23aa2ca66360120e2a5c745308f73).

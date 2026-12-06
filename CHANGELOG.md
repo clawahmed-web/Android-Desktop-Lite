@@ -1,5 +1,11 @@
 # Changelog
 
+## Patch 021 preparation — start and stop confirmations
+
+- Runtime-mode transitions require an observation tied to the selected guest and launch session.
+- Added synthetic callback tests for matching, missing, stale, malformed, and inconclusive observations.
+- All 19 PowerShell scripts passed. The selected provider and live acceptance are pending.
+
 ## Patch 020 — runtime selection gate
 - Documented the reasons for deferring selection and the checks needed to reopen it.
 - Added a consistency check between the decision and the four current inventory entries.

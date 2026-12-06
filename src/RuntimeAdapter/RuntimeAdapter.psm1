@@ -5,13 +5,15 @@ function Get-AndroidDesktopLiteRuntimeProperty {
         [Parameter(Mandatory)][AllowNull()][object]$InputObject,
         [Parameter(Mandatory)][string]$Name
     )
+    if ($null -eq $InputObject) { return $null }
+    # Preserve collection types so a single-item array cannot pass a scalar check.
     if ($InputObject -is [System.Collections.IDictionary]) {
-        if ($InputObject.Contains($Name)) { return $InputObject[$Name] }
+        if ($InputObject.Contains($Name)) { return ,$InputObject[$Name] }
         return $null
     }
     $property = $InputObject.PSObject.Properties[$Name]
     if ($null -eq $property) { return $null }
-    return $property.Value
+    return ,$property.Value
 }
 
 function Test-AndroidDesktopLiteRuntimeAdapter {
@@ -64,7 +66,8 @@ function New-AndroidDesktopLiteRuntimeAdapter {
         [Parameter(Mandatory)][scriptblock]$Enumerate,
         [Parameter(Mandatory)][scriptblock]$GetCapabilities,
         [Parameter(Mandatory)][scriptblock]$Start,
-        [Parameter(Mandatory)][scriptblock]$Stop
+        [Parameter(Mandatory)][scriptblock]$Stop,
+        [scriptblock]$ObserveGuestState
     )
     return [pscustomobject]@{
         schemaVersion = 1
@@ -74,6 +77,7 @@ function New-AndroidDesktopLiteRuntimeAdapter {
         getCapabilities = $GetCapabilities
         start = $Start
         stop = $Stop
+        observeGuestState = $ObserveGuestState
     }
 }
 
@@ -167,6 +171,48 @@ function Get-AndroidDesktopLiteRuntimeCapabilities {
     return New-AndroidDesktopLiteRuntimeResult -Operation 'capabilities' -AdapterId $adapterId -IsSimulation $isSimulation -Success $true -Code 'OK' -State 'reported' -CandidateId $CandidateId -Capabilities $capabilities
 }
 
+function Get-AndroidDesktopLiteRuntimeObservationCode {
+    param(
+        [scriptblock]$ObserveGuestState,
+        [object]$Candidate,
+        [string]$Operation,
+        [object]$Transition
+    )
+
+    $instanceId = Get-AndroidDesktopLiteRuntimeProperty $Transition 'instanceId'
+    if ($instanceId -isnot [guid] -or $instanceId -eq [guid]::Empty) {
+        return 'INVALID_ADAPTER_RESPONSE'
+    }
+
+    try {
+        $observation = @(& $ObserveGuestState $Candidate $Operation $instanceId 2>&1)
+    }
+    catch {
+        return 'ADAPTER_FAILURE'
+    }
+    foreach ($item in $observation) {
+        if ($item -is [System.Management.Automation.ErrorRecord]) { return 'ADAPTER_FAILURE' }
+    }
+    if ($observation.Count -ne 1) {
+        return 'INVALID_ADAPTER_RESPONSE'
+    }
+
+    $observedCandidateId = Get-AndroidDesktopLiteRuntimeProperty $observation[0] 'candidateId'
+    $observedInstanceId = Get-AndroidDesktopLiteRuntimeProperty $observation[0] 'instanceId'
+    $observedState = Get-AndroidDesktopLiteRuntimeProperty $observation[0] 'state'
+    if ($observedCandidateId -isnot [string] -or $observedCandidateId -cne $Candidate.id -or
+        $observedInstanceId -isnot [guid] -or $observedInstanceId -ne $instanceId -or
+        $observedState -isnot [string] -or $observedState -cnotin @('ready', 'exited', 'unknown')) {
+        return 'INVALID_ADAPTER_RESPONSE'
+    }
+
+    $expectedState = if ($Operation -eq 'start') { 'ready' } else { 'exited' }
+    if ($observedState -cne $expectedState) {
+        return 'ADAPTER_FAILURE'
+    }
+    return 'OK'
+}
+
 function Invoke-AndroidDesktopLiteRuntimeTransition {
     param(
         [Parameter(Mandatory)][object]$Adapter,
@@ -176,14 +222,19 @@ function Invoke-AndroidDesktopLiteRuntimeTransition {
     if (-not (Test-AndroidDesktopLiteRuntimeAdapter $Adapter)) {
         return New-AndroidDesktopLiteRuntimeResult -Operation $Operation -Code 'INVALID_ADAPTER'
     }
+    $adapterId = [string](Get-AndroidDesktopLiteRuntimeProperty $Adapter 'adapterId')
+    $isSimulation = ([string](Get-AndroidDesktopLiteRuntimeProperty $Adapter 'mode') -eq 'Simulation')
+    $observeGuestState = Get-AndroidDesktopLiteRuntimeProperty $Adapter 'observeGuestState'
+    if (-not $isSimulation -and $observeGuestState -isnot [scriptblock]) {
+        return New-AndroidDesktopLiteRuntimeResult -Operation $Operation -AdapterId $adapterId -Code 'INVALID_ADAPTER' -CandidateId $CandidateId
+    }
+
     $resolved = Get-AndroidDesktopLiteRuntimeCandidate -Adapter $Adapter -CandidateId $CandidateId -Operation $Operation
     if ($null -ne $resolved.error) { return $resolved.error }
     if ($resolved.candidate.kind -ne 'guest') {
-        return New-AndroidDesktopLiteRuntimeResult -Operation $Operation -AdapterId ([string]$Adapter.adapterId) -IsSimulation ($Adapter.mode -eq 'Simulation') -Code 'UNSUPPORTED_TARGET_KIND' -CandidateId $CandidateId
+        return New-AndroidDesktopLiteRuntimeResult -Operation $Operation -AdapterId $adapterId -IsSimulation $isSimulation -Code 'UNSUPPORTED_TARGET_KIND' -CandidateId $CandidateId
     }
 
-    $adapterId = [string](Get-AndroidDesktopLiteRuntimeProperty $Adapter 'adapterId')
-    $isSimulation = ([string](Get-AndroidDesktopLiteRuntimeProperty $Adapter 'mode') -eq 'Simulation')
     try {
         $callback = Get-AndroidDesktopLiteRuntimeProperty $Adapter $Operation
         $raw = @(& $callback $resolved.candidate)
@@ -202,6 +253,14 @@ function Invoke-AndroidDesktopLiteRuntimeTransition {
         ($success -and ($code -ne 'OK' -or $state -ne $(if ($Operation -eq 'start') { 'running' } else { 'stopped' }))) -or
         (-not $success -and $code -notin @('ADAPTER_FAILURE', 'INVALID_TRANSITION'))) {
         return New-AndroidDesktopLiteRuntimeResult -Operation $Operation -AdapterId $adapterId -IsSimulation $isSimulation -Code 'INVALID_ADAPTER_RESPONSE' -CandidateId $CandidateId
+    }
+    if ($success -and -not $isSimulation) {
+        $observationCode = Get-AndroidDesktopLiteRuntimeObservationCode -ObserveGuestState $observeGuestState `
+            -Candidate $resolved.candidate -Operation $Operation -Transition $raw[0]
+        if ($observationCode -ne 'OK') {
+            return New-AndroidDesktopLiteRuntimeResult -Operation $Operation -AdapterId $adapterId `
+                -Code $observationCode -State 'unknown' -CandidateId $CandidateId
+        }
     }
     return New-AndroidDesktopLiteRuntimeResult -Operation $Operation -AdapterId $adapterId -IsSimulation $isSimulation -Success $success -Code $code -State $state -CandidateId $CandidateId
 }
