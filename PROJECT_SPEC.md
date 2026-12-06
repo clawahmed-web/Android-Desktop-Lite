@@ -2,7 +2,7 @@
 
 ## Delivery status
 
-The product areas below are approved requirements, not implemented features. Patches 001–014 include host reports, runtime evidence, simulation-only adapter and metadata contracts, offline acquisition review, storage design, and pure launch-request validation. There is no production runtime adapter, transfer provider, path manager, or Android guest; the Android guest POC remains NOT RUN.
+The product areas below are approved requirements, not implemented features. Patches 001–015 include host reports, runtime evidence, simulation-only adapter and metadata contracts, offline acquisition review, storage design, pure launch-request validation, and an in-memory lifecycle model. There is no production runtime adapter, transfer provider, path manager, or Android guest; the Android guest POC remains NOT RUN.
 
 ## Product goal
 

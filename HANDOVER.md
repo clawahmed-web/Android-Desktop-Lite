@@ -5,6 +5,9 @@ The source of truth is the public GitHub repository:
 https://github.com/clawahmed-web/Android-Desktop-Lite
 
 Use branch main. Start by reading AGENTS.md, PROGRESS.md, NEXT_PATCH.md, and the latest GitHub commit. Do not continue from a stale local copy.
+## Continue when this PC is off
+
+To keep work running after this PC is shut down, start a separate Work task in a Cloud environment connected to this GitHub repository. Cloud tasks run remotely and can be followed from web or mobile. A local task cannot switch to Cloud mid-turn. Finish or push the current patch first, then start the Cloud task from latest `main` and tell it to read `AGENTS.md`, `PROGRESS.md`, and `NEXT_PATCH.md` before continuing.
 
 ## Verified patches
 Patch 001:
@@ -42,7 +45,7 @@ URL: https://github.com/clawahmed-web/Android-Desktop-Lite/commit/531c8e9616b5f7
 Verified implementation tree: 50c082a41980fa5cc3acecd187a24e834c930132
 
 ## Current patch
-Patches 001–014 are complete and verified on main. Patch 014 implementation commit: e84c8b4c09f0073c978f6e341a809ebc6e147d35 (parent 04647867beeaa974b8511eecbd020ddb8765529d). It validates local runtime and guest paths plus exact approved argument tokens; it starts no process. Android guest POC remains NOT RUN.
+Patches 001–015 are complete and verified on main. Patch 015 implementation commit: 642d8c3b7912fc1cc04e583afb4958e8d5d729b0 (parent 2ae9bdf6ccad2dd779895a512eb1553477ca5796). It models lifecycle states in memory only; all results are simulation-only and no real process or Android guest was started.
 
 The managed environment still reports QUERY_FAILED for firmware virtualization and hypervisor presence and ACCESS_DENIED for the Windows Hypervisor Platform query. This describes the managed environment only.
 
@@ -50,4 +53,4 @@ The managed environment still reports QUERY_FAILED for firmware virtualization a
 All four inventory entries remain unapproved for redistribution. QEMU is a backend only and requires a separate Android guest. No runtime or image was downloaded, installed, or launched.
 
 ## Next patch
-Patch 015 models runtime lifecycle transitions in memory only. Test start, running, stop-requested, stopped, failed, invalid transitions, and recovery without starting a real process. See NEXT_PATCH.md.
+Patch 016 defines the ADB discovery policy for a user-selected local guest endpoint. Only an explicitly selected loopback endpoint may be queried; do not scan the host or network. See NEXT_PATCH.md.

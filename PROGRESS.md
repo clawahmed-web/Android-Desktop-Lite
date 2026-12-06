@@ -18,8 +18,8 @@
 - Patch 006 implementation commit: 106eb06e7f8b9477679a1fe444d68322c3034599 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/106eb06e7f8b9477679a1fe444d68322c3034599)
 - Patch 012 implementation commit: fe14668b748dec24934f23bf1ddad82f11c4dcbb (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/fe14668b748dec24934f23bf1ddad82f11c4dcbb).
 - Patch 013 implementation commit: 01d4780a5ff5dc72cd944e3709b7461644ff7f50 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/01d4780a5ff5dc72cd944e3709b7461644ff7f50).
-- Current patch: 015 — runtime process lifecycle model.
-- Completed patches: 14 of 200; 186 remain.
+- Current patch: 016 — ADB discovery policy.
+- Completed patches: 15 of 200; 185 remain.
 - Before Patch 001, the repository contained only AGENTS.md and a title-only README.md; no Android implementation existed.
 - Direct git clone was blocked because this environment could not resolve github.com. Local files are tested in the permitted scratch workspace; GitHub API is used for remote publication and verification.
 - No code from the separate AI project was read or changed.
@@ -209,6 +209,17 @@ Added an offline acquisition review and explicit confirmation gate. The review d
 - All 11 tests/*.Tests.ps1 scripts passed. License inventory, synthetic manifest CLI, and 200 unique roadmap IDs passed.
 - No network request, artifact transfer, install, SDK terms acceptance, or guest launch occurred. A separately trusted digest is documented as a prerequisite for any future real provider, not implemented here.
 
+## Patch 015 — verified
+
+Added a pure in-memory lifecycle model with explicit start, running, stop-requested, stopped, and failed states. Start and stop outcomes are injected as simulation inputs; every result is marked simulation-only and says no process started or stopped.
+
+- Implementation commit: 642d8c3b7912fc1cc04e583afb4958e8d5d729b0 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/642d8c3b7912fc1cc04e583afb4958e8d5d729b0).
+- Parent: 2ae9bdf6ccad2dd779895a512eb1553477ca5796; tree: 5dd54e6f70573a028b8222c54e204e0496422425.
+- Remote comparison found exactly five changed paths and all five remote blob hashes matched the tested local files.
+- All 14 `tests/*.Tests.ps1` scripts passed, including `tests/RuntimeLifecycle.Tests.ps1` for transitions, simulated failures, recovery, invalid/repeated operations, unknown IDs, and instance isolation.
+- `tools/Test-LicenseInventory.ps1`, the synthetic `tools/Test-RuntimeManifest.ps1` CLI, and the 200-ID roadmap check passed.
+- No process, network request, filesystem operation, runtime, or Android guest was started. Android guest POC remains NOT RUN.
+
 ## Patch 014 — verified
 
-Patch 015 — runtime process lifecycle model. Read latest main and model the start, running, stop-requested, stopped, and failed states in memory only. Test accepted and rejected transitions, failure recovery, and instance isolation; do not start a real process or Android guest.
+Patch 016 — ADB discovery policy. Read latest main and define how the user selects a local guest endpoint. Query only an explicitly selected loopback endpoint; do not scan the host or network. Keep policy tests offline and do not start a process.

@@ -1,26 +1,26 @@
 # Next patch
 
-## Patch 015 — runtime process lifecycle model
+## Patch 016 — ADB discovery policy
 
 ### Goal
-Model start, running, stop-requested, stopped, and failed runtime states without launching a real process or Android guest.
+Define a safe discovery policy that queries only a user-selected local Android guest endpoint and never scans the host or network.
 
 ### Tasks
 1. Read AGENTS.md, PROGRESS.md, ROADMAP.md, ARCHITECTURE.md, PROJECT_SPEC.md, and the latest GitHub main commit.
-2. Define allowed and rejected lifecycle transitions, including repeated start/stop requests and failure recovery.
-3. Implement a pure in-memory lifecycle state machine with stable result codes and no operating-system process calls.
-4. Add simulation-only tests for start, running, stop-requested, stopped, failed, invalid transitions, and retry/reset behavior.
-5. Verify the module contains no process launch, network, or guest runtime implementation.
-6. Keep Patch 015 offline; do not select a runtime or start/stop a real process.
+2. Define the accepted local endpoint format and require an explicit user selection before any future query.
+3. Reject wildcard, non-loopback, remote, malformed, and unselected endpoints with stable result codes.
+4. Implement the policy as a pure validator or simulation-only contract; do not open sockets or invoke ADB in Patch 016.
+5. Add offline tests for accepted loopback inputs, rejected remote/wildcard inputs, and missing consent/selection.
+6. Keep the module free of process, network, and host/LAN scanning APIs.
 
 ### Acceptance criteria
-- Lifecycle states and transitions are explicit and unit tested.
-- Invalid transitions fail with stable codes and do not alter unrelated instance state.
-- Simulated outcomes never claim a real process started or stopped.
+- Only an explicitly selected local loopback guest endpoint can pass policy validation.
+- No host or network scan occurs, and no endpoint is contacted by this patch.
+- Rejected inputs have stable codes and do not reveal local account data.
 - All regression tests, validation CLIs, and the 200-ID roadmap check pass.
 
 ### Baseline
-Patch 014 implementation commit e84c8b4c09f0073c978f6e341a809ebc6e147d35 and its verified parent 04647867beeaa974b8511eecbd020ddb8765529d are in main history. Read latest main before editing. No runtime has been selected and no production process adapter exists; Android guest POC remains NOT RUN.
+Patch 015 implementation commit 642d8c3b7912fc1cc04e583afb4958e8d5d729b0 and its parent 2ae9bdf6ccad2dd779895a512eb1553477ca5796 are in main history. Read latest main before editing. The lifecycle model is simulation-only; there is no production process adapter or Android guest. Android guest POC remains NOT RUN.
 
 ### Status
 Ready to begin after verifying latest main and re-reading the project instructions.

@@ -1,5 +1,35 @@
-+
-+## Patch 013
+# Test report
+
+## Patch 015 — 2026-12-06
+
+Implementation commit `642d8c3b7912fc1cc04e583afb4958e8d5d729b0` is verified on main; parent `2ae9bdf6ccad2dd779895a512eb1553477ca5796`; tree `5dd54e6f70573a028b8222c54e204e0496422425`. Remote comparison found exactly five changed paths and all five remote blob hashes matched.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Lifecycle transitions | PASS | `tests/RuntimeLifecycle.Tests.ps1` covers the requested states, successful and failed simulated outcomes, reset/retry, repeated and invalid operations, unknown instances, and instance isolation. |
+| Simulation and process boundary | PASS | Results say `simulationOnly=true`, `processStarted=false`, and `processStopped=false`; module source scan found no process or network APIs. |
+| Regression suite | PASS | All 14 `tests/*.Tests.ps1` scripts passed. |
+| Inventory and manifest CLIs | PASS | `tools/Test-LicenseInventory.ps1` and `tools/Test-RuntimeManifest.ps1 -ManifestPath .\examples\runtime-manifest.example.json` passed. |
+| Roadmap numbering | PASS | 200 unique IDs from 001 through 200. |
+| Remote verification | PASS | Parent-to-commit comparison found five changed paths; all five remote blob hashes matched. |
+| Android guest POC | NOT RUN | No real runtime or process was started. |
+
+Early test runs exposed a dictionary lookup mismatch and a missing simulation-only contract phrase; both were corrected before the full suite passed. A simulated start or stop failure records `failed` and returns its specific failure code.
+
+## Patch 014 — 2026-12-06
+
+Implementation commit `e84c8b4c09f0073c978f6e341a809ebc6e147d35` is verified on main; parent `04647867beeaa974b8511eecbd020ddb8765529d`; tree `e8bfa398681bbd6f4a4ff4ea94230ea66a4051ce`. Remote comparison found exactly five changed paths and all five remote blob hashes matched.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Runtime argument validation | PASS | `tests/RuntimeArguments.Tests.ps1` covers valid fixtures, missing/relative/network/device/traversal/out-of-root paths, schema and token errors, and unchanged fixture hashes. |
+| Process/network boundary | PASS | Source scan found no process-start or network API; tests start no process and make no network request. |
+| Regression suite | PASS | All 13 `tests/*.Tests.ps1` scripts passed. |
+| Inventory and manifest CLIs | PASS | `tools/Test-LicenseInventory.ps1` and `tools/Test-RuntimeManifest.ps1 -ManifestPath .\examples\runtime-manifest.example.json` passed. |
+| Roadmap numbering | PASS | 200 unique IDs from 001 through 200. |
+| Android guest POC | NOT RUN | No runtime was selected or launched. |
+
+The device-namespace classification issue found in the first test run was fixed before the full suite passed.
 
 ## Patch 013 — 2026-12-06
 

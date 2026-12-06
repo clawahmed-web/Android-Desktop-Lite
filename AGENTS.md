@@ -1,7 +1,7 @@
 # Codex handover — Android Desktop Lite
 
 ## Current state
-Repository is public and independent of the AI project. Patches 001–014 are complete and verified on main. Patch 014 launch-validation commit: e84c8b4c09f0073c978f6e341a809ebc6e147d35. It does not select a runtime or start a process; Android guest POC remains NOT RUN.
+Repository is public and independent of the AI project. Patches 001–015 are complete and verified on main. Patch 015 lifecycle model commit: 642d8c3b7912fc1cc04e583afb4958e8d5d729b0. It is in-memory and simulation-only; no process or Android guest was started.
 
 ## Approved scope
 Build a lightweight Windows x64 application hosting a genuine Android runtime, like a more flexible BlueStacks, not a mandatory boot OS. Phone-like Android home, lock screen, notifications, quick settings, widgets, settings, recent apps, file manager, Arabic/English, portrait/landscape/tablet/desktop modes. Use a legally available upstream runtime; verify licensing, Windows hypervisor, graphics acceleration, x86/ARM compatibility and performance. No promise of 100% app compatibility. Local-first, no mandatory subscription or cloud.
@@ -25,4 +25,4 @@ Root Mode: manual per-instance switch only, OFF by default, explicit confirmatio
 Read this file and latest main before editing. Preserve existing changes; never reset or force-push. For each patch implement real changes, test, record changed files, commands, test results, known limitations, next steps, and commit references. Keep README.md, PROJECT_SPEC.md, ROADMAP.md, PROGRESS.md, CHANGELOG.md, NEXT_PATCH.md, KNOWN_BUGS.md, ARCHITECTURE.md, TEST_REPORT.md, USER_REQUIREMENTS.md, HANDOVER.md and patches/NNN.md current. One implementation commit per patch, push to GitHub when authorized; if using PR, record branch and PR, do not claim main updated until merged. Verify remote state. Never mark untested functionality as passed. Do not publish secrets, personal data, user APKs, proprietary runtime images or phone pairing credentials. Use GitHub as the cross-laptop source of truth. Do not modify the AI repository.
 
 ## Next patch
-Patch 015 defines and tests the in-memory runtime lifecycle states start, running, stop-requested, stopped, and failed. Keep it simulation-only; do not select a runtime or start/stop a real process. Read NEXT_PATCH.md for acceptance details.
+Patch 016 defines the ADB discovery policy for an explicitly user-selected local guest endpoint. Query only a selected loopback endpoint; do not scan the host or network. Read NEXT_PATCH.md for acceptance details.

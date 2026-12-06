@@ -4,7 +4,7 @@ A Windows x64 desktop host for a genuine Android guest runtime.
 
 ## Current status
 
-Patches 001–014 are verified on GitHub main. The Patch 015 in-memory lifecycle model passes the complete local test suite; GitHub publication is pending. Its outputs are simulation-only and start no process. Android guest proof of concept remains NOT RUN.
+Patches 001–015 are verified on GitHub main. Patch 015 implementation commit: 642d8c3b7912fc1cc04e583afb4958e8d5d729b0. The in-memory lifecycle model is simulation-only and starts no process; Android guest proof of concept remains NOT RUN.
 
 The requirements and limits are in PROJECT_SPEC.md and USER_REQUIREMENTS.md. The implementation plan is in ROADMAP.md. Verified patch state and next task are in PROGRESS.md and NEXT_PATCH.md.
 

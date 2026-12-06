@@ -18,7 +18,7 @@ Each patch is a separately reviewed change with its own tests, documentation, an
 - 012 — Opt-in runtime artifact acquisition design. Acceptance: no download starts without an explicit selection and provenance is displayed. Status: complete on main in fe14668; offline review/confirmation only, with no transfer provider; see docs/decisions/runtime-acquisition.md.
 - 013 — Guest storage layout design. Acceptance: paths for system, user data, cache, and backups are separate and documented. Status: complete on main in 01d4780; design only; see docs/decisions/storage-layout.md.
 - 014 — Runtime launch argument validation. Acceptance: invalid paths and unsupported arguments fail before any process starts. Status: complete on main in e84c8b4; pure validation only; see docs/decisions/runtime-launch-validation.md.
-- 015 — Process lifecycle model. Acceptance: start, running, stop-requested, stopped, and failed transitions are unit tested.
+- 015 — Process lifecycle model. Acceptance: start, running, stop-requested, stopped, and failed transitions are unit tested. Status: complete on main in 642d8c3; simulation-only, no real process started.
 - 016 — ADB discovery policy. Acceptance: only a user-selected local guest endpoint is queried; no network scan occurs.
 - 017 — Runtime diagnostic codes. Acceptance: startup failures map to stable codes with a human-readable next action.
 - 018 — Non-destructive runtime launch/stop spike. Acceptance: approved test guest starts and stops without altering boot settings.

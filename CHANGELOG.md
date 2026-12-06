@@ -1,5 +1,16 @@
-+
-+## Patch 013
+# Changelog
+
+## Patch 015 — runtime lifecycle model
+- Added an in-memory lifecycle model for start, running, stop-requested, stopped, and failed states, including explicit simulated outcomes and failure recovery.
+- Repeated and invalid transitions preserve state; separate case-sensitive instance IDs remain isolated.
+- All 14 test scripts, license inventory, manifest CLI, and 200-ID roadmap check passed.
+- Implementation commit 642d8c3b7912fc1cc04e583afb4958e8d5d729b0 is verified on main; all five changed file blobs matched. No process or Android guest was started.
+
+## Patch 014 — runtime launch argument validation
+- Added pure validation for local runtime and guest paths, root containment, request shape, and exact approved argument tokens.
+- Rejected traversal, network/device namespaces, reparse points, and unsupported tokens before any process-start boundary.
+- All 13 test scripts, license inventory, synthetic manifest CLI, and 200-ID roadmap check passed.
+- Implementation commit e84c8b4c09f0073c978f6e341a809ebc6e147d35 is verified on main; five changed file blobs matched. No process or Android guest was started.
 
 ## Patch 013 — guest storage layout design
 - Defined distinct logical roots for immutable runtime images, isolated per-instance user data, disposable per-instance cache, and user-owned backups.
