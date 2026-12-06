@@ -253,6 +253,7 @@ Added launch-argument validation for the runtime boundary. Invalid paths and uns
 
 ## Patch 018 — preflight reviewed; acceptance NOT RUN
 
+Preflight documentation checkpoint: fb91b643a51f425bfbd27cd8edd27171b019c77c (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/fb91b643a51f425bfbd27cd8edd27171b019c77c). Parent main: da4f547e057d126abf79b1cedafda1acf60b9487.
 On 2026-12-06, a read-only tool-presence check in this task execution environment found adb, emulator, sdkmanager, and avdmanager absent from PATH and the checked Android SDK locations. This is limited evidence about the task environment, not a conclusion about the intended Windows host. No guest/runtime is selected or approved; candidate license and redistribution reviews remain unresolved, and managed-environment virtualization evidence is unknown/unavailable.
 
 Guest start/readiness/stop/timeout/cleanup checks: NOT RUN. No terms were accepted, no artifact downloaded or installed, and no boot settings changed. Patch 018 is incomplete; 17 of 200 patches are complete and 183 remain. Do not advance to Patch 019 until acceptance passes or the user changes the roadmap order.

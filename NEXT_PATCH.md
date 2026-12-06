@@ -30,3 +30,5 @@ No guest start, readiness, stop, timeout, or cleanup test was run. No SDK terms 
 To resume, the user must select a specific guest and provide an intended Windows test host with the guest ready. The user must review and accept any applicable terms personally unless explicitly authorizing a specific install/acquisition step. Verify virtualization and the reversible start/stop plan on that host before launch. Do not proceed to Patch 019 until Patch 018 passes or the user explicitly changes the roadmap order.
 
 Work Cloud can continue repository-only work while this PC is off, but it does not establish the state of this Windows host or by itself satisfy Patch 018's guest start/stop acceptance. See HANDOVER.md.
+
+Preflight documentation checkpoint: fb91b643a51f425bfbd27cd8edd27171b019c77c (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/fb91b643a51f425bfbd27cd8edd27171b019c77c). Parent main: da4f547e057d126abf79b1cedafda1acf60b9487.

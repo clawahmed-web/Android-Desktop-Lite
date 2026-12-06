@@ -5,6 +5,7 @@
 - No guest/runtime is selected; license/redistribution approval and intended-host virtualization remain unresolved.
 - No code or host settings changed; no terms accepted and no artifact downloaded or installed.
 - Patch count remains 17 of 200 complete; 183 remain. This checkpoint does not mark Patch 018 complete.
+- Preflight documentation checkpoint: fb91b643a51f425bfbd27cd8edd27171b019c77c (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/fb91b643a51f425bfbd27cd8edd27171b019c77c). Parent main: da4f547e057d126abf79b1cedafda1acf60b9487.
 
 ## Patch 017 — runtime diagnostic codes
 - Added a pure mapper from known startup failure codes to stable diagnostic categories and human-readable next actions.

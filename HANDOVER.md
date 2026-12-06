@@ -46,7 +46,7 @@ URL: https://github.com/clawahmed-web/Android-Desktop-Lite/commit/531c8e9616b5f7
 Verified implementation tree: 50c082a41980fa5cc3acecd187a24e834c930132
 
 ## Current patch
-Patches 001–017 are complete and verified on main. Patch 017 implementation commit: a397c0f7b13f7da1754d228671b813c2ae739e1c. Current patch: 018, preflight reviewed; guest proof of concept NOT RUN. There are 17 completed patches and 183 remaining.
+Patches 001–017 are complete and verified on main. Patch 017 implementation commit: a397c0f7b13f7da1754d228671b813c2ae739e1c. Current patch: 018, preflight reviewed; guest proof of concept NOT RUN. There are 17 completed patches and 183 remaining. Preflight documentation checkpoint: fb91b643a51f425bfbd27cd8edd27171b019c77c (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/fb91b643a51f425bfbd27cd8edd27171b019c77c). Parent main: da4f547e057d126abf79b1cedafda1acf60b9487.
 
 Preflight evidence is limited to this task execution environment: adb, emulator, sdkmanager, and avdmanager were not found on PATH or in the checked standard SDK locations. This does not establish the state of the intended Windows host. No guest is selected/approved, no terms were accepted, and no boot settings changed.
 ## Runtime status
