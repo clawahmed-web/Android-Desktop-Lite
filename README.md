@@ -58,6 +58,7 @@ pwsh -NoProfile -File tests/RuntimePocPlan.Tests.ps1
 pwsh -NoProfile -File tests/LicenseInventory.Tests.ps1
 pwsh -NoProfile -File tests/ArtifactHash.Tests.ps1
 pwsh -NoProfile -File tests/SafeDiagnosticReport.Tests.ps1
+pwsh -NoProfile -File tests/RuntimeAcquisition.Tests.ps1
 pwsh -NoProfile -File tools/Test-LicenseInventory.ps1
 pwsh -NoProfile -File tools/Test-RuntimeManifest.ps1 -ManifestPath .\examples\runtime-manifest.example.json
 ~~~
@@ -105,3 +106,4 @@ The checker uses Android Studio with Emulator minimums as a comparison reference
 ## Safety and scope
 
 This project does not promise compatibility with every Android app. It will not bypass Play Integrity, anti-cheat, or app security checks. Google services, proprietary runtime images, user APKs, and phone-pairing credentials must not be committed to this repository.
+
