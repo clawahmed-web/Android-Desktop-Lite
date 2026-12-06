@@ -24,6 +24,7 @@ function New-SampleSnapshot {
         cpuName = 'Test CPU'
         logicalProcessorCount = 8
         physicalMemoryBytes = 17179869184
+        systemVolumeFreeBytes = 34359738368
         firmwareVirtualizationEnabled = $true
         hypervisorPresent = $false
         windowsHypervisorPlatformState = 'Enabled'
@@ -63,6 +64,11 @@ $partialResult = Test-AndroidDesktopLiteHostCapabilities -Report $partial -Schem
 Assert-True $partialResult.isValid ("Partial unknown report should pass with field limitations: " + ($partialResult.errors -join '; '))
 Assert-True (@($partial.limitations | Where-Object { $_.StartsWith('host.cpu.model:', [StringComparison]::Ordinal) }).Count -eq 1) 'Unknown CPU model must have a matching limitation.'
 Assert-True (@($partial.limitations | Where-Object { $_.StartsWith('host.gpuAdapters:', [StringComparison]::Ordinal) }).Count -eq 1) 'Unknown GPU list must have a matching limitation.'
+
+$olderVersionReport = Copy-Report $complete
+$olderVersionReport.host.PSObject.Properties.Remove('systemVolumeFreeBytes')
+$olderVersionResult = Test-AndroidDesktopLiteHostCapabilities -Report $olderVersionReport -Schema $schema
+Assert-True $olderVersionResult.isValid 'Older schemaVersion 1 reports without the optional disk measurement must remain valid.'
 
 $missing = Copy-Report $complete
 $missing.host.PSObject.Properties.Remove('windowsBuild')

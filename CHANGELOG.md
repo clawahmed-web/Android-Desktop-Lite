@@ -1,5 +1,11 @@
 # Changelog
 
+## Patch 007 — Windows host baseline checker
+- Added six pass/fail/unknown checks for Windows version, x64 architecture, CPU family/generation, firmware virtualization, memory, and Windows system-volume free space.
+- Added a backward-compatible optional free-space measurement to host report schema version 1.
+- Kept all external numeric and CPU values labeled as Android Studio/Emulator reference values; no universal Android Desktop Lite hardware minimum was introduced.
+- Added complete, failing, unknown, legacy-report, CPU-generation, CLI, and no-mutation tests.
+
 ## Patch 006 — Safe diagnostic report
 - Added an explicit field allowlist and versioned report schema.
 - Converted tool paths to detected flags, omitted raw limitations and unknown source properties, and redacted unsafe labels.

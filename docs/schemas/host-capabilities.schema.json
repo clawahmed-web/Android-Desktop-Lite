@@ -26,6 +26,11 @@
           }
         },
         "physicalMemoryBytes": { "type": ["integer", "null"], "minimum": 1 },
+        "systemVolumeFreeBytes": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "Optional backward-compatible measurement of free bytes on the Windows system volume. Null has a matching limitation. This does not measure a future user-selected runtime volume."
+        },
         "virtualization": {
           "type": "object",
           "additionalProperties": false,

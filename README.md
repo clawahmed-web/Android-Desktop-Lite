@@ -4,7 +4,7 @@ A Windows x64 desktop host for a genuine Android guest runtime.
 
 ## Current status
 
-Patches 001–006 are verified on GitHub main. Patch 006 commit: 106eb06e7f8b9477679a1fe444d68322c3034599. It adds an allowlist-based privacy-safe diagnostic exporter. The repository still does not contain or launch an Android guest. The runtime choice remains open pending a real, licensed, reproducible proof of concept.
+Patches 001–006 are verified on GitHub main. Patch 006 commit: 106eb06e7f8b9477679a1fe444d68322c3034599. It adds an allowlist-based privacy-safe diagnostic exporter. Patch 007 adds a Windows host baseline report; its thresholds are an upstream Android Emulator reference, not an approved product-wide hardware requirement. The repository still does not contain or launch an Android guest. The runtime choice remains open pending a real, licensed, reproducible proof of concept.
 
 The requirements and limits are in PROJECT_SPEC.md and USER_REQUIREMENTS.md. The implementation plan is in ROADMAP.md. Verified patch state and next task are in PROGRESS.md and NEXT_PATCH.md.
 
@@ -80,6 +80,22 @@ The output contract is docs/schemas/safe-diagnostic-report.schema.json. Run its 
 ~~~powershell
 pwsh -NoProfile -File tests/SafeDiagnosticReport.Tests.ps1
 ~~~
+
+## Check the Windows host baseline
+
+Run the checker directly to capture a read-only host report and return six PASS, FAIL, or UNKNOWN checks:
+
+~~~
+pwsh -NoProfile -File tools/Test-HostBaseline.ps1
+~~~
+
+Or assess a saved version 1 host report:
+
+~~~
+pwsh -NoProfile -File tools/Test-HostBaseline.ps1 -ReportPath .\host-capabilities.json
+~~~
+
+The checker uses Android Studio with Emulator minimums as a comparison reference. It does not set universal Android Desktop Lite requirements. It measures free space on the Windows system volume only; a future user-selected runtime volume can differ. An unrecognized CPU model, missing capability, or unmeasured system volume remains UNKNOWN. See docs/decisions/host-baseline.md for the source and classification rules.
 ## Safety and scope
 
 This project does not promise compatibility with every Android app. It will not bypass Play Integrity, anti-cheat, or app security checks. Google services, proprietary runtime images, user APKs, and phone-pairing credentials must not be committed to this repository.

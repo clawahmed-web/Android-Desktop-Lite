@@ -21,6 +21,7 @@ $sample = [ordered]@{
     cpuName = 'Test CPU'
     logicalProcessorCount = 8
     physicalMemoryBytes = 17179869184
+    systemVolumeFreeBytes = 34359738368
     firmwareVirtualizationEnabled = $true
     hypervisorPresent = $false
     windowsHypervisorPlatformState = 'Enabled'
@@ -38,6 +39,7 @@ Assert-Equal $result.host.virtualization.hypervisorPresent $false 'Hypervisor pr
 Assert-Equal $result.host.cpu.model 'Test CPU' 'CPU model was not preserved.'
 Assert-Equal $result.host.cpu.logicalProcessorCount 8 'Processor count was not preserved.'
 Assert-Equal $result.host.physicalMemoryBytes 17179869184 'Memory size was not preserved.'
+Assert-Equal $result.host.systemVolumeFreeBytes 34359738368 'System volume free space was not preserved.'
 Assert-Equal $result.host.virtualization.firmwareEnabled $true 'Firmware virtualization was not preserved.'
 Assert-Equal $result.host.virtualization.windowsHypervisorPlatformState 'Enabled' 'WHPX state was not preserved.'
 Assert-Equal $result.host.gpuAdapters.Count 1 'GPU adapter list was not preserved.'

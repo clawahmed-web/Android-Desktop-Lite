@@ -2,7 +2,7 @@
 
 ## Status
 
-This is a target architecture for incremental work. Patch 001 implements only the host capability probe. No Android guest, installer, UI, Phone Link, controller layer, or runtime adapter exists yet.
+This is a target architecture for incremental work. Patches 001–007 implement the read-only host capability probe, report validation, privacy-safe export, and an Android Emulator reference baseline checker. No Android guest, installer, UI, Phone Link, controller layer, or runtime adapter exists yet.
 
 ## Proposed layers
 
@@ -21,7 +21,7 @@ This is a target architecture for incremental work. Patch 001 implements only th
 6. Optional phone integration
    - Paired-device identity, consent scopes, encrypted transport, revocation, and opt-in remote access.
 7. Diagnostics and update service
-   - Read-only host capability report, runtime inventory, update provenance, logs with user-controlled export, and migration checks.
+   - Read-only host capability report, baseline assessment, runtime inventory, update provenance, logs with user-controlled export, and migration checks.
 
 ## Runtime decision gate
 
@@ -47,3 +47,7 @@ Current evidence and open questions are tracked in docs/decisions/runtime-evalua
 ## Patch 001 implementation
 
 The host probe gathers OS/build/architecture, CPU, physical memory, virtualization and WHPX status when readable, graphics adapters when readable, and Android SDK tool paths. It is read-only and emits JSON. Failed or privileged queries remain null and are listed as limitations.
+
+## Patch 007 implementation
+
+The baseline checker validates a version 1 host report and returns one PASS, FAIL, or UNKNOWN row for OS version, x64 architecture, CPU, firmware virtualization, physical memory, and system-volume free space. Its numeric and CPU comparison values are explicitly scoped to the Android Studio/Emulator upstream reference, not to an approved product-wide requirement. It never configures virtualization or contacts a network service. The disk result covers only the Windows system volume and may not represent a future user-selected runtime location.

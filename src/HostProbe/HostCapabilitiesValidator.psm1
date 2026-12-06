@@ -106,8 +106,9 @@ function Test-AndroidDesktopLiteHostCapabilities {
     foreach ($name in $hostRequired) {
         if (-not (Test-AndroidDesktopLiteReportHasProperty $reportHost $name)) { $errors.Add("Missing required property 'host.$name'.") }
     }
+    $hostAllowed = $hostRequired + @('systemVolumeFreeBytes')
     foreach ($name in (Get-AndroidDesktopLiteReportPropertyNames $reportHost)) {
-        if ($name -notin $hostRequired) { $errors.Add("Unexpected property 'host.$name'.") }
+        if ($name -notin $hostAllowed) { $errors.Add("Unexpected property 'host.$name'.") }
     }
     foreach ($name in @('operatingSystem', 'osArchitecture')) {
         $value = Get-AndroidDesktopLiteReportProperty $reportHost $name
@@ -134,6 +135,14 @@ function Test-AndroidDesktopLiteHostCapabilities {
         if (-not (@($limitations | Where-Object { $_.StartsWith('host.physicalMemoryBytes:', [StringComparison]::Ordinal) }).Count -gt 0)) { $errors.Add('host.physicalMemoryBytes is null without a matching limitation.') }
     }
     elseif (-not (Test-AndroidDesktopLiteReportInteger $memory 1)) { $errors.Add('host.physicalMemoryBytes must be a positive integer or null.') }
+
+    if (Test-AndroidDesktopLiteReportHasProperty $reportHost 'systemVolumeFreeBytes') {
+        $systemVolumeFree = Get-AndroidDesktopLiteReportProperty $reportHost 'systemVolumeFreeBytes'
+        if ($null -eq $systemVolumeFree) {
+            if (-not (@($limitations | Where-Object { $_.StartsWith('host.systemVolumeFreeBytes:', [StringComparison]::Ordinal) }).Count -gt 0)) { $errors.Add('host.systemVolumeFreeBytes is null without a matching limitation.') }
+        }
+        elseif (-not (Test-AndroidDesktopLiteReportInteger $systemVolumeFree 0)) { $errors.Add('host.systemVolumeFreeBytes must be a non-negative integer or null.') }
+    }
 
     $virtualization = Get-AndroidDesktopLiteReportProperty $reportHost 'virtualization'
     if (-not (Test-AndroidDesktopLiteReportObject $virtualization)) { $errors.Add('host.virtualization must be a JSON object.') }

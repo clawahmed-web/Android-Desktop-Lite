@@ -19,6 +19,7 @@ function Get-AndroidDesktopLiteSystemSnapshot {
     $hypervisorPresent = $null
     $windowsHypervisorPlatform = $null
     $physicalMemoryBytes = $null
+    $systemVolumeFreeBytes = $null
     $gpuAdapters = $null
 
     try {
@@ -50,6 +51,21 @@ function Get-AndroidDesktopLiteSystemSnapshot {
     }
     catch {
         $limitations.Add('host.physicalMemoryBytes: physical memory capacity could not be read from Windows.')
+    }
+
+    try {
+        $systemRoot = [System.IO.Path]::GetPathRoot([Environment]::SystemDirectory)
+        if ([string]::IsNullOrWhiteSpace($systemRoot)) { throw 'System volume is unavailable.' }
+        $systemDrive = [System.IO.DriveInfo]::new($systemRoot)
+        if ($systemDrive.IsReady) {
+            $systemVolumeFreeBytes = [long]$systemDrive.AvailableFreeSpace
+        }
+        else {
+            $limitations.Add('host.systemVolumeFreeBytes: Windows system volume is not ready.')
+        }
+    }
+    catch {
+        $limitations.Add('host.systemVolumeFreeBytes: free space on the Windows system volume is unavailable.')
     }
 
     try {
@@ -156,6 +172,7 @@ function Get-AndroidDesktopLiteHostCapabilities {
     $unknownValues = @(
         [pscustomobject]@{ path = 'host.cpu.model'; value = Get-AndroidDesktopLiteSnapshotValue $snapshot 'cpuName' },
         [pscustomobject]@{ path = 'host.physicalMemoryBytes'; value = Get-AndroidDesktopLiteSnapshotValue $snapshot 'physicalMemoryBytes' },
+        [pscustomobject]@{ path = 'host.systemVolumeFreeBytes'; value = Get-AndroidDesktopLiteSnapshotValue $snapshot 'systemVolumeFreeBytes' },
         [pscustomobject]@{ path = 'host.virtualization.firmwareEnabled'; value = Get-AndroidDesktopLiteSnapshotValue $snapshot 'firmwareVirtualizationEnabled' },
         [pscustomobject]@{ path = 'host.virtualization.hypervisorPresent'; value = Get-AndroidDesktopLiteSnapshotValue $snapshot 'hypervisorPresent' },
         [pscustomobject]@{ path = 'host.virtualization.windowsHypervisorPlatformState'; value = Get-AndroidDesktopLiteSnapshotValue $snapshot 'windowsHypervisorPlatformState' }
@@ -221,6 +238,7 @@ function Get-AndroidDesktopLiteHostCapabilities {
                 logicalProcessorCount = Get-AndroidDesktopLiteSnapshotValue $snapshot 'logicalProcessorCount'
             }
             physicalMemoryBytes = Get-AndroidDesktopLiteSnapshotValue $snapshot 'physicalMemoryBytes'
+            systemVolumeFreeBytes = Get-AndroidDesktopLiteSnapshotValue $snapshot 'systemVolumeFreeBytes'
             virtualization = [ordered]@{
                 firmwareEnabled = Get-AndroidDesktopLiteSnapshotValue $snapshot 'firmwareVirtualizationEnabled'
                 hypervisorPresent = Get-AndroidDesktopLiteSnapshotValue $snapshot 'hypervisorPresent'
