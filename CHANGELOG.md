@@ -1,10 +1,16 @@
 # Changelog
 
+## Patch 004 — Local artifact SHA-256 verifier
+- Added local digest verification with distinct match, mismatch, missing-file, invalid-digest, and read-error statuses.
+- Added tests proving case-insensitive digest matching and that the artifact is not modified.
+- Added ignore rules for temporary test fixtures and local host reports.
+- The verifier does not download or establish the trustworthiness or licensing of an artifact.
+
 ## Patch 003 — Runtime component license inventory
 - Added a JSON schema and inventory for Android Emulator, Bliss OS, Android-x86, and QEMU.
 - Added a validator that requires source and license references and blocks approval while license review or proprietary-component inventory is incomplete.
 - Added tests for missing fields, duplicate IDs, non-HTTPS provenance, and unsafe approval.
-- No runtime candidate is approved for redistribution.
+- Commit 800edaabbb5d737605cda2c788f001c7d2feeb5e is verified on main.
 
 ## Patch 002 — Runtime proof-of-concept plan
 - Added a repeatable manual test plan and result template for guest boot, acceleration, ADB, input, display, network, and persistence.

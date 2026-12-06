@@ -4,7 +4,7 @@ A Windows x64 desktop host for a genuine Android guest runtime.
 
 ## Current status
 
-Patches 001 and 002 are complete on GitHub main. Patch 003 adds a read-only host capability report, a runtime feasibility and proof-of-concept plan, and a component license inventory with a validator. The repository still does not contain or launch an Android guest. The runtime choice remains open pending a real, licensed, reproducible proof of concept.
+Patches 001–004 are complete on GitHub main. Patch 004 adds a local SHA-256 artifact verifier. The repository still does not contain or launch an Android guest. The runtime choice remains open pending a real, licensed, reproducible proof of concept.
 
 The requirements and limits are in PROJECT_SPEC.md and USER_REQUIREMENTS.md. The implementation plan is in ROADMAP.md. Verified patch state and next task are in PROGRESS.md and NEXT_PATCH.md.
 
@@ -43,8 +43,20 @@ pwsh -NoProfile -File tools/Get-HostCapabilities.ps1 -OutputPath .\host-capabili
 pwsh -NoProfile -File tests/HostProbe.Tests.ps1
 pwsh -NoProfile -File tests/RuntimePocPlan.Tests.ps1
 pwsh -NoProfile -File tests/LicenseInventory.Tests.ps1
+pwsh -NoProfile -File tests/ArtifactHash.Tests.ps1
 pwsh -NoProfile -File tools/Test-LicenseInventory.ps1
 ~~~
+
+## Verify a user-selected runtime artifact
+
+Get the expected SHA-256 from the official source or another trusted channel. A matching hash proves the file matches that expected digest; it does not prove the source, license, or safety of the artifact.
+
+~~~powershell
+$expectedDigest = Read-Host 'Trusted 64-character SHA-256'
+pwsh -NoProfile -File tools/Test-ArtifactHash.ps1 -Path .\runtime-image.iso -ExpectedSha256 $expectedDigest
+~~~
+
+The verifier reads locally and never downloads or modifies the artifact.
 
 ## Safety and scope
 

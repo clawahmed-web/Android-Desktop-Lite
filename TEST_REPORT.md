@@ -1,14 +1,21 @@
 # Test report
 
+## Patch 004 — 2026-12-06
+
+| Check | Result | Evidence |
+|---|---|---|
+| Artifact hash unit-style tests | PASS | pwsh -NoLogo -NoProfile -File tests/ArtifactHash.Tests.ps1; match, mismatch, missing file, invalid digest, and no-modification checks passed. |
+| Command-line verifier | PASS | Run on a temporary local fixture; returned JSON status Match and exit code 0. |
+| License inventory regression | PASS | pwsh -NoLogo -NoProfile -File tests/LicenseInventory.Tests.ps1 and tools/Test-LicenseInventory.ps1. |
+| Host/runtime plan regressions | PASS | Host probe and runtime plan tests passed. |
+| Runtime image verification | NOT RUN | No runtime image was downloaded; the tool was exercised only with a temporary text fixture. |
+
 ## Patch 003 — 2026-12-06
 
 | Check | Result | Evidence |
 |---|---|---|
 | License inventory tests | PASS | pwsh -NoLogo -NoProfile -File tests/LicenseInventory.Tests.ps1; schema presence, missing properties/source, duplicate IDs, non-HTTPS URLs, and unresolved proprietary-component approval passed. |
 | Inventory command | PASS | pwsh -NoLogo -NoProfile -File tools/Test-LicenseInventory.ps1; four candidate rows valid; no license approval implied. |
-| Host probe regression | PASS | pwsh -NoLogo -NoProfile -File tests/HostProbe.Tests.ps1. |
-| Runtime plan regression | PASS | pwsh -NoLogo -NoProfile -File tests/RuntimePocPlan.Tests.ps1. |
-| Roadmap numbering | PASS | 200 unique IDs from 001 through 200. |
 | Actual runtime/legal review | NOT RUN | Inventory records sources and uncertainty; it is not legal clearance or proof of guest operation. |
 
 ## Patch 002 — 2026-12-06
