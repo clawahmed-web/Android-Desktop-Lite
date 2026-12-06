@@ -1,21 +1,22 @@
 # Next patch
 
-## Patch 003 — Component license inventory
+## Patch 004 — Artifact SHA-256 verifier
 
 ### Goal
-Create a machine-readable inventory for every candidate runtime component and a validator that prevents a candidate from being presented as distributable while license evidence is missing.
+Add a local-only tool to verify a user-selected runtime artifact against a trusted expected SHA-256 digest before it can be used in a proof of concept.
 
 ### Tasks
-1. Define fields for component name, version, source URL, license identifier, license file, redistribution status, and evidence notes.
-2. Add entries for the runtime candidates already assessed, marking unknown or proprietary parts explicitly.
-3. Validate required metadata and allowed status values.
-4. Keep the inventory descriptive; do not assert legal clearance based only on a package label.
+1. Require a file path and expected 64-character hexadecimal digest.
+2. Compute SHA-256 without modifying or uploading the artifact.
+3. Compare digests case-insensitively and use a fixed-time comparison where supported.
+4. Return distinct results for match, mismatch, missing file, and invalid digest.
+5. Add tests using temporary text fixtures; never add a runtime image to the repository.
 
 ### Acceptance criteria
-- Valid sample inventory passes schema/validator checks.
-- Missing source, license, version, or status fails validation.
-- Proprietary or unknown components cannot be shown as approved for redistribution.
-- Test output is deterministic and reports the exact component row that needs review.
+- Correct digest passes.
+- Mismatched digest fails with a clear message.
+- Missing file and malformed digest fail safely.
+- No network access or system changes occur.
 
 ### Status
-Not started. Patch 002 must be verified on GitHub main first.
+Not started. Patch 003 must be verified on GitHub main first.

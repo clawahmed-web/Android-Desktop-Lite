@@ -1,7 +1,7 @@
 # Codex handover — Android Desktop Lite
 
 ## Current state
-Repository is public and independent of the AI project. Patch 001 is complete on main. Patch 002 adds a reproducible runtime proof-of-concept plan; its plan check is tracked in PROGRESS.md. No Android guest is integrated or claimed as working. Follow NEXT_PATCH.md and do not repeat completed work.
+Repository is public and independent of the AI project. Patches 001 and 002 are complete and verified on main. Patch 003 adds a component license inventory and validator; its tests are tracked in PROGRESS.md. No Android guest is integrated or claimed as working. Follow NEXT_PATCH.md and do not repeat completed work.
 
 ## Approved scope
 Build a lightweight Windows x64 application hosting a genuine Android runtime, like a more flexible BlueStacks, not a mandatory boot OS. Phone-like Android home, lock screen, notifications, quick settings, widgets, settings, recent apps, file manager, Arabic/English, portrait/landscape/tablet/desktop modes. Use a legally available upstream runtime; verify licensing, Windows hypervisor, graphics acceleration, x86/ARM compatibility and performance. No promise of 100% app compatibility. Local-first, no mandatory subscription or cloud.
@@ -25,4 +25,4 @@ Root Mode: manual per-instance switch only, OFF by default, explicit confirmatio
 Read this file and latest main before editing. Preserve existing changes; never reset or force-push. For each patch implement real changes, test, record changed files, commands, test results, known limitations, next steps, and commit references. Keep README.md, PROJECT_SPEC.md, ROADMAP.md, PROGRESS.md, CHANGELOG.md, NEXT_PATCH.md, KNOWN_BUGS.md, ARCHITECTURE.md, TEST_REPORT.md, USER_REQUIREMENTS.md, HANDOVER.md and patches/NNN.md current. One implementation commit per patch, push to GitHub when authorized; if using PR, record branch and PR, do not claim main updated until merged. Verify remote state. Never mark untested functionality as passed. Do not publish secrets, personal data, user APKs, proprietary runtime images or phone pairing credentials. Use GitHub as the cross-laptop source of truth. Do not modify the AI repository.
 
 ## Next patch
-Patch 003 adds a component license inventory schema and validator. First verify latest main and the recorded Patch 002 commit. Do not bundle any runtime or proprietary image without completing the corresponding license review.
+Patch 004 adds an artifact SHA-256 verifier and tests for correct, incorrect, and missing checksums. First verify the latest main commit and Patch 003 status. No runtime image is downloaded by the verifier.

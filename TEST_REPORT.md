@@ -1,13 +1,23 @@
 # Test report
 
+## Patch 003 — 2026-12-06
+
+| Check | Result | Evidence |
+|---|---|---|
+| License inventory tests | PASS | pwsh -NoLogo -NoProfile -File tests/LicenseInventory.Tests.ps1; schema presence, missing properties/source, duplicate IDs, non-HTTPS URLs, and unresolved proprietary-component approval passed. |
+| Inventory command | PASS | pwsh -NoLogo -NoProfile -File tools/Test-LicenseInventory.ps1; four candidate rows valid; no license approval implied. |
+| Host probe regression | PASS | pwsh -NoLogo -NoProfile -File tests/HostProbe.Tests.ps1. |
+| Runtime plan regression | PASS | pwsh -NoLogo -NoProfile -File tests/RuntimePocPlan.Tests.ps1. |
+| Roadmap numbering | PASS | 200 unique IDs from 001 through 200. |
+| Actual runtime/legal review | NOT RUN | Inventory records sources and uncertainty; it is not legal clearance or proof of guest operation. |
+
 ## Patch 002 — 2026-12-06
 
 | Check | Result | Evidence |
 |---|---|---|
-| Runtime POC plan lint | PASS | pwsh -NoLogo -NoProfile -File tests/RuntimePocPlan.Tests.ps1; required candidates, test dimensions, stop conditions, and user-controlled license handling passed. |
-| Actual runtime POC | NOT RUN | No SDK tools or guest image are installed; virtualization state is unknown. |
+| Runtime POC plan lint | PASS | pwsh -NoLogo -NoProfile -File tests/RuntimePocPlan.Tests.ps1; candidates, evidence, stop conditions, and user-controlled license handling passed. |
+| Actual guest POC | NOT RUN | No SDK tools or guest image are installed; virtualization state is unknown. |
 | License acceptance | NOT PERFORMED | Any SDK agreement remains for the user to accept directly. |
-| Runtime download/install | NOT PERFORMED | The plan does not download or install any software. |
 
 ## Patch 001 — 2026-12-06
 
