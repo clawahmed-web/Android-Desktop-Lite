@@ -1,6 +1,16 @@
 # Test report
 
+## Patch 020 — runtime selection gate
+
+| Check | Result | Evidence |
+|---|---|---|
+| Decision coverage | PASS | `pwsh -NoLogo -NoProfile -File tests/RuntimeSelectionDecision.Tests.ps1` checks every inventory entry, recorded blockers, pending evidence, and the linked procedures. |
+| Regression suite | PASS | All 18 PowerShell test scripts passed. |
+| Live guest and target-host baseline | NOT RUN | An approved runtime and test profile are pending. |
+
 ## Patch 019 — performance baseline
+
+Verified main implementation: [9230f90](https://github.com/clawahmed-web/Android-Desktop-Lite/commit/9230f90f2bf1f75426169eb10cbe902e3d74ddc8).
 
 | Check | Result | Evidence |
 |---|---|---|

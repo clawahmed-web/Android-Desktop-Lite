@@ -1,8 +1,10 @@
 # Next patch
 
-## Patch 020 — runtime selection gate
+## Patch 021 — selected runtime adapter
 
-Use the candidate comparison, license inventory, the deferred Patch 018 live test, and the [measurement protocol](docs/decisions/runtime-performance-baseline.md) to decide whether integration can begin. Record the exact blocking reasons if no candidate clears the required checks. Patch 019's measurement method is complete. Target-host measurements remain pending.
+Status is BLOCKED pending selection of an approved guest and Windows backend. [Patch 020's decision](docs/decisions/runtime-selection.md) records the required evidence and reasons for deferral. Patch 019's [measurement method](docs/decisions/runtime-performance-baseline.md) is complete on main at [9230f90](https://github.com/clawahmed-web/Android-Desktop-Lite/commit/9230f90f2bf1f75426169eb10cbe902e3d74ddc8). Target-host measurements remain pending.
+
+Resume by identifying a specific guest and confirming its use on the intended Windows host. Run the deferred Patch 018 procedure when the user is ready for the live test. Use the resulting evidence and the performance protocol to revisit the selection, then connect the selected runtime to the adapter contract and verify its behavior.
 
 ## Patch 018 — deferred live start and stop test
 
@@ -29,9 +31,9 @@ Patch 017 implementation commit a397c0f7b13f7da1754d228671b813c2ae739e1c and par
 ### Status — preflight reviewed; acceptance NOT RUN
 Checked on 2026-12-06. No specific Android guest/runtime has been selected and approved. Candidate license and redistribution reviews remain unresolved. In the current task execution environment, adb, emulator, sdkmanager, and avdmanager were not on PATH and were not found under the configured Android SDK roots or the standard per-user SDK location. This does not prove those tools are absent from the intended Windows host. Firmware virtualization and WHPX remain unavailable/unknown in the managed-environment evidence.
 
-No guest start, readiness, stop, timeout, or cleanup test was run. No SDK terms were accepted, no artifact was downloaded or installed, and no boot setting was changed. Patch 018 acceptance remains incomplete. The total is 18 complete and 182 remaining.
+No guest start, readiness, stop, timeout, or cleanup test was run. No SDK terms were accepted, no artifact was downloaded or installed, and no boot setting was changed. Patch 018 acceptance remains incomplete. The total is 19 complete and 181 remaining.
 
-To resume, the user must select a specific guest and provide an intended Windows test host with the guest ready. The user must review and accept any applicable terms personally. Any acquisition or installation authorization is a separate decision. Verify virtualization and the reversible start/stop plan on that host before launch. The user deferred the live guest test while repository work continues. Use Patch 019's completed measurement method for the later guest check while Patch 020 records the integration decision. Keep Patch 018 open and follow [the start and stop procedure](tests/runtime-poc/START_STOP.md) when a test guest is ready.
+To resume, the user must select a specific guest and provide an intended Windows test host with the guest ready. The user must review and accept any applicable terms personally. Any acquisition or installation authorization is a separate decision. Verify virtualization and the reversible start/stop plan on that host before launch. The user deferred the live guest test while repository work continues. Use Patch 019's completed measurement method for the later guest check. Patch 020 has recorded why runtime selection is deferred. Keep Patch 018 open and follow [the start and stop procedure](tests/runtime-poc/START_STOP.md) when a test guest is ready.
 
 Work Cloud can continue repository-only work while this PC is off, but it does not establish the state of this Windows host or by itself satisfy Patch 018's guest start/stop acceptance. See HANDOVER.md.
 

@@ -18,8 +18,8 @@
 - Patch 006 implementation commit: 106eb06e7f8b9477679a1fe444d68322c3034599 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/106eb06e7f8b9477679a1fe444d68322c3034599)
 - Patch 012 implementation commit: fe14668b748dec24934f23bf1ddad82f11c4dcbb (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/fe14668b748dec24934f23bf1ddad82f11c4dcbb).
 - Patch 013 implementation commit: 01d4780a5ff5dc72cd944e3709b7461644ff7f50 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/01d4780a5ff5dc72cd944e3709b7461644ff7f50).
-- Patch 018 live guest acceptance deferred. Patch 019 method complete. Next independent work: Patch 020 runtime selection gate.
-- Completed patches: 18 of 200; 182 remain.
+- Patch 018 live guest acceptance deferred. Patches 019 and 020 are complete. Patch 021 is blocked pending runtime selection.
+- Completed patches: 19 of 200; 181 remain.
 - Before Patch 001, the repository contained only AGENTS.md and a title-only README.md; no Android implementation existed.
 - Direct git clone was blocked because this environment could not resolve github.com. Local files are tested in the permitted scratch workspace; GitHub API is used for remote publication and verification.
 - No code from the separate AI project was read or changed.
@@ -260,4 +260,8 @@ Guest start/readiness/stop/timeout/cleanup checks: NOT RUN. No terms were accept
 
 ## Patch 019 — verified offline
 
-Defined cold and warm boot, normalized idle CPU, summed working set, and frame timing in the [performance protocol](docs/decisions/runtime-performance-baseline.md). Added a private worksheet and a PowerShell summary calculator that accepts recorded numeric samples and rejects invalid or insufficient captures. 17 PowerShell regression scripts passed, including the baseline calculator and worksheet checks. Real guest measurements are NOT RUN. Patch 018 preparation commit: 592ffb20d1a13506ee726383e495e8a74e33dc55. Next: Patch 020 records the runtime selection decision.
+Defined cold and warm boot, normalized idle CPU, summed working set, and frame timing in the [performance protocol](docs/decisions/runtime-performance-baseline.md). Added a private worksheet and a PowerShell summary calculator that accepts recorded numeric samples and rejects invalid or insufficient captures. 17 PowerShell regression scripts passed, including the baseline calculator and worksheet checks. Real guest measurements are NOT RUN. Patch 018 preparation commit: 592ffb20d1a13506ee726383e495e8a74e33dc55. Verified main implementation commit: [9230f90](https://github.com/clawahmed-web/Android-Desktop-Lite/commit/9230f90f2bf1f75426169eb10cbe902e3d74ddc8).
+
+## Patch 020 — selection gate recorded
+
+The [runtime selection decision](docs/decisions/runtime-selection.md) is DEFERRED for the four recorded entries. It records candidate-specific reasons, the evidence required to reopen the decision, and the condition for implementing Patch 021. The decision check and all 18 PowerShell regression scripts passed. Guest and performance checks remain NOT RUN. Next action follows the deferred Patch 018 procedure once a specific guest and Windows test host are available.

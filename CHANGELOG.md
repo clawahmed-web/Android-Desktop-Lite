@@ -1,15 +1,20 @@
 # Changelog
 
+## Patch 020 — runtime selection gate
+- Documented the reasons for deferring selection and the checks needed to reopen it.
+- Added a consistency check between the decision and the four current inventory entries.
+- All 18 PowerShell regression scripts passed. Patch 021 awaits runtime selection.
+
 ## Patch 019 — runtime performance baseline
 - Defined cold boot, warm reboot, idle CPU and working set, and frame presentation timing.
 - Added the private measurement worksheet and PowerShell summary calculator. 17 PowerShell regression scripts passed, including the baseline calculator and worksheet checks.
-- Guest performance measurements remain NOT RUN.
+- Guest performance measurements remain NOT RUN. Verified main implementation: [9230f90](https://github.com/clawahmed-web/Android-Desktop-Lite/commit/9230f90f2bf1f75426169eb10cbe902e3d74ddc8).
 
 ## Patch 018 — preflight checkpoint (incomplete)
 - Added a bounded live start/stop procedure and a private result template for instance ownership, readiness, graceful stop, timeout, cleanup, and before/after boot comparison. Procedure lint passed. Live acceptance is deferred and NOT RUN.
 - No guest/runtime is selected; license/redistribution approval and intended-host virtualization remain unresolved.
 - No code or host settings changed; no terms accepted and no artifact downloaded or installed.
-- Patch count remains 17 of 200 complete; 183 remain. This checkpoint does not mark Patch 018 complete.
+- Patch 018 remains open pending live guest acceptance.
 - Preflight documentation checkpoint: fb91b643a51f425bfbd27cd8edd27171b019c77c (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/fb91b643a51f425bfbd27cd8edd27171b019c77c). Parent main: da4f547e057d126abf79b1cedafda1acf60b9487.
 
 ## Patch 017 — runtime diagnostic codes

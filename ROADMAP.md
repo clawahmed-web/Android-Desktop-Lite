@@ -23,11 +23,11 @@ Each patch is a separately reviewed change with its own tests, documentation, an
 - 017 — Runtime diagnostic codes. Acceptance: startup failures map to stable codes with a human-readable next action. Status: complete on main in a397c0f; pure mapping only, no runtime started.
 - 018 — Non-destructive runtime launch/stop spike. Acceptance: approved test guest starts and stops without altering boot settings. Status: live acceptance deferred and NOT RUN. [Start and stop procedure](tests/runtime-poc/START_STOP.md) and results template prepared. No guest selected or approved.
 - 019 — Baseline performance measurement method. Acceptance: cold boot, warm boot, idle CPU/RAM, and frame timing have repeatable definitions. Status: complete. See the [protocol](docs/decisions/runtime-performance-baseline.md) and tested calculator. Measurements on a real guest are NOT RUN.
-- 020 — Runtime selection gate. Acceptance: decision names chosen runtime or records a blocking reason and defers integration.
+- 020 — Runtime selection gate. Acceptance: decision names chosen runtime or records a blocking reason and defers integration. Status: complete. [Decision](docs/decisions/runtime-selection.md) records four candidate blockers and defers integration.
 
 ## 021–040 — Actual Android guest integration
 
-- 021 — Implement the selected runtime adapter. Acceptance: adapter passes contract tests and has no placeholder success path.
+- 021 — Implement the selected runtime adapter. Acceptance: adapter passes contract tests and has no placeholder success path. Status: blocked pending runtime selection.
 - 022 — Runtime discovery. Acceptance: installed runtime version and path are detected without scanning unrelated folders.
 - 023 — User-owned runtime registration. Acceptance: user can select a runtime and invalid binaries are rejected.
 - 024 — Guest profile configuration. Acceptance: validated CPU, RAM, display, and storage settings survive app restart.

@@ -33,7 +33,7 @@ Do not hard-code a runtime into the product until a proof of concept establishes
 - exact license and redistribution limits for every bundled component;
 - a maintenance and security-update path.
 
-Current evidence and open questions are tracked in docs/decisions/runtime-evaluation.md.
+Current evidence and open questions are tracked in docs/decisions/runtime-evaluation.md. [Patch 020's selection decision](docs/decisions/runtime-selection.md) defers production integration until one candidate clears the evidence requirements.
 
 ## Security boundaries
 
