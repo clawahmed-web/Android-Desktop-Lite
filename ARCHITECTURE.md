@@ -1,0 +1,49 @@
+# Architecture
+
+## Status
+
+This is a target architecture for incremental work. Patch 001 implements only the host capability probe. No Android guest, installer, UI, Phone Link, controller layer, or runtime adapter exists yet.
+
+## Proposed layers
+
+1. Windows desktop shell
+   - Window lifecycle, settings, localization, dialogs, update status, and user-facing diagnostics.
+2. Runtime adapter
+   - A narrow interface for discovering, configuring, starting, stopping, and reporting a guest runtime.
+   - Runtime-specific paths, arguments, versions, and capabilities stay behind this interface.
+3. Guest lifecycle and storage
+   - Per-instance configuration, snapshots/backups, disk placement, installed/portable modes, and safe shutdown.
+4. Android bridge
+   - ADB or a documented guest protocol for install, launch, clipboard, file transfer, and diagnostics.
+   - Any exposed bridge must be authenticated, restricted to loopback/LAN as designed, and explicitly authorized.
+5. App and input services
+   - Package validation and installation; keyboard, mouse, controller, and permitted touch mappings.
+6. Optional phone integration
+   - Paired-device identity, consent scopes, encrypted transport, revocation, and opt-in remote access.
+7. Diagnostics and update service
+   - Read-only host capability report, runtime inventory, update provenance, logs with user-controlled export, and migration checks.
+
+## Runtime decision gate
+
+Do not hard-code a runtime into the product until a proof of concept establishes:
+- current Windows x64 installation and launch steps;
+- supported virtualization and graphics paths;
+- real boot, input, network, ADB, and data persistence results;
+- app ABI/API compatibility observations;
+- exact license and redistribution limits for every bundled component;
+- a maintenance and security-update path.
+
+Current evidence and open questions are tracked in docs/decisions/runtime-evaluation.md.
+
+## Security boundaries
+
+- No unauthenticated host-control endpoint.
+- Guest sharing is explicit and scoped; no implicit access to user folders.
+- QR pairing establishes authenticated identity; revoke must terminate future sessions.
+- Clipboard, notifications, audio, sensors, and remote access are off until opted into.
+- Never place credentials, pairing secrets, APKs, Google images, or proprietary runtime images in the repository.
+- Root remains manual, per-instance, off by default, and never used to defeat app checks.
+
+## Patch 001 implementation
+
+The host probe gathers OS/build/architecture, CPU, physical memory, virtualization and WHPX status when readable, graphics adapters when readable, and Android SDK tool paths. It is read-only and emits JSON. Failed or privileged queries remain null and are listed as limitations.

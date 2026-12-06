@@ -1,0 +1,15 @@
+# Known bugs and blockers
+
+## Product blockers
+- No Android guest runtime is selected, integrated, or launched.
+- No APK installer, UI shell, Phone Link, controller layer, portable mode, or root mode exists yet.
+- Runtime licensing and redistribution require a component-level review before choosing a product image.
+
+## Environment limitations observed during Patch 001
+- CIM access is blocked in this managed execution environment.
+- Querying the Windows Hypervisor Platform feature requires elevation; the task environment cannot elevate.
+- GPU adapter details and firmware virtualization status therefore remain unknown.
+- Android SDK tools are not installed or discoverable on PATH.
+- Direct git clone could not resolve github.com; the connected GitHub API is available for read/write operations.
+
+These are unverified environment capabilities, not confirmed defects on the user's personal PC.
