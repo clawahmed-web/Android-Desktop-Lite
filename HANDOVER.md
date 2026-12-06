@@ -26,8 +26,11 @@ Verification record and latest main before Patch 005:
 https://github.com/clawahmed-web/Android-Desktop-Lite/commit/085f4587b2fecb31360761cba9cd35a84b018958
 
 
+Patch 005 implementation commit: 92142d2b31eccbd7439f4987b6998e39608fea39
+URL: https://github.com/clawahmed-web/Android-Desktop-Lite/commit/92142d2b31eccbd7439f4987b6998e39608fea39
+
 ## Current patch
-Patch 005 is implemented and locally verified; publish it only after checking the current main head.
+Patch 006 is ready. First inspect the latest main head, then add privacy-safe diagnostic export and redaction tests.
 
 ## Runtime status
 No Android guest is selected, downloaded, or launched. Hypervisor and GPU state are unknown in this environment. Do not accept SDK terms, enable Windows features, or install runtime software on the user's behalf.

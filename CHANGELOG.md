@@ -4,6 +4,7 @@
 - Added the version 1 host report schema and a local validator.
 - Unknown capabilities remain null and require field-specific limitations; confirmed false values stay false.
 - Added tests and a CLI check for complete, partial, and invalid reports.
+- Commit 92142d2b31eccbd7439f4987b6998e39608fea39 is verified on main.
 
 
 ## Patch 004 — Local artifact SHA-256 verifier

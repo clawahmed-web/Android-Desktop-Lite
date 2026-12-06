@@ -18,4 +18,4 @@ Create a local diagnostic report that is useful for troubleshooting without disc
 - No network access or host configuration changes occur.
 
 ### Status
-Ready after Patch 005 is verified on main.
+Ready. Patch 005 is verified on main; begin by confirming the latest main head and Patch 006 acceptance criteria.

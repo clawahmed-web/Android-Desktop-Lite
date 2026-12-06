@@ -4,7 +4,7 @@ A Windows x64 desktop host for a genuine Android guest runtime.
 
 ## Current status
 
-Patches 001–004 are verified on GitHub main. Patch 005 adds a versioned host capability report schema and local validator; its checks pass locally while publication is prepared. The repository still does not contain or launch an Android guest. The runtime choice remains open pending a real, licensed, reproducible proof of concept.
+Patches 001–005 are verified on GitHub main. Patch 005 commit: 92142d2b31eccbd7439f4987b6998e39608fea39. It adds a versioned host capability report schema and local validator. The repository still does not contain or launch an Android guest. The runtime choice remains open pending a real, licensed, reproducible proof of concept.
 
 The requirements and limits are in PROJECT_SPEC.md and USER_REQUIREMENTS.md. The implementation plan is in ROADMAP.md. Verified patch state and next task are in PROGRESS.md and NEXT_PATCH.md.
 

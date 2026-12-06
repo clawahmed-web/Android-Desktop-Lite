@@ -1,6 +1,8 @@
 # Test report
 ## Patch 005 — 2026-12-06
 
+Commit 92142d2b31eccbd7439f4987b6998e39608fea39 is verified on main; remote tree b508df87981d7daed1979795a681b5c89cd4a31b contains exactly the 14 documented changed files.
+
 | Check | Result | Evidence |
 |---|---|---|
 | Host probe regression | PASS | pwsh -NoLogo -NoProfile -File tests/HostProbe.Tests.ps1; nested fields and field-specific unknown states pass. |
