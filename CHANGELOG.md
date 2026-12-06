@@ -1,4 +1,5 @@
-# Changelog
++
++## Patch 013
 
 ## Patch 013 — guest storage layout design
 - Defined distinct logical roots for immutable runtime images, isolated per-instance user data, disposable per-instance cache, and user-owned backups.
@@ -89,4 +90,3 @@
 - Added tests for JSON shape, field mapping, and unavailable values.
 - Added project requirements, architecture, runtime evaluation, handover docs, and a numbered 200-patch plan.
 - Commit 144dc0255d5473fb773f405822254849e2aeaece is verified on main.
-

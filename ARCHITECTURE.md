@@ -2,7 +2,7 @@
 
 ## Status
 
-This is a target architecture for incremental work. Patches 001–009 implement read-only host capability reports, validation, privacy-safe export, a reference baseline checker, and runtime candidate evidence. Patch 009 selected no backend or Android guest. Patch 010 adds the runtime adapter contract and fake tests; Patch 011 adds artifact manifest validation; Patch 012 adds an offline acquisition review and confirmation gate; Patch 013 documents separate system, user-data, cache, and backup roots across storage modes. No production runtime adapter or acquisition provider, path manager, installer, UI, Phone Link, or controller layer exists yet. See docs/decisions/runtime-acquisition.md and docs/decisions/storage-layout.md for these design boundaries.
+This is a target architecture for incremental work. Patches 001–009 implement read-only host capability reports, validation, privacy-safe export, a reference baseline checker, and runtime candidate evidence. Patch 009 selected no backend or Android guest. Patch 010 adds the runtime adapter contract and fake tests; Patch 011 adds artifact manifest validation; Patch 012 adds an offline acquisition review and confirmation gate; Patch 013 documents storage roots; Patch 014 validates launch request paths and argument tokens without starting a process. No production runtime adapter, acquisition provider, path manager, installer, UI, Phone Link, or controller layer exists yet. See the relevant decision records under docs/decisions.
 
 ## Proposed layers
 
@@ -76,3 +76,6 @@ The offline acquisition review requires an explicit guest ID, resolves backend d
 
 The storage design separates shared immutable runtime images, persistent per-instance user data, regenerable per-instance cache, and user-owned backups. Installed, portable program, and full portable modes map to these logical roots without fixed drive letters. The design defines low-space, removable-drive loss, permission, and restore rules, but does not implement a path manager or change user data. See docs/decisions/storage-layout.md.
 
+## Patch 014 launch boundary
+
+RuntimeArguments validates a versioned request, local canonical path containment, reparse-point boundaries, and exact adapter-approved argument tokens. It returns normalized request data but does not invoke a process or network API. It does not verify signatures, publisher identity, licensing, image digest, or later path availability. See docs/decisions/runtime-launch-validation.md.

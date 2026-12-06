@@ -4,7 +4,7 @@ A Windows x64 desktop host for a genuine Android guest runtime.
 
 ## Current status
 
-Patches 001–013 are verified on GitHub main. Patch 013 storage-design commit: 01d4780a5ff5dc72cd944e3709b7461644ff7f50. Patch 013 defines logical storage boundaries only; it creates no directories or migrates data. The Android guest proof of concept remains NOT RUN.
+Patches 001–014 are verified on GitHub main. Patch 014 launch-request validator commit: e84c8b4c09f0073c978f6e341a809ebc6e147d35. It validates synthetic launch requests only and starts no process; the Android guest proof of concept remains NOT RUN.
 
 The requirements and limits are in PROJECT_SPEC.md and USER_REQUIREMENTS.md. The implementation plan is in ROADMAP.md. Verified patch state and next task are in PROGRESS.md and NEXT_PATCH.md.
 
@@ -108,4 +108,3 @@ The checker uses Android Studio with Emulator minimums as a comparison reference
 ## Safety and scope
 
 This project does not promise compatibility with every Android app. It will not bypass Play Integrity, anti-cheat, or app security checks. Google services, proprietary runtime images, user APKs, and phone-pairing credentials must not be committed to this repository.
-

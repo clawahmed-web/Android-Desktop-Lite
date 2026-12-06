@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 6335)
-Total output lines: 237
-
 # 200-patch roadmap
 
 Each patch is a separately reviewed change with its own tests, documentation, and GitHub commit. This is a plan, not a claim that any listed feature already exists. A later feasibility result may reorder a risky item, but never silently change the accepted product scope. Every patch must state its acceptance evidence and any known limitation.
@@ -20,7 +17,7 @@ Each patch is a separately reviewed change with its own tests, documentation, an
 - 011 — Runtime manifest format. Acceptance: manifest pins source, version, architecture, digest, and license references. Status: complete on main in 788d0ca; see docs/decisions/runtime-manifest.md.
 - 012 — Opt-in runtime artifact acquisition design. Acceptance: no download starts without an explicit selection and provenance is displayed. Status: complete on main in fe14668; offline review/confirmation only, with no transfer provider; see docs/decisions/runtime-acquisition.md.
 - 013 — Guest storage layout design. Acceptance: paths for system, user data, cache, and backups are separate and documented. Status: complete on main in 01d4780; design only; see docs/decisions/storage-layout.md.
-- 014 — Runtime launch argument validation. Acceptance: invalid paths and unsupported arguments fail before any process starts.
+- 014 — Runtime launch argument validation. Acceptance: invalid paths and unsupported arguments fail before any process starts. Status: complete on main in e84c8b4; pure validation only; see docs/decisions/runtime-launch-validation.md.
 - 015 — Process lifecycle model. Acceptance: start, running, stop-requested, stopped, and failed transitions are unit tested.
 - 016 — ADB discovery policy. Acceptance: only a user-selected local guest endpoint is queried; no network scan occurs.
 - 017 — Runtime diagnostic codes. Acceptance: startup failures map to stable codes with a human-readable next action.
@@ -109,7 +106,20 @@ Each patch is a separately reviewed change with its own tests, documentation, an
 - 088 — Notification bridge. Acceptance: notification access is opt-in and can be revoked.
 - 089 — Quick settings access. Acceptance: guest quick settings can be opened and dismissed without hidden host shortcuts.
 - 090 — Recent-apps navigation. Acceptance: guest recent-app action is reachable and testable.
-- 091 — File manager entry point. …335 tokens truncated…s writable and has space before any guest is created.
+- 091 — File manager entry point. Acceptance: guest and host file boundaries are shown clearly.
+- 092 — Widget display feasibility. Acceptance: a supported widget renders or a documented runtime limitation is shown.
+- 093 — Theme token system. Acceptance: colors, spacing, and typography load from a validated theme definition.
+- 094 — Background and icon import. Acceptance: unsupported media is rejected and original files are not modified.
+- 095 — Font selection. Acceptance: user-selected fonts render in Arabic and English or show a compatibility warning.
+- 096 — Navigation style options. Acceptance: supported navigation modes persist and survive guest restart.
+- 097 — Theme export. Acceptance: exported package includes only selected assets and a manifest.
+- 098 — Theme import validation. Acceptance: malformed packages are rejected without partial application.
+- 099 — Accessibility baseline. Acceptance: contrast, scaling, keyboard navigation, and labels pass documented checks.
+- 100 — UI/theme release gate. Acceptance: visual regression report covers Arabic, English, phone, and desktop layouts.
+## 101–120 — Storage and portable modes
+
+- 101 — Storage mode model. Acceptance: installed, portable, and full portable modes have validated distinct configuration values.
+- 102 — User-selected data location. Acceptance: chosen path is writable and has space before any guest is created.
 - 103 — Portable program layout. Acceptance: executable and guest data remain separable, with relative paths documented.
 - 104 — Full portable layout. Acceptance: runtime, guest, apps, data, cache, and backups resolve on the chosen device.
 - 105 — USB footprint measurement. Acceptance: measured install sizes are reported and no 4 GB promise is made.
@@ -224,4 +234,3 @@ Each patch is a separately reviewed change with its own tests, documentation, an
 ## Change control
 
 If a runtime candidate fails a legal, security, or technical gate, pause dependent integration patches and update this plan with evidence. Do not mark a blocked or untested patch complete. Keep the next actionable patch in NEXT_PATCH.md.
-

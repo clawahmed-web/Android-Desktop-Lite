@@ -18,8 +18,8 @@
 - Patch 006 implementation commit: 106eb06e7f8b9477679a1fe444d68322c3034599 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/106eb06e7f8b9477679a1fe444d68322c3034599)
 - Patch 012 implementation commit: fe14668b748dec24934f23bf1ddad82f11c4dcbb (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/fe14668b748dec24934f23bf1ddad82f11c4dcbb).
 - Patch 013 implementation commit: 01d4780a5ff5dc72cd944e3709b7461644ff7f50 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/01d4780a5ff5dc72cd944e3709b7461644ff7f50).
-- Current patch: 014 — runtime launch argument validation.
-- Completed patches: 13 of 200; 187 remain.
+- Current patch: 015 — runtime process lifecycle model.
+- Completed patches: 14 of 200; 186 remain.
 - Before Patch 001, the repository contained only AGENTS.md and a title-only README.md; no Android implementation existed.
 - Direct git clone was blocked because this environment could not resolve github.com. Local files are tested in the permitted scratch workspace; GitHub API is used for remote publication and verification.
 - No code from the separate AI project was read or changed.
@@ -209,7 +209,6 @@ Added an offline acquisition review and explicit confirmation gate. The review d
 - All 11 tests/*.Tests.ps1 scripts passed. License inventory, synthetic manifest CLI, and 200 unique roadmap IDs passed.
 - No network request, artifact transfer, install, SDK terms acceptance, or guest launch occurred. A separately trusted digest is documented as a prerequisite for any future real provider, not implemented here.
 
-## Next patch
+## Patch 014 — verified
 
-Patch 014 — runtime launch argument validation. Read the latest main. Define and test a pure validator that rejects invalid or out-of-root paths and unsupported argument tokens before any process launch. Keep tests offline; do not start a runtime or process.
-
+Patch 015 — runtime process lifecycle model. Read latest main and model the start, running, stop-requested, stopped, and failed states in memory only. Test accepted and rejected transitions, failure recovery, and instance isolation; do not start a real process or Android guest.

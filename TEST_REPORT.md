@@ -1,4 +1,5 @@
-# Test report
++
++## Patch 013
 
 ## Patch 013 — 2026-12-06
 
@@ -166,4 +167,3 @@ Commit `4799dd1b31974f2e35ab70d1db1dd9a0d73f2151` verified on `main`; remote tre
 | Runtime boot | NOT RUN | No guest image or Android SDK tools are installed. |
 
 Unknown host capabilities remain null and include limitation messages. No system settings were changed and no telemetry was sent.
-
