@@ -4,7 +4,7 @@ A Windows x64 desktop host for a genuine Android guest runtime.
 
 ## Current status
 
-Patches 001–014 are verified on GitHub main. Patch 014 launch-request validator commit: e84c8b4c09f0073c978f6e341a809ebc6e147d35. It validates synthetic launch requests only and starts no process; the Android guest proof of concept remains NOT RUN.
+Patches 001–014 are verified on GitHub main. The Patch 015 in-memory lifecycle model passes the complete local test suite; GitHub publication is pending. Its outputs are simulation-only and start no process. Android guest proof of concept remains NOT RUN.
 
 The requirements and limits are in PROJECT_SPEC.md and USER_REQUIREMENTS.md. The implementation plan is in ROADMAP.md. Verified patch state and next task are in PROGRESS.md and NEXT_PATCH.md.
 
@@ -61,6 +61,7 @@ pwsh -NoProfile -File tests/SafeDiagnosticReport.Tests.ps1
 pwsh -NoProfile -File tests/RuntimeAcquisition.Tests.ps1
 pwsh -NoProfile -File tests/StorageLayout.Tests.ps1
 pwsh -NoProfile -File tests/RuntimeArguments.Tests.ps1
+pwsh -NoProfile -File tests/RuntimeLifecycle.Tests.ps1
 pwsh -NoProfile -File tools/Test-LicenseInventory.ps1
 pwsh -NoProfile -File tools/Test-RuntimeManifest.ps1 -ManifestPath .\examples\runtime-manifest.example.json
 ~~~
