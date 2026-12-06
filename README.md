@@ -4,7 +4,7 @@ A Windows x64 desktop host for a genuine Android guest runtime.
 
 ## Current status
 
-Patches 001–009 are verified on GitHub main. Patch 009 comparison commit: af5ff8a1ee09d9d49f7bb39ecdf217df32e96171. The evidence review leaves runtime selection and redistribution unapproved; the repository still does not contain or launch an Android guest. The guest proof of concept remains NOT RUN.
+Patches 001–010 are verified on GitHub main. Patch 010 adapter contract commit: 9c11909f8a2a27c048a414e36b5448c65033a651. The fake adapter is simulation-only; no production runtime or Android guest is selected or launched. The guest proof of concept remains NOT RUN.
 
 The requirements and limits are in PROJECT_SPEC.md and USER_REQUIREMENTS.md. The implementation plan is in ROADMAP.md. Verified patch state and next task are in PROGRESS.md and NEXT_PATCH.md.
 
@@ -52,6 +52,7 @@ pwsh -NoProfile -File tests/HostProbe.Tests.ps1
 pwsh -NoProfile -File tests/HostCapabilitiesSchema.Tests.ps1
 pwsh -NoProfile -File tests/HostBaseline.Tests.ps1
 pwsh -NoProfile -File tests/RuntimeCandidateComparison.Tests.ps1
+pwsh -NoProfile -File tests/RuntimeAdapter.Tests.ps1
 pwsh -NoProfile -File tests/RuntimePocPlan.Tests.ps1
 pwsh -NoProfile -File tests/LicenseInventory.Tests.ps1
 pwsh -NoProfile -File tests/ArtifactHash.Tests.ps1

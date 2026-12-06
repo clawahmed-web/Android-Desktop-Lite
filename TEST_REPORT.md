@@ -1,5 +1,20 @@
 # Test report
 
+## Patch 010 — 2026-12-06
+
+Implementation commit 9c11909f8a2a27c048a414e36b5448c65033a651 is verified on main. The parent-to-commit comparison found exactly four added paths, and each remote blob SHA matched the uploaded local content.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Runtime adapter contract test | PASS | tests/RuntimeAdapter.Tests.ps1 covers enumeration, guest/backend distinction, capabilities, start/stop, repeated transitions, unknown IDs, malformed reports, and generic exception handling. |
+| Patch 001–009 regressions | PASS | All nine tests/*.Tests.ps1 scripts passed, including the adapter and runtime candidate comparison tests. |
+| Inventory validation | PASS | tools/Test-LicenseInventory.ps1 accepted all four entries; none gained license or redistribution approval. |
+| Roadmap numbering | PASS | 200 unique IDs from 001 through 200. |
+| Remote verification | PASS | Parent 5ec31fc to 9c11909; exactly four new paths and all four remote blob hashes verified. |
+| Real Android guest POC | NOT RUN | Fake adapter results carry isSimulation=true. No runtime, image, or process was launched. |
+
+The first adapter test run found that PowerShell parameter binding rejected an empty candidate ID before the API could return its stable INVALID_INPUT result. The parameter now explicitly allows an empty input so the contract can normalize it; the adapter test and complete regression suite then passed.
+
 ## Patch 009 — 2026-12-06
 
 Implementation commit af5ff8a1ee09d9d49f7bb39ecdf217df32e96171 is verified on main. The parent-to-commit comparison found exactly five added or modified paths, and the SHA for each remote blob matched the uploaded local content.

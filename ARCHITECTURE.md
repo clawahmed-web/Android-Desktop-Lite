@@ -2,7 +2,7 @@
 
 ## Status
 
-This is a target architecture for incremental work. Patches 001–009 implement read-only host capability reports, validation, privacy-safe export, a reference baseline checker, and runtime candidate evidence. Patch 009 selected no backend or Android guest. No runtime adapter, installer, UI, Phone Link, or controller layer exists yet.
+This is a target architecture for incremental work. Patches 001–009 implement read-only host capability reports, validation, privacy-safe export, a reference baseline checker, and runtime candidate evidence. Patch 009 selected no backend or Android guest. Patch 010 adds the runtime adapter contract and fake tests; no production runtime adapter, installer, UI, Phone Link, or controller layer exists yet.
 
 ## Proposed layers
 
@@ -59,3 +59,7 @@ The host probe preserves confirmed boolean values for firmware virtualization an
 ## Patch 009 decision record
 
 The candidate comparison keeps the runtime behind an adapter and distinguishes QEMU backend capability from a separately sourced Android guest. No candidate is selected, installed, or approved for redistribution. See docs/decisions/runtime-comparison.md.
+
+## Patch 010 implementation
+
+The RuntimeAdapter module normalizes enumerate, capability, start, and stop operations behind callbacks. Results include schemaVersion 1, a stable result code and state, and isSimulation. Guest and backend candidates remain distinct; backend candidates cannot start or stop as Android guests. The only adapter exercised is a fake simulation. No process or Android image is launched.

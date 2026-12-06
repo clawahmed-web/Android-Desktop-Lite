@@ -1,5 +1,9 @@
 # Project specification
 
+## Delivery status
+
+The product areas below are approved requirements, not implemented features. Patches 001–010 include host reports, runtime evidence, and a simulation-only adapter contract. There is no production runtime adapter or Android guest; the Android guest POC remains NOT RUN.
+
 ## Product goal
 
 Build a lightweight Windows x64 desktop application that hosts a genuine Android runtime in a window. It must not require replacing or booting Windows. The host should be local-first, work without a mandatory subscription or cloud account, and keep runtime and app data under user-controlled storage.

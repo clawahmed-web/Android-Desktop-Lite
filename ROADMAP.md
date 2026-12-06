@@ -13,7 +13,7 @@ Each patch is a separately reviewed change with its own tests, documentation, an
 - 007 — Windows host baseline checker. Acceptance: OS architecture and minimum requirements produce pass, fail, or unknown without changes.
 - 008 — Virtualization and WHPX probe improvements. Acceptance: readable states are distinguished from elevation or management-service failures.
 - 009 — Runtime candidate comparison. Acceptance: candidates are scored against license, maintenance, acceleration, graphics, and security evidence. Status: complete on main in af5ff8a; evidence is in docs/decisions/runtime-comparison.md.
-- 010 — Runtime adapter contract. Acceptance: fake adapter can enumerate, start, stop, and report capabilities through tests.
+- 010 — Runtime adapter contract. Acceptance: fake adapter can enumerate, start, stop, and report capabilities through tests. Status: complete on main in 9c11909; see docs/decisions/runtime-adapter-contract.md.
 - 011 — Runtime manifest format. Acceptance: manifest pins source, version, architecture, digest, and license references.
 - 012 — Opt-in runtime artifact acquisition design. Acceptance: no download starts without an explicit selection and provenance is displayed.
 - 013 — Guest storage layout design. Acceptance: paths for system, user data, cache, and backups are separate and documented.

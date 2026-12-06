@@ -42,7 +42,7 @@ URL: https://github.com/clawahmed-web/Android-Desktop-Lite/commit/531c8e9616b5f7
 Verified implementation tree: 50c082a41980fa5cc3acecd187a24e834c930132
 
 ## Current patch
-Patches 001–009 are complete and verified on main. Patch 009 implementation: af5ff8a1ee09d9d49f7bb39ecdf217df32e96171. The comparison, official evidence, checks, and managed-host limits are recorded in docs/decisions/runtime-comparison.md, PROGRESS.md, and TEST_REPORT.md. No runtime is selected and the Android guest POC remains NOT RUN.
+Patches 001–010 are complete and verified on main. Patch 010 implementation: 9c11909f8a2a27c048a414e36b5448c65033a651. Contract documentation, implementation, tests, and verification are in docs/decisions/runtime-adapter-contract.md, PROGRESS.md, and TEST_REPORT.md. The fake adapter is simulation-only; no production runtime or Android guest is selected or launched.
 
 The managed environment still reports QUERY_FAILED for firmware virtualization and hypervisor presence and ACCESS_DENIED for the Windows Hypervisor Platform query. This describes the managed environment only.
 
@@ -50,4 +50,4 @@ The managed environment still reports QUERY_FAILED for firmware virtualization a
 All four inventory entries remain unapproved for redistribution. QEMU is a backend only and requires a separate Android guest. No runtime or image was downloaded, installed, or launched.
 
 ## Next patch
-Patch 010 defines a fakeable runtime adapter contract for enumerate, start, stop, and capability reporting. Begin from latest main, inspect existing files, test fake success/failure paths, and never present fake results as a real guest launch.
+Patch 011 defines and validates a strict runtime manifest with source, version, architecture, digest, and license references. Keep guest and backend entries separate and do not download or select a runtime.

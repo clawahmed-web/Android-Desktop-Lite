@@ -1,5 +1,12 @@
 # Changelog
 
+## Patch 010 — runtime adapter contract
+- Added a version 1 callback interface for runtime enumeration, capabilities, start, and stop.
+- Normalized stable result codes/states, rejected malformed responses and invalid transitions, and kept raw adapter errors out of results.
+- Marked simulated outcomes explicitly and rejected backend-only targets for Android guest start/stop.
+- All nine regression scripts, inventory validation, and roadmap numbering passed; no real guest was launched.
+- Implementation commit 9c11909f8a2a27c048a414e36b5448c65033a651 is verified on main.
+
 ## Patch 009 — runtime candidate comparison
 - Added a dated, source-linked scorecard for Android Emulator, Bliss OS, Android-x86, and QEMU.
 - Separated backend capability from Android guest availability and recorded unknowns for untested host behavior, security, and graphics.

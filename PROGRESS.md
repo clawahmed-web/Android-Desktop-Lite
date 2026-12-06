@@ -16,8 +16,8 @@
 - Patch 005 implementation commit: 92142d2b31eccbd7439f4987b6998e39608fea39 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/92142d2b31eccbd7439f4987b6998e39608fea39)
 - Latest main before Patch 006: aa2f2a6f9fa043d9f061d0fc28f65ab882d9f53a
 - Patch 006 implementation commit: 106eb06e7f8b9477679a1fe444d68322c3034599 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/106eb06e7f8b9477679a1fe444d68322c3034599)
-- Current patch: 010 — runtime adapter contract.
-- Completed patches: 9 of 200; 191 remain.
+- Current patch: 011 — runtime manifest format.
+- Completed patches: 10 of 200; 190 remain.
 - Before Patch 001, the repository contained only AGENTS.md and a title-only README.md; no Android implementation existed.
 - Direct git clone was blocked because this environment could not resolve github.com. Local files are tested in the permitted scratch workspace; GitHub API is used for remote publication and verification.
 - No code from the separate AI project was read or changed.
@@ -146,6 +146,16 @@ Added a Windows host baseline checker with six pass/fail/unknown checks. Numeric
 - Test commands and live host result are recorded in TEST_REPORT.md.
 - Runtime guest proof of concept remains NOT RUN.
 
+## Patch 010 — verified
+
+Added a version 1 adapter callback contract for enumeration, capability reporting, start, and stop. The adapter emits stable states and failure codes, identifies simulation results, and prevents backend-only targets from starting or stopping as Android guests. The fake adapter is the only implementation exercised; no production runtime exists.
+
+- Implementation commit: 9c11909f8a2a27c048a414e36b5448c65033a651
+- URL: https://github.com/clawahmed-web/Android-Desktop-Lite/commit/9c11909f8a2a27c048a414e36b5448c65033a651
+- Parent: 5ec31fc16003918f77e350820f9449b6367c0c8b
+- Tree: ecb94095bf01314e18086a74bb04686ae637a92a; exactly four added paths, all remote blob hashes match uploaded content.
+- Checks: all nine tests/*.Tests.ps1 scripts PASS; tools/Test-LicenseInventory.ps1 PASS for four unapproved entries; roadmap check PASS with 200 unique IDs.
+- Runtime guest POC: NOT RUN. No runtime/image download, SDK acceptance, Windows setting change, or real process launch occurred.
 ## Patch 009 — verified
 
 Added an official-source comparison and qualitative scorecard for the four recorded runtime candidates. Runtime selection and redistribution remain unapproved; the Android guest POC remains NOT RUN.
@@ -171,4 +181,4 @@ Improved read-only firmware virtualization, hypervisor, and Windows Hypervisor P
 
 ## Next patch
 
-Patch 010 — runtime adapter contract. Read the latest main and NEXT_PATCH.md; define a fakeable contract for enumeration, start, stop, and capability reporting, then test success and failure paths without claiming a real Android runtime launched.
+Patch 011 — runtime manifest format. Read the latest main and NEXT_PATCH.md. Define a strict, versioned manifest for separately identified backend and guest components, pinning source, version, architecture, SHA-256, and license references; validate malformed and unapproved records without selecting or downloading a runtime.

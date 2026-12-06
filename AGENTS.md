@@ -1,7 +1,7 @@
 # Codex handover — Android Desktop Lite
 
 ## Current state
-Repository is public and independent of the AI project. Patches 001–009 are complete and verified on main. Patch 009 commit: af5ff8a1ee09d9d49f7bb39ecdf217df32e96171. Runtime selection and redistribution remain unapproved; Android guest POC remains NOT RUN.
+Repository is public and independent of the AI project. Patches 001–010 are complete and verified on main. Patch 010 commit: 9c11909f8a2a27c048a414e36b5448c65033a651. The only adapter is a fake simulation; runtime selection and redistribution remain unapproved; Android guest POC remains NOT RUN.
 
 ## Approved scope
 Build a lightweight Windows x64 application hosting a genuine Android runtime, like a more flexible BlueStacks, not a mandatory boot OS. Phone-like Android home, lock screen, notifications, quick settings, widgets, settings, recent apps, file manager, Arabic/English, portrait/landscape/tablet/desktop modes. Use a legally available upstream runtime; verify licensing, Windows hypervisor, graphics acceleration, x86/ARM compatibility and performance. No promise of 100% app compatibility. Local-first, no mandatory subscription or cloud.
@@ -25,4 +25,4 @@ Root Mode: manual per-instance switch only, OFF by default, explicit confirmatio
 Read this file and latest main before editing. Preserve existing changes; never reset or force-push. For each patch implement real changes, test, record changed files, commands, test results, known limitations, next steps, and commit references. Keep README.md, PROJECT_SPEC.md, ROADMAP.md, PROGRESS.md, CHANGELOG.md, NEXT_PATCH.md, KNOWN_BUGS.md, ARCHITECTURE.md, TEST_REPORT.md, USER_REQUIREMENTS.md, HANDOVER.md and patches/NNN.md current. One implementation commit per patch, push to GitHub when authorized; if using PR, record branch and PR, do not claim main updated until merged. Verify remote state. Never mark untested functionality as passed. Do not publish secrets, personal data, user APKs, proprietary runtime images or phone pairing credentials. Use GitHub as the cross-laptop source of truth. Do not modify the AI repository.
 
 ## Next patch
-Patch 010 defines a runtime adapter contract with a fake adapter covering enumerate, start, stop, and capability reporting. Do not claim a real guest launch or turn fake success into runtime proof.
+Patch 011 defines a versioned runtime manifest for source, version, architecture, digest, and license references. Keep backend and guest components distinct; validate records without selecting or downloading a runtime.
