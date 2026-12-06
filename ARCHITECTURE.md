@@ -51,3 +51,7 @@ The host probe gathers OS/build/architecture, CPU, physical memory, virtualizati
 ## Patch 007 implementation
 
 The baseline checker validates a version 1 host report and returns one PASS, FAIL, or UNKNOWN row for OS version, x64 architecture, CPU, firmware virtualization, physical memory, and system-volume free space. Its numeric and CPU comparison values are explicitly scoped to the Android Studio/Emulator upstream reference, not to an approved product-wide requirement. It never configures virtualization or contacts a network service. The disk result covers only the Windows system volume and may not represent a future user-selected runtime location.
+
+## Patch 008 implementation
+
+The host probe preserves confirmed boolean values for firmware virtualization and hypervisor presence, and known Windows feature states. When a value is unavailable, its field-specific limitation uses ACCESS_DENIED, QUERY_FAILED, NO_RESULT, or UNSUPPORTED. Exception messages are not copied into host reports. Safe diagnostic reports continue to omit limitation details.

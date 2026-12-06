@@ -1,5 +1,19 @@
 # Test report
 
+## Patch 008 — 2026-12-06
+
+Implementation commit 531c8e9616b5f76e3766158cdda029e0ac9aebbe is verified on main. Parent-to-commit comparison found exactly 4 changed blob paths, and each remote blob SHA matched the uploaded content.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Virtualization probe fixtures | PASS | tests/HostProbe.Tests.ps1 covers true, false, no-result, unsupported, permission-denied, and generic query-failure states. |
+| Safe diagnostic handling | PASS | Stable reason codes and synthetic provider-error text do not appear in safe diagnostic output. |
+| Host report schema and current probe | PASS | tests/HostCapabilitiesSchema.Tests.ps1 validates the updated report; current probe emits valid version 1 JSON. |
+| Patch 001–007 regression checks | PASS | Host baseline, runtime plan, license inventory, artifact hash, safe diagnostics, and inventory scripts all pass. |
+| Current managed-host query states | UNKNOWN values preserved | Firmware virtualization and hypervisor presence report QUERY_FAILED; WHPX reports ACCESS_DENIED. |
+| Host settings/network | PASS | Probe queries are read-only; no settings changed and no network command is used by the probe. |
+| Android guest proof of concept | NOT RUN | No runtime or image was installed or launched. |
+
 ## Patch 007 — 2026-12-06
 
 Implementation commit d2594f2a8522f1115158d0bf38beabd87930f816 is verified on main. The parent-to-commit tree comparison found exactly the 14 documented changed blobs, with every remote blob SHA matching the uploaded content.

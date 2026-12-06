@@ -12,6 +12,6 @@
 - GPU adapter details and firmware virtualization status therefore remain unknown.
 - Android SDK tools are not installed or discoverable on PATH.
 - Direct git clone could not resolve github.com; the connected GitHub API is available for read/write operations.
-- Patch 007 could not read firmware virtualization or Windows system-volume free space in this managed execution environment; the checker correctly returned UNKNOWN for both.
+- Patch 008 reports QUERY_FAILED for firmware virtualization and hypervisor presence and ACCESS_DENIED for the Windows Hypervisor Platform query in this managed environment. The actual firmware/feature state therefore remains unknown here.
 
 These are unverified environment capabilities, not confirmed defects on the user's personal PC.

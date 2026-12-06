@@ -1,5 +1,11 @@
 # Changelog
 
+## Patch 008 — virtualization query reason codes
+- Kept known true/false firmware and hypervisor values distinct from null/unavailable results.
+- Added stable field-specific reason codes for access denial, query failure, no returned value, and unsupported query tooling.
+- Omitted raw provider exception text and kept reason details out of safe diagnostic exports.
+- Implementation commit 531c8e9616b5f76e3766158cdda029e0ac9aebbe is verified on main.
+
 ## Patch 007 — Windows host baseline checker
 - Added six pass/fail/unknown checks for Windows version, x64 architecture, CPU family/generation, firmware virtualization, memory, and Windows system-volume free space.
 - Added a backward-compatible optional free-space measurement to host report schema version 1.

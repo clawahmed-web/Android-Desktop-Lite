@@ -4,7 +4,7 @@ A Windows x64 desktop host for a genuine Android guest runtime.
 
 ## Current status
 
-Patches 001–007 are verified on GitHub main. Patch 007 commit: d2594f2a8522f1115158d0bf38beabd87930f816. It adds an Android Emulator reference baseline report; its thresholds are not approved product-wide hardware requirements. The repository still does not contain or launch an Android guest. The runtime choice remains open pending a real, licensed, reproducible proof of concept.
+Patches 001–008 are verified on GitHub main. Patch 008 commit: 531c8e9616b5f76e3766158cdda029e0ac9aebbe. It adds stable reason codes for unavailable virtualization and WHPX queries. The repository still does not contain or launch an Android guest. The runtime choice remains open pending a real, licensed, reproducible proof of concept.
 
 The requirements and limits are in PROJECT_SPEC.md and USER_REQUIREMENTS.md. The implementation plan is in ROADMAP.md. Verified patch state and next task are in PROGRESS.md and NEXT_PATCH.md.
 
@@ -29,7 +29,7 @@ PowerShell 7 or Windows PowerShell can run the read-only report:
 pwsh -NoProfile -File tools/Get-HostCapabilities.ps1
 ~~~
 
-The report is JSON. It does not download software, change Windows settings, enable virtualization, or send telemetry. Queries that need unavailable management services or elevated access are reported as null with a limitation naming the affected field. A null Android tool path means that executable was not found on the current process PATH.
+The report is JSON. It does not download software, change Windows settings, enable virtualization, or send telemetry. Unknown virtualization fields have a field-specific limitation and a stable reason such as ACCESS_DENIED, QUERY_FAILED, NO_RESULT, or UNSUPPORTED; raw exception text is omitted. A null Android tool path means that executable was not found on the current process PATH.
 
 To write a report to a chosen local file:
 

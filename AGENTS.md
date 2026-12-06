@@ -1,7 +1,7 @@
 # Codex handover — Android Desktop Lite
 
 ## Current state
-Repository is public and independent of the AI project. Patches 001–006 are complete and verified on main. Patch 006 commit: 106eb06e7f8b9477679a1fe444d68322c3034599. Android guest POC remains NOT RUN.
+Repository is public and independent of the AI project. Patches 001–008 are complete and verified on main. Patch 008 commit: 531c8e9616b5f76e3766158cdda029e0ac9aebbe. Android guest POC remains NOT RUN.
 
 ## Approved scope
 Build a lightweight Windows x64 application hosting a genuine Android runtime, like a more flexible BlueStacks, not a mandatory boot OS. Phone-like Android home, lock screen, notifications, quick settings, widgets, settings, recent apps, file manager, Arabic/English, portrait/landscape/tablet/desktop modes. Use a legally available upstream runtime; verify licensing, Windows hypervisor, graphics acceleration, x86/ARM compatibility and performance. No promise of 100% app compatibility. Local-first, no mandatory subscription or cloud.
@@ -25,4 +25,4 @@ Root Mode: manual per-instance switch only, OFF by default, explicit confirmatio
 Read this file and latest main before editing. Preserve existing changes; never reset or force-push. For each patch implement real changes, test, record changed files, commands, test results, known limitations, next steps, and commit references. Keep README.md, PROJECT_SPEC.md, ROADMAP.md, PROGRESS.md, CHANGELOG.md, NEXT_PATCH.md, KNOWN_BUGS.md, ARCHITECTURE.md, TEST_REPORT.md, USER_REQUIREMENTS.md, HANDOVER.md and patches/NNN.md current. One implementation commit per patch, push to GitHub when authorized; if using PR, record branch and PR, do not claim main updated until merged. Verify remote state. Never mark untested functionality as passed. Do not publish secrets, personal data, user APKs, proprietary runtime images or phone pairing credentials. Use GitHub as the cross-laptop source of truth. Do not modify the AI repository.
 
 ## Next patch
-Patch 008 improves read-only virtualization and Windows Hypervisor Platform probe states. First read the latest main head, PROGRESS.md, and NEXT_PATCH.md. Preserve unknowns and do not enable Windows features or change firmware.
+Patch 009 compares runtime candidates against current primary-source evidence for licensing, maintenance, Windows compatibility, acceleration, graphics, and security. Do not download or install candidates; record unknowns and leave redistribution unapproved.

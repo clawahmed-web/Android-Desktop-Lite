@@ -16,8 +16,8 @@
 - Patch 005 implementation commit: 92142d2b31eccbd7439f4987b6998e39608fea39 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/92142d2b31eccbd7439f4987b6998e39608fea39)
 - Latest main before Patch 006: aa2f2a6f9fa043d9f061d0fc28f65ab882d9f53a
 - Patch 006 implementation commit: 106eb06e7f8b9477679a1fe444d68322c3034599 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/106eb06e7f8b9477679a1fe444d68322c3034599)
-- Current patch: 008 — virtualization and Windows Hypervisor Platform probe improvements.
-- Completed patches: 7 of 200; 193 remain.
+- Current patch: 009 — runtime candidate comparison.
+- Completed patches: 8 of 200; 192 remain.
 - Before Patch 001, the repository contained only AGENTS.md and a title-only README.md; no Android implementation existed.
 - Direct git clone was blocked because this environment could not resolve github.com. Local files are tested in the permitted scratch workspace; GitHub API is used for remote publication and verification.
 - No code from the separate AI project was read or changed.
@@ -146,6 +146,19 @@ Added a Windows host baseline checker with six pass/fail/unknown checks. Numeric
 - Test commands and live host result are recorded in TEST_REPORT.md.
 - Runtime guest proof of concept remains NOT RUN.
 
+## Patch 008 — verified
+
+Improved read-only firmware virtualization, hypervisor, and Windows Hypervisor Platform reporting. Confirmed true/false values remain distinct; unavailable fields now use stable field-specific reason codes without exposing provider messages.
+
+- Implementation commit: 531c8e9616b5f76e3766158cdda029e0ac9aebbe
+- URL: https://github.com/clawahmed-web/Android-Desktop-Lite/commit/531c8e9616b5f76e3766158cdda029e0ac9aebbe
+- Parent: 139688ee95cb067af594ea5af9518f9e97b54ecc
+- Verified main head at implementation: 531c8e9616b5f76e3766158cdda029e0ac9aebbe
+- Tree: 50c082a41980fa5cc3acecd187a24e834c930132; exactly 4 changed file blobs verified against the parent tree.
+- All eight regression/validation scripts passed.
+- Current managed host reports QUERY_FAILED for CIM virtualization queries and ACCESS_DENIED for WHPX; actual states remain unknown.
+- Runtime guest proof of concept remains NOT RUN.
+
 ## Next patch
 
-Patch 008 improves read-only virtualization and WHPX state reporting. Start from the latest main head and compare it with NEXT_PATCH.md.
+Patch 009 compares runtime candidates. Start from the latest main head and follow NEXT_PATCH.md; verify current primary sources before changing the comparison.

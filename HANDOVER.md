@@ -37,13 +37,17 @@ Patch 007 implementation commit: d2594f2a8522f1115158d0bf38beabd87930f816
 URL: https://github.com/clawahmed-web/Android-Desktop-Lite/commit/d2594f2a8522f1115158d0bf38beabd87930f816
 Verified implementation tree: 83e60a53e29f412e22976e3cf4adb8074baf230e
 
-## Current patch
-Patch 007 implementation is pushed to main and verified. Its tests and live managed-host result are in TEST_REPORT.md. Continue with Patch 008 from the newest main head.
+Patch 008 implementation commit: 531c8e9616b5f76e3766158cdda029e0ac9aebbe
+URL: https://github.com/clawahmed-web/Android-Desktop-Lite/commit/531c8e9616b5f76e3766158cdda029e0ac9aebbe
+Verified implementation tree: 50c082a41980fa5cc3acecd187a24e834c930132
 
-The Patch 007 check on this managed host returned UNKNOWN overall: Windows 10+, x64, recognized Intel Core generation, and 16.87 GB physical memory passed; firmware virtualization and free space on the Windows system volume were unavailable. This is not evidence about the user's PC.
+## Current patch
+Patch 008 implementation is pushed to main and verified. Its tests and live managed-host result are in TEST_REPORT.md. Continue with Patch 009 from the newest main head.
+
+The current probe in this managed environment reports QUERY_FAILED for firmware virtualization and hypervisor presence and ACCESS_DENIED for the Windows Hypervisor Platform query. The actual states remain unknown; this is not evidence about the user's PC.
 
 ## Runtime status
 No Android guest is selected, downloaded, or launched. Hypervisor and GPU state are unknown in this environment. Do not accept SDK terms, enable Windows features, or install runtime software on the user's behalf.
 
 ## Next patch
-Patch 008 improves virtualization and WHPX state reporting. Start by reading AGENTS.md, PROGRESS.md, NEXT_PATCH.md, and the latest main commit.
+Patch 009 compares runtime candidates against current primary-source evidence. Start by reading AGENTS.md, PROGRESS.md, NEXT_PATCH.md, runtime-components.json, and docs/decisions/runtime-evaluation.md from latest main.
