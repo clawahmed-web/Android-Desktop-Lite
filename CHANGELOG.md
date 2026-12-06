@@ -1,5 +1,12 @@
 # Changelog
 
+# Patch 012 — opt-in runtime artifact acquisition design
+- Added an offline selection review that lists guest/backend identity, dependency links, pinned metadata, provenance references, and license-inventory statuses.
+- Added explicit confirmation and decline gates plus blocked, provider-unavailable, and simulation-only states; no production transfer or process APIs are present.
+- Added tests for missing selection, inventory gates, mismatched license references, modified reviews, failure/decline behavior, and unchanged input files.
+- All 11 test scripts, license inventory validation, synthetic manifest validation, and the 200-ID roadmap check passed.
+- Implementation commit fe14668b748dec24934f23bf1ddad82f11c4dcbb is verified on main; Android guest POC remains NOT RUN.
+
 ## Patch 011 — runtime manifest format
 - Added a strict, versioned JSON Schema and PowerShell validator for guest/backend artifact metadata.
 - Pinned component version, architecture, HTTPS source/download/license references, SHA-256, and dependency IDs.
@@ -74,3 +81,4 @@
 - Added tests for JSON shape, field mapping, and unavailable values.
 - Added project requirements, architecture, runtime evaluation, handover docs, and a numbered 200-patch plan.
 - Commit 144dc0255d5473fb773f405822254849e2aeaece is verified on main.
+

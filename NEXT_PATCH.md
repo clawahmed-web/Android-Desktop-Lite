@@ -1,27 +1,27 @@
 # Next patch
 
-## Patch 012 — opt-in runtime artifact acquisition design
+## Patch 013 — guest storage layout design
 
 ### Goal
-Design a safe, user-controlled flow for acquiring a specifically selected runtime artifact from a pinned manifest without starting any download before the user explicitly selects it.
+Define separate storage locations and lifecycle rules for the Android system image, user data, cache, and backups across installed and portable modes.
 
 ### Tasks
-1. Re-read AGENTS.md, PROGRESS.md, ROADMAP.md, the runtime manifest schema/example, and license inventory from latest main.
-2. Define the selection state and user confirmation boundary. No default candidate, implicit selection, background transfer, installation, or SDK terms acceptance.
-3. Before confirmation, display component type (guest/backend), exact name/version/architecture, source and download URLs, expected SHA-256, license identifier/reference, and current inventory review/redistribution statuses.
-4. Define how provenance is kept with the acquired artifact and how its SHA-256 is checked against a separately trusted expected digest.
-5. Add offline tests proving no transfer callback runs before explicit selection/confirmation, and failure/decline paths do not alter files.
-6. Keep Patch 012 at design/test level; do not download, install, or launch any runtime or guest.
+1. Read AGENTS.md, PROGRESS.md, ROADMAP.md, ARCHITECTURE.md, PROJECT_SPEC.md, and the latest GitHub main commit.
+2. Define logical storage roots for the immutable/runtime system image, per-instance user data, regenerable cache, and user-selected backups.
+3. Specify which data is shared or isolated across multiple instances and how installed, portable, and full portable modes map to storage without assuming a drive letter.
+4. Document path validation, low-space behavior, permissions, backup/restore boundaries, and safe handling of removable drives.
+5. Add offline documentation checks for the separation and mode mapping.
+6. Keep Patch 013 at design level; do not migrate, delete, or rewrite user data and do not launch a runtime.
 
 ### Acceptance criteria
-- Selection, provenance display, confirmation, decline, and failure states are explicit.
-- No network call is possible in the test implementation before confirmation.
-- Guest and backend artifacts remain distinct and linked through manifest component IDs.
-- License status comes from runtime-components.json; a manifest alone never authorizes distribution.
-- Patch 001–011 regressions, manifest tests, license inventory checks, and roadmap count pass.
+- System image, user data, cache, and backups have separate documented roots and ownership rules.
+- Installed, portable, and full portable modes are described without conflating temporary cache with persistent data.
+- Removable-drive loss, low space, and backup/restore behavior have explicit safe outcomes.
+- Tests and the 200-ID roadmap check pass; no user files are changed.
 
 ### Baseline
-Patch 011 implementation commit 788d0ca60dba2d264f86f2f9aab2148c3386ee79 is in main history. Read the latest main before editing. No production runtime adapter or acquisition flow exists, no candidate is selected, and Android guest POC remains NOT RUN.
+Patch 012 implementation commit fe14668b748dec24934f23bf1ddad82f11c4dcbb and its verified parent f7138824e525d1e519d672ace5266128b8d5524c are in main history. Review the latest main before editing. No runtime acquisition provider exists; all inventory candidates remain blocked; Android guest POC remains NOT RUN.
 
 ### Status
-Ready to begin. This patch must not start a transfer or install an artifact.
+Ready to begin after verifying the latest main and re-reading the project instructions.
+

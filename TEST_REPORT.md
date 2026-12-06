@@ -1,5 +1,21 @@
 # Test report
 
+## Patch 012 — 2026-12-06
+
+Implementation commit `fe14668b748dec24934f23bf1ddad82f11c4dcbb` is verified on main; its parent is `f7138824e525d1e519d672ace5266128b8d5524c`. Remote comparison found exactly five changed paths and all five uploaded blob hashes matched.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Acquisition gate | PASS | `tests/RuntimeAcquisition.Tests.ps1` covers explicit guest selection, dependency/provenance display, guest/backend distinction, live license inventory statuses, decline, confirmation, modified-review rejection, simulated failure, and unchanged input-file hashes. |
+| Network and process boundary | PASS | The implementation has no network, transfer, or process-launch API; only a post-confirmation test callback exists and results remain marked simulation-only. |
+| Patch 001–011 regression suite | PASS | All 11 `tests/*.Tests.ps1` scripts passed. |
+| License inventory | PASS | `tools/Test-LicenseInventory.ps1` validated four entries without implying approval. |
+| Manifest CLI | PASS | `tools/Test-RuntimeManifest.ps1` accepted the synthetic example and retained its metadata-only disclaimer. |
+| Roadmap numbering | PASS | 200 unique IDs from 001 through 200. |
+| Runtime acquisition and Android guest POC | NOT RUN | No real transfer provider exists; no artifact was downloaded, installed, or launched. A separately trusted digest remains a prerequisite for a future provider. |
+
+## Patch 011 — 2026-12-06
+
 ## Patch 011 — 2026-12-06
 
 Implementation commit 788d0ca60dba2d264f86f2f9aab2148c3386ee79 is verified on main. Parent-to-commit comparison found seven new paths, and all seven remote blob SHAs matched the uploaded local content.
@@ -139,3 +155,4 @@ Commit `4799dd1b31974f2e35ab70d1db1dd9a0d73f2151` verified on `main`; remote tre
 | Runtime boot | NOT RUN | No guest image or Android SDK tools are installed. |
 
 Unknown host capabilities remain null and include limitation messages. No system settings were changed and no telemetry was sent.
+

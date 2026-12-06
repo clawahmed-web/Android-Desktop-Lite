@@ -42,7 +42,7 @@ URL: https://github.com/clawahmed-web/Android-Desktop-Lite/commit/531c8e9616b5f7
 Verified implementation tree: 50c082a41980fa5cc3acecd187a24e834c930132
 
 ## Current patch
-Patches 001–011 are complete and verified on main. Patch 011 implementation: 788d0ca60dba2d264f86f2f9aab2148c3386ee79. Schema, example, validator, tests, and limits are recorded in docs/decisions/runtime-manifest.md, PROGRESS.md, and TEST_REPORT.md. Manifest validation is metadata only; it does not select a runtime or approve its license.
+Patches 001–012 are complete and verified on main. Patch 012 implementation commit: fe14668b748dec24934f23bf1ddad82f11c4dcbb (parent f7138824e525d1e519d672ace5266128b8d5524c). The offline acquisition review displays manifest provenance and live inventory status but has no transfer provider; current candidates remain blocked. Android guest POC remains NOT RUN.
 
 The managed environment still reports QUERY_FAILED for firmware virtualization and hypervisor presence and ACCESS_DENIED for the Windows Hypervisor Platform query. This describes the managed environment only.
 
@@ -50,4 +50,5 @@ The managed environment still reports QUERY_FAILED for firmware virtualization a
 All four inventory entries remain unapproved for redistribution. QEMU is a backend only and requires a separate Android guest. No runtime or image was downloaded, installed, or launched.
 
 ## Next patch
-Patch 012 designs an explicit opt-in artifact acquisition flow with provenance shown before transfer. No default selection, background transfer, install, SDK acceptance, or guest launch.
+Patch 013 defines separate storage roots and lifecycle rules for the system image, per-instance user data, cache, and backups across installed and portable modes. Keep it at design/test level; do not migrate or delete user data or launch a runtime. See NEXT_PATCH.md.
+

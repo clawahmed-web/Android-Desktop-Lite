@@ -1,7 +1,7 @@
 # Codex handover — Android Desktop Lite
 
 ## Current state
-Repository is public and independent of the AI project. Patches 001–011 are complete and verified on main. Patch 011 commit: 788d0ca60dba2d264f86f2f9aab2148c3386ee79. Manifest validation is metadata only; runtime selection and redistribution remain unapproved; Android guest POC remains NOT RUN.
+Repository is public and independent of the AI project. Patches 001–012 are complete and verified on main. Patch 012 implementation commit: fe14668b748dec24934f23bf1ddad82f11c4dcbb. Its offline review gate does not include a transfer provider; all inventory candidates remain blocked; Android guest POC remains NOT RUN.
 
 ## Approved scope
 Build a lightweight Windows x64 application hosting a genuine Android runtime, like a more flexible BlueStacks, not a mandatory boot OS. Phone-like Android home, lock screen, notifications, quick settings, widgets, settings, recent apps, file manager, Arabic/English, portrait/landscape/tablet/desktop modes. Use a legally available upstream runtime; verify licensing, Windows hypervisor, graphics acceleration, x86/ARM compatibility and performance. No promise of 100% app compatibility. Local-first, no mandatory subscription or cloud.
@@ -25,4 +25,5 @@ Root Mode: manual per-instance switch only, OFF by default, explicit confirmatio
 Read this file and latest main before editing. Preserve existing changes; never reset or force-push. For each patch implement real changes, test, record changed files, commands, test results, known limitations, next steps, and commit references. Keep README.md, PROJECT_SPEC.md, ROADMAP.md, PROGRESS.md, CHANGELOG.md, NEXT_PATCH.md, KNOWN_BUGS.md, ARCHITECTURE.md, TEST_REPORT.md, USER_REQUIREMENTS.md, HANDOVER.md and patches/NNN.md current. One implementation commit per patch, push to GitHub when authorized; if using PR, record branch and PR, do not claim main updated until merged. Verify remote state. Never mark untested functionality as passed. Do not publish secrets, personal data, user APKs, proprietary runtime images or phone pairing credentials. Use GitHub as the cross-laptop source of truth. Do not modify the AI repository.
 
 ## Next patch
-Patch 012 designs opt-in artifact acquisition. Require an explicit user selection and display provenance before transfer; no acquisition occurs automatically, and do not implement guest installation or launch in this patch.
+Patch 013 defines a guest storage layout. Keep system image, per-instance user data, regenerable cache, and backups in separate logical roots; document installed and portable mode mapping, removable-drive loss, low-space behavior, and backup/restore boundaries. Keep this patch at design/test level and do not migrate or delete user data or launch a runtime. Read NEXT_PATCH.md for acceptance details.
+

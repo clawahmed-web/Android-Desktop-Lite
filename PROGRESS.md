@@ -16,8 +16,9 @@
 - Patch 005 implementation commit: 92142d2b31eccbd7439f4987b6998e39608fea39 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/92142d2b31eccbd7439f4987b6998e39608fea39)
 - Latest main before Patch 006: aa2f2a6f9fa043d9f061d0fc28f65ab882d9f53a
 - Patch 006 implementation commit: 106eb06e7f8b9477679a1fe444d68322c3034599 (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/106eb06e7f8b9477679a1fe444d68322c3034599)
-- Current patch: 012 — opt-in runtime artifact acquisition design.
-- Completed patches: 11 of 200; 189 remain.
+- Patch 012 implementation commit: fe14668b748dec24934f23bf1ddad82f11c4dcbb (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/fe14668b748dec24934f23bf1ddad82f11c4dcbb).
+- Current patch: 013 — guest storage layout design.
+- Completed patches: 12 of 200; 188 remain.
 - Before Patch 001, the repository contained only AGENTS.md and a title-only README.md; no Android implementation existed.
 - Direct git clone was blocked because this environment could not resolve github.com. Local files are tested in the permitted scratch workspace; GitHub API is used for remote publication and verification.
 - No code from the separate AI project was read or changed.
@@ -189,6 +190,16 @@ Improved read-only firmware virtualization, hypervisor, and Windows Hypervisor P
 - Current managed host reports QUERY_FAILED for CIM virtualization queries and ACCESS_DENIED for WHPX; actual states remain unknown.
 - Runtime guest proof of concept remains NOT RUN.
 
+## Patch 012 — verified
+
+Added an offline acquisition review and explicit confirmation gate. The review displays exact guest and dependency metadata, provenance links, SHA-256, and current license inventory statuses. Current candidates are blocked; no transfer provider exists.
+
+- Implementation commit: fe14668b748dec24934f23bf1ddad82f11c4dcbb; parent: f7138824e525d1e519d672ace5266128b8d5524c.
+- Remote comparison found exactly five changed paths; all five remote blob hashes matched the uploaded files.
+- All 11 tests/*.Tests.ps1 scripts passed. License inventory, synthetic manifest CLI, and 200 unique roadmap IDs passed.
+- No network request, artifact transfer, install, SDK terms acceptance, or guest launch occurred. A separately trusted digest is documented as a prerequisite for any future real provider, not implemented here.
+
 ## Next patch
 
-Patch 012 — opt-in runtime artifact acquisition design. Read the latest main. Define a user-confirmed selection and acquisition flow that displays source, exact version, architecture, digest, and license references before any transfer; ensure no request starts without an explicit selection. Keep the design/test boundary offline and leave installation and guest POC unimplemented.
+Patch 013 — guest storage layout design. Read the latest main. Document distinct roots and lifecycle rules for system image, user data, cache, and backups, including installed and portable modes. Keep this patch at design level and do not migrate or delete user data.
+

@@ -2,7 +2,7 @@
 
 ## Status
 
-This is a target architecture for incremental work. Patches 001–009 implement read-only host capability reports, validation, privacy-safe export, a reference baseline checker, and runtime candidate evidence. Patch 009 selected no backend or Android guest. Patch 010 adds the runtime adapter contract and fake tests; Patch 011 adds artifact manifest validation. No production runtime adapter, download flow, installer, UI, Phone Link, or controller layer exists yet.
+This is a target architecture for incremental work. Patches 001–009 implement read-only host capability reports, validation, privacy-safe export, a reference baseline checker, and runtime candidate evidence. Patch 009 selected no backend or Android guest. Patch 010 adds the runtime adapter contract and fake tests; Patch 011 adds artifact manifest validation; Patch 012 adds an offline acquisition review and confirmation gate. No production runtime adapter or acquisition provider, installer, UI, Phone Link, or controller layer exists yet. See docs/decisions/runtime-acquisition.md for the confirmation and provenance boundary.
 
 ## Proposed layers
 
@@ -67,3 +67,8 @@ The RuntimeAdapter module normalizes enumerate, capability, start, and stop oper
 ## Patch 011 manifest boundary
 
 A manifest records pinned guest and backend artifacts separately and references license terms without duplicating approval state. License review remains in runtime-components.json. Validation checks schema and internal references only; it does not verify external provenance, a downloaded file, license rights, or runtime compatibility.
+
+## Patch 012 acquisition boundary
+
+The offline acquisition review requires an explicit guest ID, resolves backend dependencies, and displays pinned artifact metadata alongside current license inventory statuses. A separate explicit confirmation is required, but no production transfer provider exists. Any future provider must use a separately trusted expected digest and record provenance; the in-memory review and simulated callback are not an acquisition receipt. See docs/decisions/runtime-acquisition.md.
+
