@@ -42,8 +42,9 @@ function Resolve-AndroidDesktopLiteSdkRoot {
     elseif (-not [string]::IsNullOrWhiteSpace($androidSdkRoot) -and
             -not [string]::IsNullOrWhiteSpace($androidHome)) {
         try {
-            $left = [System.IO.Path]::GetFullPath($androidSdkRoot).TrimEnd('\\', '/')
-            $right = [System.IO.Path]::GetFullPath($androidHome).TrimEnd('\\', '/')
+            $trimSeparators = [char[]]@([char]92, [char]47)
+            $left = [System.IO.Path]::GetFullPath($androidSdkRoot).TrimEnd($trimSeparators)
+            $right = [System.IO.Path]::GetFullPath($androidHome).TrimEnd($trimSeparators)
         }
         catch {
             return [ordered]@{ success = $false; code = 'SDK_PATH_INVALID'; source = 'Environment' }
