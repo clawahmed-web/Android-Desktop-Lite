@@ -73,3 +73,11 @@ Patch 018 is not complete. No approved guest is selected; test-host virtualizati
 - Test commit: 5fc2ffb92fb0ef0cceabdc0b3747c74475ecae37
 - Earlier Windows PowerShell 5.1 / PowerShell 7 CI passed on source/test/workflow SHA 6472b77131d347874126bed155e8dfc370085bf1 (run 52594655483). This later source/test change requires a fresh exact-head run.
 - The evidence gate still never launches a runtime. Runtime selection remains blocked; Patch 018 live guest acceptance remains NOT RUN.
+
+ 
+## Patch 021 follow-up CI result — 2026-12-29
+
+- Windows PowerShell 5.1 and PowerShell 7 workflow run 52604911568 completed successfully on the exact source/test checkpoint 5fc2ffb92fb0ef0cceabdc0b3747c74475ecae37.
+- [Run 52604911568](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/52604911568).
+- The latest branch head after documentation updates is 61568d7bd8b69f16afc1ebedc7938813c2dcbf57; no new run is expected for handoff/progress-only changes.
+- This validates the evidence-gate unit tests only. It does not select, install, or launch an Android guest. Patch 018 live acceptance remains NOT RUN.
