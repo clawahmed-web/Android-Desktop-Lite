@@ -297,3 +297,14 @@ The [reference check](docs/decisions/android-emulator-reference-check.md) reads 
 - PR #6: https://github.com/clawahmed-web/Android-Desktop-Lite/pull/6 (open, draft, unmerged).
 - Implementation and test source committed; Windows workflow pending at the time of this status update. No runtime is selected, installed or launched. Patch 018 live guest acceptance remains NOT RUN; Patch 021 production provider remains BLOCKED.
 - Resume: inspect the exact-SHA Windows matrix result, fix any failure, then keep runtime selection deferred until a real guest/backend pair and required approvals/host measurements exist.
+
+ 
+## Patch 021 — provenance URL hardening follow-up — 2026-12-29
+
+- The fail-closed evidence validator now rejects provenance URLs containing embedded user-info credentials or fragments.
+- Added regression cases for both conditions.
+- Source commit: 0efd51a9d0db5790e081b4236f61e186c4e6219b.
+- Test commit: 5fc2ffb92fb0ef0cceabdc0b3747c74475ecae37.
+- Windows matrix run 52604911568 is in progress for the source/test checkpoint; do not mark this follow-up passed until it completes.
+- The later handoff-only commit is 1f7eff0232a66b24db95d7a44f93a58bab82a92c.
+- Runtime selection remains deferred; no guest is installed or launched and Patch 018 acceptance remains NOT RUN.
