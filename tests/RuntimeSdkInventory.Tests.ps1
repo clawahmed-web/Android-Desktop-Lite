@@ -11,6 +11,11 @@ try {
         -not $result.components['platforms'] -or $result.components['emulator']) {
         throw 'Presence-only SDK inventory returned unexpected component states.'
     }
+    if ($result.componentStates['platform-tools'] -ne 'Present' -or
+        $result.componentStates['platforms'] -ne 'Present' -or
+        $result.componentStates['emulator'] -ne 'Missing') {
+        throw 'SDK inventory diagnostic states are incorrect.'
+    }
     if ($result.note -notmatch 'does not execute') { throw 'Inventory safety boundary is missing.' }
 }
 finally {
