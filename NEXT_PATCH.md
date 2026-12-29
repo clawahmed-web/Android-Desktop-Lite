@@ -46,3 +46,9 @@ To resume, the user must select a specific guest and provide an intended Windows
 Work Cloud can continue repository-only work while this PC is off, but it does not establish the state of this Windows host or by itself satisfy Patch 018's guest start/stop acceptance. See HANDOVER.md.
 
 Preflight documentation checkpoint: fb91b643a51f425bfbd27cd8edd27171b019c77c (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/fb91b643a51f425bfbd27cd8edd27171b019c77c). Parent main: da4f547e057d126abf79b1cedafda1acf60b9487.
+
+## Patch 021 repository-only evidence gate checkpoint — 2026-12-29
+
+Branch: `work/patch-021-runtime-evidence-gate-20261229`; PR #6: https://github.com/clawahmed-web/Android-Desktop-Lite/pull/6.
+
+A pure evidence validator and synthetic tests have been added. It requires a pinned guest/backend pair, provenance hashes, distinct license and redistribution approvals, verified host virtualization/graphics, a performance baseline and explicit user approval. It does not start a runtime. The production provider remains BLOCKED and Patch 018 live guest acceptance remains NOT RUN. Check the Windows PowerShell 5.1 / PowerShell 7 workflow on the final source/test SHA before accepting this subtask.
