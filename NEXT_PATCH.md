@@ -58,3 +58,15 @@ Implementation branch: `work/patch-022-runtime-evidence-20261229`.
 - Added `tests/RuntimeDiscovery.Tests.ps1` for matching/conflicting variables, explicit override, missing configuration and relative-path rejection.
 - This is SDK path discovery only. It does not launch Android Emulator, download an image, change Windows settings, or prove a guest can boot.
 - Verification: pending exact-branch CI. Do not mark Patch 022 accepted until tests run on the branch SHA.
+
+
+## Patch 023 — read-only SDK component inventory
+
+Implementation branch: `work/patch-023-sdk-inventory-20261229`.
+
+- Added `Get-AndroidDesktopLiteSdkInventory` to `src/RuntimeDiscovery/RuntimeDiscovery.psm1`.
+- Reports presence-only states for platform-tools, platforms, build-tools, cmdline-tools and emulator.
+- Does not execute SDK binaries, inspect package versions, download software, or claim guest readiness.
+- Added `tests/RuntimeSdkInventory.Tests.ps1` and `patches/023.md`.
+- Exact-head PowerShell and GitHub Actions verification is pending. Patch 023 is not accepted yet.
+- Resume with the combined Patch 022/023 Windows test run before extending discovery.
