@@ -23,3 +23,11 @@ Subsequent commits update only PROGRESS.md, NEXT_PATCH.md and this handoff. No A
 
 ## Resume
 Keep runtime selection DEFERRED. Patch 021's production provider remains BLOCKED until a real guest/backend pair has exact provenance and hashes, license and redistribution reviews are approved, intended-host virtualization/graphics are verified, a performance baseline is captured, and the user explicitly approves a disposable test instance. Do not infer runtime readiness from this evidence-gate unit test.
+
+
+## Exact-head CI recheck — 2026-12-29
+
+- PR branch head at recheck: cf10fe4c2baeaf5db019aaa12cd48e9407ba9c77.
+- GitHub Actions run 52605064890 completed successfully on that exact SHA.
+- Both jobs passed: Windows PowerShell 5.1 (`evidence-gate (powershell)`) and PowerShell 7 (`evidence-gate (pwsh)`).
+- This validates the synthetic evidence gate only. It does not select, download, install, or launch an Android guest; Patch 018 live acceptance remains NOT RUN.
