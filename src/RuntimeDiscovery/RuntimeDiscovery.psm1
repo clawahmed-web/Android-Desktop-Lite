@@ -86,22 +86,35 @@ function Get-AndroidDesktopLiteSdkInventory {
     }
     $root = [System.IO.Path]::GetFullPath($SdkRoot)
     $components = [ordered]@{}
+    $componentStates = [ordered]@{}
     foreach ($name in @('platform-tools', 'platforms', 'build-tools', 'cmdline-tools', 'emulator')) {
         $candidate = Join-Path $root $name
         $present = $false
+        $state = 'Missing'
         try {
-            if (Test-Path -LiteralPath $candidate -PathType Container) {
+            if (Test-Path -LiteralPath $candidate) {
                 $attributes = [System.IO.File]::GetAttributes($candidate)
-                $present = (($attributes -band [System.IO.FileAttributes]::ReparsePoint) -eq 0)
+                if (($attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) {
+                    $state = 'RejectedReparsePoint'
+                }
+                elseif (($attributes -band [System.IO.FileAttributes]::Directory) -eq 0) {
+                    $state = 'RejectedNotDirectory'
+                }
+                else {
+                    $present = $true
+                    $state = 'Present'
+                }
             }
         }
-        catch { $present = $false }
+        catch { $state = 'Unreadable' }
         $components[$name] = $present
+        $componentStates[$name] = $state
     }
     return [ordered]@{
         success = $true
         code = 'SDK_INVENTORY_READ'
         components = $components
+        componentStates = $componentStates
         note = 'Presence-only inventory; does not execute SDK tools or verify package versions.'
     }
 }

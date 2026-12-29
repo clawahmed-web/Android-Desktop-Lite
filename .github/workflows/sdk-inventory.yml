@@ -1,0 +1,34 @@
+name: SDK inventory safety tests
+
+on:
+  pull_request:
+    paths:
+      - 'src/RuntimeDiscovery/**'
+      - 'tests/RuntimeDiscovery.Tests.ps1'
+      - 'tests/RuntimeSdkInventory.Tests.ps1'
+      - 'tests/RuntimeSdkJunction.Tests.ps1'
+      - '.github/workflows/sdk-inventory.yml'
+  push:
+    branches:
+      - 'work/patch-0**'
+
+jobs:
+  inventory:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [powershell, pwsh]
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run SDK discovery and inventory regressions
+        run: |
+          & .\tests\RuntimeDiscovery.Tests.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & .\tests\RuntimeSdkInventory.Tests.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & .\tests\RuntimeSdkJunction.Tests.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
