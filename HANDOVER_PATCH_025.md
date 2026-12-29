@@ -1,20 +1,23 @@
 # Patch 025 handoff — 2026-12-29
 
 Base: 411e44cfa80b0d7867d5e46abfb55832500e1cd4
-Branch: work/patch-025-sdk-inventory-details-20261229
-PR #4 remains open and unmerged; Patch 025 is stacked on the Patch 024 candidate chain.
-Latest workflow definition: b2e02d5ef8f9775a80ba77664623b2a9329f47ed
-Latest test fixture commit: 46dc718e16f0e89da3d6fee9d3f77f754615c29e
+Repair branch: work/patch-025-trim-path-root-correction-20261229
+Path-normalization repair: e17493431dc0d73db4a876c4125fd8cb3556e5a1
+Diagnostic test update: 7844dd00be4d1271cbf22f4fa6c2e268b0b0a7d8
+Verified SHA: 52b26aa3a6104200bf4a5118ea393f75a4f717e7
+PR #5 is open and unmerged; PR #4 remains open as the parent candidate.
 
 ## Delivered
-- RuntimeDiscovery.psm1 returns componentStates while preserving the boolean components contract.
-- RuntimeSdkInventory.Tests.ps1 asserts Present and Missing states.
-- RuntimeSdkJunction.Tests.ps1 rejects junction-backed SDK components.
-- .github/workflows/sdk-inventory.yml runs the discovery, inventory and junction regressions under Windows PowerShell and PowerShell 7.
-- RuntimeDiscovery.Tests.ps1 now creates temporary fixtures beneath its checked-out tests directory, avoiding the runner Temp path that appears to contain a reparse component.
+- RuntimeDiscovery.psm1 preserves the resolver and component inventory contracts.
+- Path normalization passes an explicit char array to TrimEnd for slash and backslash.
+- RuntimeDiscovery.Tests.ps1 includes structured resolver diagnostics on the matching-environment assertion.
+- No SDK binary is executed; no guest is started; no host configuration is changed.
 
 ## Verification
-The first Windows matrix run failed in both shells at RuntimeDiscovery.Tests.ps1:23. The second run at 60f3ce92aacd87259dc78c58337be27d0f18353b failed at the same assertion even after switching to RUNNER_TEMP. The test fixture was then moved beneath PSScriptRoot in commit 46dc718e16f0e89da3d6fee9d3f77f754615c29e. No run is yet associated with that latest fix. Do not accept Patch 025 until both shells pass all three scripts. No guest was started, no runtime was installed, and no Windows settings were changed.
+The Windows PowerShell 5.1 and PowerShell 7 matrix passed on exact SHA 52b26aa3a6104200bf4a5118ea393f75a4f717e7:
+- Push run 52561555138: success.
+- Pull-request run 52561570328: success.
+Both runs execute RuntimeDiscovery.Tests.ps1, RuntimeSdkInventory.Tests.ps1 and RuntimeSdkJunction.Tests.ps1. This validates SDK discovery/inventory only; it does not launch an Android guest or prove runtime readiness. Earlier failing runs 52550041544 and 52550091609 checked merge ref 7e9e31314d66efe15bd133cb0088416360f0a0dc, not the later repair SHA.
 
 ## Resume
-Run or wait for SDK inventory safety workflow on exact head 46dc718e16f0e89da3d6fee9d3f77f754615c29e. Inspect both shell logs and resolve any remaining path assertion failure before Patch 026. Runtime selection remains blocked on approved guest/license and intended-host evidence.
+Proceed to the next independent SDK-readiness evidence task only after reviewing the two exact-SHA run logs. Runtime selection remains blocked on an approved guest/license and intended-host evidence. Do not install a runtime or change Windows boot settings as part of inventory work.

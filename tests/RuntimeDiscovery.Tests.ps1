@@ -20,19 +20,22 @@ try {
     if (-not $same.success -or $same.code -ne 'SDK_ROOT_RESOLVED' -or
         $same.source -ne 'ANDROID_SDK_ROOT_AND_ANDROID_HOME' -or
         $same.sdkRoot -ne [System.IO.Path]::GetFullPath($sdkA)) {
-        throw 'Matching Android SDK environment variables were not resolved.'
+        $diagnostic = $same | ConvertTo-Json -Compress -Depth 4
+        throw "Matching Android SDK environment variables were not resolved. Resolver=$diagnostic"
     }
 
     [Environment]::SetEnvironmentVariable('ANDROID_HOME', $sdkB, 'Process')
     $ambiguous = Resolve-AndroidDesktopLiteSdkRoot
     if ($ambiguous.success -or $ambiguous.code -ne 'AMBIGUOUS_SDK_ROOT' -or $ambiguous.Contains('sdkRoot')) {
-        throw 'Conflicting environment variables must fail closed without exposing a guessed path.'
+        $diagnostic = $ambiguous | ConvertTo-Json -Compress -Depth 4
+        throw "Conflicting environment variables must fail closed without exposing a guessed path. Resolver=$diagnostic"
     }
 
     $explicit = Resolve-AndroidDesktopLiteSdkRoot -SdkRoot $sdkB
     if (-not $explicit.success -or $explicit.source -ne 'Explicit' -or
         $explicit.sdkRoot -ne [System.IO.Path]::GetFullPath($sdkB)) {
-        throw 'An explicit SDK root must take precedence over conflicting environment variables.'
+        $diagnostic = $explicit | ConvertTo-Json -Compress -Depth 4
+        throw "An explicit SDK root must take precedence over conflicting environment variables. Resolver=$diagnostic"
     }
 
     [Environment]::SetEnvironmentVariable('ANDROID_SDK_ROOT', '', 'Process')
