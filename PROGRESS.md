@@ -286,3 +286,14 @@ Added separate monotonic deadlines for Runtime-mode start and stop. Pending repo
 Verified reference preparation commit on main: [87eb301](https://github.com/clawahmed-web/Android-Desktop-Lite/commit/87eb3010e4ef4fbeed5f77ac1636e033e1b77efa).
 
 The [reference check](docs/decisions/android-emulator-reference-check.md) reads installed emulator, platform tools, and AOSP x86_64 image metadata for one explicitly chosen SDK and AVD. All 20 PowerShell scripts passed. The temporary junction check was denied by the task host. A separate read-only check rejected an existing Windows reparse point. The checked SDK location on the task host was absent. The user's Windows test host, actual guest boot, and production runtime selection remain pending.
+
+
+## Patch 021 — repository-only runtime evidence gate (2026-12-29)
+
+- Added `src/RuntimeEvidence/RuntimeEvidence.psm1` with a pure fail-closed evidence validator for a proposed guest/backend pair.
+- Requires pinned versions, distinct IDs, non-placeholder SHA-256 digests, HTTPS provenance, separate license and redistribution approvals, verified host hypervisor/graphics, a captured performance baseline, and explicit user approval.
+- The function never starts a process and always returns `mayStartRuntime = false`.
+- Added `tests/RuntimeEvidenceGate.Tests.ps1` and Windows PowerShell 5.1 / PowerShell 7 CI workflow `.github/workflows/runtime-evidence-gate.yml`.
+- PR #6: https://github.com/clawahmed-web/Android-Desktop-Lite/pull/6 (open, draft, unmerged).
+- Implementation and test source committed; Windows workflow pending at the time of this status update. No runtime is selected, installed or launched. Patch 018 live guest acceptance remains NOT RUN; Patch 021 production provider remains BLOCKED.
+- Resume: inspect the exact-SHA Windows matrix result, fix any failure, then keep runtime selection deferred until a real guest/backend pair and required approvals/host measurements exist.
