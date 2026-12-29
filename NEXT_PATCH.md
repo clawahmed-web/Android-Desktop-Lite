@@ -46,3 +46,15 @@ To resume, the user must select a specific guest and provide an intended Windows
 Work Cloud can continue repository-only work while this PC is off, but it does not establish the state of this Windows host or by itself satisfy Patch 018's guest start/stop acceptance. See HANDOVER.md.
 
 Preflight documentation checkpoint: fb91b643a51f425bfbd27cd8edd27171b019c77c (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/fb91b643a51f425bfbd27cd8edd27171b019c77c). Parent main: da4f547e057d126abf79b1cedafda1acf60b9487.
+
+## Patch 022 — configured Android SDK root discovery
+
+Implementation branch: `work/patch-022-runtime-evidence-20261229`.
+
+- Added `src/RuntimeDiscovery/RuntimeDiscovery.psm1` with `Resolve-AndroidDesktopLiteSdkRoot`.
+- Resolution order is explicit user-selected SDK root, then `ANDROID_SDK_ROOT`, then `ANDROID_HOME`.
+- When both environment variables are set but point to different locations, discovery fails closed with `AMBIGUOUS_SDK_ROOT`; it does not guess or scan unrelated folders.
+- Candidate paths must be absolute local drive paths, existing directories, and free of reparse points along the path.
+- Added `tests/RuntimeDiscovery.Tests.ps1` for matching/conflicting variables, explicit override, missing configuration and relative-path rejection.
+- This is SDK path discovery only. It does not launch Android Emulator, download an image, change Windows settings, or prove a guest can boot.
+- Verification: pending exact-branch CI. Do not mark Patch 022 accepted until tests run on the branch SHA.
