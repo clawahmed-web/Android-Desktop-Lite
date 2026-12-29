@@ -37,3 +37,9 @@ The public repository describes EasyDroid as a Windows Android emulator using cr
 ## Resume
 
 Compare the candidate against the existing Android Emulator reference using exact pinned versions and the same licensing, host and performance evidence requirements. Do not promote EasyDroid solely because its README reports a successful boot.
+
+
+## Handoff checkpoint
+- Branch head: `86cfed29c77ab829df72147e7a9d3af9d99e5291`.
+- PR: https://github.com/clawahmed-web/Android-Desktop-Lite/pull/7.
+- Documentation-only research. Runtime selection remains deferred; no test/build/guest launch is claimed.
