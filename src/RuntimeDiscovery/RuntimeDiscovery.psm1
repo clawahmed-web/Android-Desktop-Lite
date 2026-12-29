@@ -77,4 +77,33 @@ function Resolve-AndroidDesktopLiteSdkRoot {
     }
 }
 
-Export-ModuleMember -Function Resolve-AndroidDesktopLiteSdkRoot
+function Get-AndroidDesktopLiteSdkInventory {
+    [CmdletBinding()]
+    param([Parameter(Mandatory)][string]$SdkRoot)
+
+    if (-not (Test-AndroidDesktopLiteSafeLocalDirectory -Path $SdkRoot)) {
+        return [ordered]@{ success = $false; code = 'SDK_ROOT_UNAVAILABLE_OR_UNSAFE' }
+    }
+    $root = [System.IO.Path]::GetFullPath($SdkRoot)
+    $components = [ordered]@{}
+    foreach ($name in @('platform-tools', 'platforms', 'build-tools', 'cmdline-tools', 'emulator')) {
+        $candidate = Join-Path $root $name
+        $present = $false
+        try {
+            if (Test-Path -LiteralPath $candidate -PathType Container) {
+                $attributes = [System.IO.File]::GetAttributes($candidate)
+                $present = (($attributes -band [System.IO.FileAttributes]::ReparsePoint) -eq 0)
+            }
+        }
+        catch { $present = $false }
+        $components[$name] = $present
+    }
+    return [ordered]@{
+        success = $true
+        code = 'SDK_INVENTORY_READ'
+        components = $components
+        note = 'Presence-only inventory; does not execute SDK tools or verify package versions.'
+    }
+}
+
+Export-ModuleMember -Function Resolve-AndroidDesktopLiteSdkRoot, Get-AndroidDesktopLiteSdkInventory
