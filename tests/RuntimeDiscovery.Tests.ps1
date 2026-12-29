@@ -6,8 +6,7 @@ Import-Module $modulePath -Force
 
 $oldSdkRoot = [Environment]::GetEnvironmentVariable('ANDROID_SDK_ROOT', 'Process')
 $oldAndroidHome = [Environment]::GetEnvironmentVariable('ANDROID_HOME', 'Process')
-$tempBase = if (-not [string]::IsNullOrWhiteSpace($env:RUNNER_TEMP)) { $env:RUNNER_TEMP } else { [System.IO.Path]::GetTempPath() }
-$temp = Join-Path $tempBase ('adl-sdk-discovery-' + [guid]::NewGuid().ToString('N'))
+$temp = Join-Path $PSScriptRoot ('.adl-sdk-discovery-' + [guid]::NewGuid().ToString('N'))
 $sdkA = Join-Path $temp 'sdk-a'
 $sdkB = Join-Path $temp 'sdk-b'
 
