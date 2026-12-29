@@ -46,6 +46,12 @@ try {
     if ($relative.success -or $relative.code -ne 'SDK_ROOT_UNAVAILABLE_OR_UNSAFE') {
         throw 'Relative SDK paths must be rejected.'
     }
+    $junction = Join-Path $temp 'sdk-junction'
+    $null = New-Item -ItemType Junction -Path $junction -Target $sdkA -ErrorAction Stop
+    $reparse = Resolve-AndroidDesktopLiteSdkRoot -SdkRoot $junction
+    if ($reparse.success -or $reparse.code -ne 'SDK_ROOT_UNAVAILABLE_OR_UNSAFE') {
+        throw 'A reparse-point SDK root must be rejected.'
+    }
 }
 finally {
     [Environment]::SetEnvironmentVariable('ANDROID_SDK_ROOT', $oldSdkRoot, 'Process')
