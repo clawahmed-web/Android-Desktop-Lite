@@ -65,7 +65,9 @@ function Test-AndroidDesktopLiteRuntimeSelectionEvidence {
         if ($value -isnot [string] -or
             -not [System.Uri]::TryCreate($value,[System.UriKind]::Absolute,[ref]$uri) -or
             $null -eq $uri -or $uri.Scheme -ne 'https' -or
-            [string]::IsNullOrWhiteSpace($uri.Host)) {
+            [string]::IsNullOrWhiteSpace($uri.Host) -or
+            -not [string]::IsNullOrEmpty($uri.UserInfo) -or
+            -not [string]::IsNullOrEmpty($uri.Fragment)) {
             $errors.Add("$name must be an absolute HTTPS source.")
         }
     }
