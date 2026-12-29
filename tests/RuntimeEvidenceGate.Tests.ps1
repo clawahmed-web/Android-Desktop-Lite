@@ -35,4 +35,12 @@ $missing = $valid.Clone(); $missing.Remove('graphicsVerified')
 $result = Test-AndroidDesktopLiteRuntimeSelectionEvidence -Evidence $missing
 if ($result.isReady) { throw 'Missing host graphics evidence must be rejected.' }
 
+$credentialUrl = $valid.Clone(); $credentialUrl.guestSourceUrl = 'https://user:secret@vendor.example/guest'
+$result = Test-AndroidDesktopLiteRuntimeSelectionEvidence -Evidence $credentialUrl
+if ($result.isReady) { throw 'Credential-bearing provenance URL must be rejected.' }
+
+$fragmentUrl = $valid.Clone(); $fragmentUrl.backendSourceUrl = 'https://vendor.example/backend#unreviewed'
+$result = Test-AndroidDesktopLiteRuntimeSelectionEvidence -Evidence $fragmentUrl
+if ($result.isReady) { throw 'Fragment-bearing provenance URL must be rejected.' }
+
 Write-Output 'PASS: runtime evidence gate requires pinned guest/backend, SHA-256, HTTPS provenance, separate license and redistribution approvals, host checks and user approval; it never starts a runtime.'
