@@ -4,19 +4,28 @@ This matrix is a review template, not runtime approval or authorization to downl
 
 | Gate | Required evidence | EasyDroid current record | Android Emulator reference |
 |---|---|---|---|
-| Exact source | Immutable source revision and official release URL | Not pinned in project decision | Installed SDK package revisions and AVD image metadata must be inventoried read-only |
-| Guest image | Manifest, per-file SHA-256, API level, ABI and update provenance | README describes AOSP 12 image set; project has not independently pinned it | Existing local SDK/AVD only; no image acquisition approved |
-| Backend | Exact crosvm/backend version, host integration and source | crosvm + WHPX described; exact build not pinned | Android Studio Emulator package and hypervisor mode must be inventoried |
-| Licensing | Guest, backend, graphics, translation and redistribution review | GPL-3.0-or-later first-party; proprietary ARM translation is not redistributed by candidate | Each package/image term and distribution model requires separate review |
+| Exact source | Immutable source revision and official release URL | Repository identity needs reconciliation: public search result is `Windy-Studio-Dev/EasyDroid`, while the README clone command names `Windy-Xiaofei/EasyDroid`. Do not pin or consume a release until the canonical owner/repository and release provenance are verified. | Installed SDK package revisions and AVD image metadata must be inventoried read-only |
+| Guest image | Manifest, per-file SHA-256, API level, ABI and update provenance | README describes an AOSP 12 image set; project has not independently pinned it | Existing local SDK/AVD only; no image acquisition approved |
+| Backend | Exact crosvm/backend version, host integration and source | crosvm + WHPX described; exact downstream build not pinned | Android Studio Emulator package and hypervisor mode must be inventoried |
+| Licensing | Guest, backend, graphics, translation and redistribution review | README declares GPL-3.0-or-later for first-party source; proprietary ARM translation is not redistributed by candidate. Component-level rights still require review. | Each package/image term and distribution model requires separate review |
 | Host prerequisites | Windows edition/build, WHPX and firmware virtualization observations | Unknown on intended host | Unknown on intended host |
 | Graphics/input | Renderer, surface, mouse, keyboard, orientation and recovery evidence | Candidate README reports limitations; no target-host test | Official Unreal guidance describes Android Emulator as a virtual-device test target, not a persistent Windows desktop guest |
 | Persistence | Reboot, userdata durability, resize and backup/restore evidence | Described features not verified by this project | Not evaluated |
 | Performance | Repeatable cold start, idle, memory, CPU, GPU, frame pacing and storage baseline | No target-host measurements | No target-host measurements |
 | User authorization | Explicit approval for exact candidate and local test | Not supplied | Not supplied |
 
-## Public reference checked — 2026-12-30
+## Public evidence checked — 2026-12-30
 
-Epic's Unreal Engine 5.9 documentation describes the Android Studio Emulator as a way to launch and debug Android builds on virtual devices. Its documented baseline for Unreal testing calls for at least 4 GB RAM and storage roughly twice the packaged game's size. This is a testing reference, not evidence that the emulator meets this product's persistent Android desktop guest requirements:
+The public EasyDroid GitHub result surfaced in this run describes a crosvm/WHPX Android emulator, AOSP 12, ANGLE and a Windows 10/11 x64 host. Its README reports a roughly 8.17 GB image set, mutable userdata, configurable memory, and unresolved issues including some application crashes, game white screens, portrait orientation and audio latency. These are maintainer-reported project claims, not independent tests by Android Desktop Lite:
+- https://github.com/Windy-Studio-Dev/EasyDroid
+
+The repository identity is inconsistent across surfaced public metadata and the README clone URL (`Windy-Xiaofei/EasyDroid`). Resolve that discrepancy before treating any tag, release, manifest or license file as belonging to a pinned candidate.
+
+The upstream crosvm project documents WHPX as a Windows backend, but its hypervisor guide says WHPX is not tested upstream; downstream maintainers are expected to test it on their specialized host configurations. This reinforces the need for target-host evidence rather than assuming upstream support proves this product's runtime:
+- https://github.com/google/crosvm
+- https://www.crosvm.dev/book/hypervisors.html
+
+Epic's Unreal Engine 5.9 documentation describes the Android Studio Emulator as a way to launch and debug Android builds on virtual devices. That is a testing reference, not evidence that the emulator meets this product's persistent Android desktop guest requirements:
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/debugging-unreal-engine-projects-with-virtual-devices-using-the-android-emulator
 - https://dev.epicgames.com/documentation/unreal-engine/packaging-android-projects-in-unreal-engine?lang=en-US
 
@@ -26,23 +35,12 @@ A candidate may advance only when every required row has an evidence link and ex
 
 ## Next action
 
-Use the read-only Android SDK/AVD reference inventory, if present, to collect installed package revisions and image metadata on the intended host. Compare it against a pinned EasyDroid release using the same criteria. Keep Patch 018 NOT RUN and Patch 021 provider BLOCKED until the user approves a specific test guest and all prerequisites are observed.
+First resolve the canonical EasyDroid repository identity and inspect its immutable release/tag, manifest, licensing and third-party notices. Then use the read-only Android SDK/AVD reference inventory, if present, to collect installed package revisions and image metadata on the intended host. Compare both candidates using the same criteria. Keep Patch 018 NOT RUN and Patch 021 provider BLOCKED until the user approves a specific test guest and all prerequisites are observed.
 
+## Repository checkpoint — 2026-12-30 07:08 Africa/Cairo
 
-## Repository checkpoint — 2026-12-30 04:07 Africa/Cairo
-
-- The current main-branch progress record reports 19/200 patches complete. Patch 018 live guest acceptance remains NOT RUN; Patch 021 provider remains BLOCKED pending an approved guest and Windows backend.
-- PR #8 is a documentation-only evidence matrix stacked on PR #7; it is not a selected runtime, provider implementation, or completion of Patch 021/018.
-- The open PR chain must be reviewed as a chain. Do not independently merge Patch 022 research/evidence branches into main or infer that SDK inventory means Android Guest readiness.
-- No new host observations, SDK/AVD inventory, guest acquisition, or runtime launch occurred in this review.
-- Resume only after a specific guest/backend is selected and its license, provenance, hashes, host prerequisites, and user authorization are evidenced.
-
-
-## Windows hypervisor lifecycle update — 2026-12-30 05:14 Africa/Cairo
-
-Android Developers' current Windows acceleration guidance says WHPX is the recommended Windows hypervisor path. It also states that the Android Emulator hypervisor driver (AEHD) is scheduled for sunset on 2026-12-31, with Windows users expected to transition to WHPX by the end of 2026. This makes AEHD a poor new dependency for a long-lived runtime selection. Do not disable Hyper-V, Core Isolation or other security features to force an alternate driver; evaluate WHPX without changing host configuration. The intended host's firmware virtualization and WHPX state remain unknown until read-only host evidence is collected.
-
-Public source checked in this run:
-- https://developer.android.com/studio/run/emulator-acceleration
-
-This updates the Android Emulator test-reference comparison only. It does not select Android Emulator as the product guest, approve EasyDroid, authorize installation, or satisfy Patch 018/021.
+- Current main-branch progress record reports 19/200 patches complete.
+- Patch 018 live guest acceptance remains NOT RUN; Patch 021 provider remains BLOCKED pending an approved guest and Windows backend.
+- PR #8 is documentation-only and stacked on PR #7; it is not a selected runtime, provider implementation, or completion of Patch 018/021.
+- No host observations, SDK/AVD inventory, guest acquisition, or runtime launch occurred in this review.
+- No EasyDroid release was downloaded and no terms were accepted.
