@@ -27,3 +27,12 @@ A candidate may advance only when every required row has an evidence link and ex
 ## Next action
 
 Use the read-only Android SDK/AVD reference inventory, if present, to collect installed package revisions and image metadata on the intended host. Compare it against a pinned EasyDroid release using the same criteria. Keep Patch 018 NOT RUN and Patch 021 provider BLOCKED until the user approves a specific test guest and all prerequisites are observed.
+
+
+## Repository checkpoint — 2026-12-30 04:07 Africa/Cairo
+
+- The current main-branch progress record reports 19/200 patches complete. Patch 018 live guest acceptance remains NOT RUN; Patch 021 provider remains BLOCKED pending an approved guest and Windows backend.
+- PR #8 is a documentation-only evidence matrix stacked on PR #7; it is not a selected runtime, provider implementation, or completion of Patch 021/018.
+- The open PR chain must be reviewed as a chain. Do not independently merge Patch 022 research/evidence branches into main or infer that SDK inventory means Android Guest readiness.
+- No new host observations, SDK/AVD inventory, guest acquisition, or runtime launch occurred in this review.
+- Resume only after a specific guest/backend is selected and its license, provenance, hashes, host prerequisites, and user authorization are evidenced.
