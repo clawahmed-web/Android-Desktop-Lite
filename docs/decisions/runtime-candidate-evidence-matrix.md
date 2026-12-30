@@ -44,3 +44,16 @@ First resolve the canonical EasyDroid repository identity and inspect its immuta
 - PR #8 is documentation-only and stacked on PR #7; it is not a selected runtime, provider implementation, or completion of Patch 018/021.
 - No host observations, SDK/AVD inventory, guest acquisition, or runtime launch occurred in this review.
 - No EasyDroid release was downloaded and no terms were accepted.
+
+
+## Follow-up public-source review — 2026-12-30 08:13 Africa/Cairo
+
+The current public GitHub page is presented as `Windy-Studio-Dev/EasyDroid`; its README's quick-start clone command still names `Windy-Xiaofei/EasyDroid`. Treat the organization page as the surfaced canonical project page, but preserve the clone-path discrepancy as a provenance note until the redirect/owner transfer is confirmed from GitHub repository metadata. Do not pin a release from the clone command alone.
+
+The README now explicitly describes crosvm as the active virtualization backend and says the `qemu/` directory is historical patches, not part of the build. It reports an AOSP 12 image set of roughly 8.17 GB (10 files), a default 6 GiB userdata template, adjustable 1–16 GiB guest memory, and a gfxstream + ANGLE presentation path. It also says hardware Vulkan WSI remains unstable. The maintainer-reported 2026-12-27 status lists a Cromite-triggered crosvm crash, some game white screens, portrait-orientation problems and high audio latency. These remain upstream claims, not independent tests by Android Desktop Lite.
+
+The public README declares GPL-3.0-or-later for first-party source, separate licenses for third-party components, and states that libhoudini/libndk are proprietary and not redistributed. This does not establish that a packaged guest image or all optional components are approved for our intended distribution model. Keep guest/backend pinning, per-component licensing, target-host WHPX/graphics evidence, performance, persistence and user approval as separate gates.
+
+Source checked: https://github.com/Windy-Studio-Dev/EasyDroid (public page surfaced 2026-12-30; maintainer status dated 2026-12-27).
+
+No artifact was downloaded, no terms were accepted, no source was copied, no Windows settings were changed, and no guest was launched. Patch 018 remains NOT RUN and Patch 021 remains BLOCKED.
