@@ -36,3 +36,13 @@ Use the read-only Android SDK/AVD reference inventory, if present, to collect in
 - The open PR chain must be reviewed as a chain. Do not independently merge Patch 022 research/evidence branches into main or infer that SDK inventory means Android Guest readiness.
 - No new host observations, SDK/AVD inventory, guest acquisition, or runtime launch occurred in this review.
 - Resume only after a specific guest/backend is selected and its license, provenance, hashes, host prerequisites, and user authorization are evidenced.
+
+
+## Windows hypervisor lifecycle update — 2026-12-30 05:14 Africa/Cairo
+
+Android Developers' current Windows acceleration guidance says WHPX is the recommended Windows hypervisor path. It also states that the Android Emulator hypervisor driver (AEHD) is scheduled for sunset on 2026-12-31, with Windows users expected to transition to WHPX by the end of 2026. This makes AEHD a poor new dependency for a long-lived runtime selection. Do not disable Hyper-V, Core Isolation or other security features to force an alternate driver; evaluate WHPX without changing host configuration. The intended host's firmware virtualization and WHPX state remain unknown until read-only host evidence is collected.
+
+Public source checked in this run:
+- https://developer.android.com/studio/run/emulator-acceleration
+
+This updates the Android Emulator test-reference comparison only. It does not select Android Emulator as the product guest, approve EasyDroid, authorize installation, or satisfy Patch 018/021.
