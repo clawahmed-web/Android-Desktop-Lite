@@ -68,3 +68,12 @@ Android Developers' current hardware-acceleration guidance says WHPX is the reco
 - Keep host virtualization observations unknown until collected read-only on the intended Windows host. Do not switch hypervisor features or reboot as part of this research update.
 - EasyDroid's surfaced public repository page is Windy-Studio-Dev/EasyDroid, while its README clone command still names Windy-Xiaofei/EasyDroid; this remains a provenance discrepancy to resolve against repository metadata and immutable release records.
 - No image or source artifact was downloaded, no terms were accepted, and no guest was installed or launched. Patch 018 remains NOT RUN; Patch 021 provider remains BLOCKED.
+
+
+## Scheduled public-source check — 2026-12-30 10:13 Africa/Cairo
+
+A fresh public lookup again resolves the surfaced EasyDroid project page to `Windy-Studio-Dev/EasyDroid`. Its README still gives a clone command using `Windy-Xiaofei/EasyDroid`; retain this as a clone-path/redirect provenance discrepancy until immutable repository metadata and release ownership are confirmed. The current README describes crosvm + WHPX as the active backend, AOSP 12 images, ANGLE, a roughly 8.17 GB image set, configurable memory and persistent userdata. It reports unresolved app crashes, game white screens, portrait orientation and audio latency. These are maintainer-reported claims, not independent target-host tests.
+
+The README declares GPL-3.0-or-later for first-party source and separate terms for third-party components; it says proprietary libhoudini/libndk are not redistributed. This does not clear image, backend or optional component redistribution. No release was pinned, downloaded or installed; no terms were accepted and no Windows settings were changed. Patch 018 remains NOT RUN and Patch 021 provider remains BLOCKED.
+
+Public source checked 2026-12-30: https://github.com/Windy-Studio-Dev/EasyDroid
