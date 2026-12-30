@@ -84,3 +84,20 @@ Public source checked 2026-12-30: https://github.com/Windy-Studio-Dev/EasyDroid
 A direct GitHub repository metadata lookup was made for both `Windy-Xiaofei/EasyDroid` and `Windy-Studio-Dev/EasyDroid`. Both returned the same stable repository ID `1474285512` and canonical full name `Windy-Studio-Dev/EasyDroid`. This resolves the owner/path identity discrepancy: the old path redirects to the canonical repository. It does not independently pin or verify a release asset, guest-image manifest, redistribution rights, target-host WHPX behavior, persistence or performance.
 
 The current PR #8 head is `0deb855e68e2d9c6fedf73932ef1a24105f2c679`, base `work/patch-022-runtime-candidate-review-20261230`, open and unmerged. Exact-head workflow lookup and combined status returned no entries. No artifact was downloaded, no terms accepted, no Windows setting changed, and no guest launched. Patch 018 remains NOT RUN; Patch 021 production provider remains BLOCKED.
+
+
+## Fresh maintainer README review — 2026-12-30 12:14 Africa/Cairo
+
+A fresh public search returned the current EasyDroid README. It confirms the canonical repository is `Windy-Studio-Dev/EasyDroid`; the old `Windy-Xiaofei/EasyDroid` clone URL remains in the README but GitHub repository metadata for both names returns the same repository ID `1474285512`. The identity issue is therefore resolved as a redirect/alias, not a second project.
+
+The current README adds important distribution details to the candidate review:
+- First-party source is GPL-3.0-or-later; earlier MIT releases retain their original terms.
+- First-party logo/icon artwork is CC BY-SA 4.0, with trademark rights separately restricted.
+- QEMU patches retain GPL-2.0-or-later obligations; crosvm, ANGLE, AOSP and Tauri retain their own licenses.
+- libhoudini/libndk are proprietary and not redistributed by EasyDroid.
+- The AOSP image set is built and published by the separate WindyAOSP repository; the README describes a manifest with per-file sizes and SHA-256 values, while the EasyDroid repository itself does not contain system-image binaries.
+- The maintainer reports desktop boot and a working visible guest path, but also says the crosvm backend reached BOOT_COMPLETED only on an experimental branch. This is upstream-reported evidence, not an independently reproduced target-host test.
+
+Source: https://github.com/Windy-Studio-Dev/EasyDroid (README checked 2026-12-30; status section dated 2026-12-27).
+
+These facts refine provenance and licensing review but do not grant redistribution rights to WindyAOSP images or any third-party component. No release or image was downloaded; no terms accepted; no Windows configuration changed; no guest launched. Patch 018 remains NOT RUN and Patch 021 provider remains BLOCKED.
