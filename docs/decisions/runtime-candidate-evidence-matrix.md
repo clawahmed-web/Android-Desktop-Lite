@@ -77,3 +77,10 @@ A fresh public lookup again resolves the surfaced EasyDroid project page to `Win
 The README declares GPL-3.0-or-later for first-party source and separate terms for third-party components; it says proprietary libhoudini/libndk are not redistributed. This does not clear image, backend or optional component redistribution. No release was pinned, downloaded or installed; no terms were accepted and no Windows settings were changed. Patch 018 remains NOT RUN and Patch 021 provider remains BLOCKED.
 
 Public source checked 2026-12-30: https://github.com/Windy-Studio-Dev/EasyDroid
+
+
+## GitHub repository identity verification — 2026-12-30 12:14 Africa/Cairo
+
+A direct GitHub repository metadata lookup was made for both `Windy-Xiaofei/EasyDroid` and `Windy-Studio-Dev/EasyDroid`. Both returned the same stable repository ID `1474285512` and canonical full name `Windy-Studio-Dev/EasyDroid`. This resolves the owner/path identity discrepancy: the old path redirects to the canonical repository. It does not independently pin or verify a release asset, guest-image manifest, redistribution rights, target-host WHPX behavior, persistence or performance.
+
+The current PR #8 head is `0deb855e68e2d9c6fedf73932ef1a24105f2c679`, base `work/patch-022-runtime-candidate-review-20261230`, open and unmerged. Exact-head workflow lookup and combined status returned no entries. No artifact was downloaded, no terms accepted, no Windows setting changed, and no guest launched. Patch 018 remains NOT RUN; Patch 021 production provider remains BLOCKED.
