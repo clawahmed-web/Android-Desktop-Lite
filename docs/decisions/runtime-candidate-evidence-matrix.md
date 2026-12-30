@@ -1,18 +1,24 @@
-# Runtime candidate evidence matrix — 2026-12-30
+# Runtime candidate evidence matrix
 
-**Decision remains DEFERRED.** This matrix is a review template, not runtime approval or authorization to download, install, accept terms, or launch a guest.
+This matrix is a review template, not runtime approval or authorization to download, install, accept terms, or launch a guest.
 
 | Gate | Required evidence | EasyDroid current record | Android Emulator reference |
 |---|---|---|---|
-| Exact source | Immutable source revision and official release URL | Not pinned in project decision | Not pinned |
-| Guest image | Manifest, per-file SHA-256, API level, ABI and update provenance | README describes AOSP 12 image set; project has not independently pinned it | Existing local SDK/AVD must be inventoried read-only |
-| Backend | Exact crosvm/backend version, host integration and source | crosvm + WHPX described; exact build not pinned | Emulator package/build must be inventoried |
+| Exact source | Immutable source revision and official release URL | Not pinned in project decision | Installed SDK package revisions and AVD image metadata must be inventoried read-only |
+| Guest image | Manifest, per-file SHA-256, API level, ABI and update provenance | README describes AOSP 12 image set; project has not independently pinned it | Existing local SDK/AVD only; no image acquisition approved |
+| Backend | Exact crosvm/backend version, host integration and source | crosvm + WHPX described; exact build not pinned | Android Studio Emulator package and hypervisor mode must be inventoried |
 | Licensing | Guest, backend, graphics, translation and redistribution review | GPL-3.0-or-later first-party; proprietary ARM translation is not redistributed by candidate | Each package/image term and distribution model requires separate review |
 | Host prerequisites | Windows edition/build, WHPX and firmware virtualization observations | Unknown on intended host | Unknown on intended host |
-| Graphics/input | Renderer, surface, mouse, keyboard, orientation and recovery evidence | Candidate README reports limitations; no target-host test | Reference only; not a persistent desktop guest product decision |
+| Graphics/input | Renderer, surface, mouse, keyboard, orientation and recovery evidence | Candidate README reports limitations; no target-host test | Official Unreal guidance describes Android Emulator as a virtual-device test target, not a persistent Windows desktop guest |
 | Persistence | Reboot, userdata durability, resize and backup/restore evidence | Described features not verified by this project | Not evaluated |
 | Performance | Repeatable cold start, idle, memory, CPU, GPU, frame pacing and storage baseline | No target-host measurements | No target-host measurements |
 | User authorization | Explicit approval for exact candidate and local test | Not supplied | Not supplied |
+
+## Public reference checked — 2026-12-30
+
+Epic's Unreal Engine 5.9 documentation describes the Android Studio Emulator as a way to launch and debug Android builds on virtual devices. Its documented baseline for Unreal testing calls for at least 4 GB RAM and storage roughly twice the packaged game's size. This is a testing reference, not evidence that the emulator meets this product's persistent Android desktop guest requirements:
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/debugging-unreal-engine-projects-with-virtual-devices-using-the-android-emulator
+- https://dev.epicgames.com/documentation/unreal-engine/packaging-android-projects-in-unreal-engine?lang=en-US
 
 ## Reopen criteria
 
