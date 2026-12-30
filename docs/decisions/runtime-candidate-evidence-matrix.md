@@ -57,3 +57,14 @@ The public README declares GPL-3.0-or-later for first-party source, separate lic
 Source checked: https://github.com/Windy-Studio-Dev/EasyDroid (public page surfaced 2026-12-30; maintainer status dated 2026-12-27).
 
 No artifact was downloaded, no terms were accepted, no source was copied, no Windows settings were changed, and no guest was launched. Patch 018 remains NOT RUN and Patch 021 remains BLOCKED.
+
+
+## Windows hypervisor lifecycle check — 2026-12-30 09:13 Africa/Cairo
+
+Android Developers' current hardware-acceleration guidance says WHPX is the recommended Windows acceleration route and states that the Android Emulator Hypervisor Driver (AEHD) is scheduled to be sunset on 2026-12-31. The guidance also lists Intel VT-x/EPT/Unrestricted Guest or AMD SVM/virtualization prerequisites. This is a platform lifecycle fact for the Android Emulator reference; it does not prove that EasyDroid's crosvm/WHPX build works on the intended host, and it does not authorize changing Windows features or firmware.
+
+- Official source: https://developer.android.com/studio/run/emulator-acceleration
+- Checked: 2026-12-30.
+- Keep host virtualization observations unknown until collected read-only on the intended Windows host. Do not switch hypervisor features or reboot as part of this research update.
+- EasyDroid's surfaced public repository page is Windy-Studio-Dev/EasyDroid, while its README clone command still names Windy-Xiaofei/EasyDroid; this remains a provenance discrepancy to resolve against repository metadata and immutable release records.
+- No image or source artifact was downloaded, no terms were accepted, and no guest was installed or launched. Patch 018 remains NOT RUN; Patch 021 provider remains BLOCKED.
