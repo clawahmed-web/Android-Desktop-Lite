@@ -1,0 +1,30 @@
+name: Runtime adapter PowerShell matrix
+
+on:
+  pull_request:
+    paths:
+      - 'src/RuntimeAdapter/**'
+      - 'tests/RuntimeAdapter.Tests.ps1'
+      - 'tests/Invoke-RuntimeAdapterMatrix.ps1'
+      - '.github/workflows/runtime-adapter-matrix.yml'
+  push:
+    paths:
+      - 'src/RuntimeAdapter/**'
+      - 'tests/RuntimeAdapter.Tests.ps1'
+      - 'tests/Invoke-RuntimeAdapterMatrix.ps1'
+      - '.github/workflows/runtime-adapter-matrix.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  runtime-adapter-matrix:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Run Windows PowerShell 5.1 and PowerShell 7 matrix
+        shell: pwsh
+        run: ./tests/Invoke-RuntimeAdapterMatrix.ps1
