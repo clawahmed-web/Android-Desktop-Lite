@@ -17,3 +17,9 @@
 
 ## Resume
 Run `tests/RuntimeManifest.Tests.ps1` under Windows PowerShell 5.1 and PowerShell 7. Inspect exact-head CI. Do not proceed to runtime selection until provenance and redistribution rights are resolved.
+
+## Commit ledger
+- URI validator source: `4b2335ac4ebf821b548fbe7d342a18d5113c5f3a`
+- Regression tests: `56ae1c1635815fdef676a33e75f7c54c9af2aac3`
+- Workflow definition: `e9c70395523571d150a01738debefba88f580390`
+- No push or pull_request run was returned for the workflow-definition commit at the time of this handoff. The workflow is on this work branch, not main; do not claim a CI result.
