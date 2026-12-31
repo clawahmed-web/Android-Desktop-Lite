@@ -52,3 +52,12 @@ Preflight documentation checkpoint: fb91b643a51f425bfbd27cd8edd27171b019c77c (ht
 Branch: `work/patch-021-runtime-evidence-gate-20261229`; PR #6: https://github.com/clawahmed-web/Android-Desktop-Lite/pull/6.
 
 A pure evidence validator and synthetic tests have been added. It requires a pinned guest/backend pair, provenance hashes, distinct license and redistribution approvals, verified host virtualization/graphics, a performance baseline and explicit user approval. It does not start a runtime. The production provider remains BLOCKED and Patch 018 live guest acceptance remains NOT RUN. Check the Windows PowerShell 5.1 / PowerShell 7 workflow on the final source/test SHA before accepting this subtask.
+
+
+## Patch 027 — local PowerShell matrix runner
+Branch: `work/patch-027-powershell-matrix-runner-20270101`.
+Run from the repository root on Windows:
+```powershell
+pwsh -NoLogo -NoProfile -File .\tests\Invoke-RuntimeAdapterMatrix.ps1
+```
+The script invokes `RuntimeAdapter.Tests.ps1` once through Windows PowerShell 5.1 (`powershell.exe`) and once through PowerShell 7 (`pwsh.exe`). It fails if either executable is missing or either child test process exits non-zero. This is a local runner, not a CI result. Resume by running this exact script on a Windows host and recording both interpreter results against the exact source/test SHA.
