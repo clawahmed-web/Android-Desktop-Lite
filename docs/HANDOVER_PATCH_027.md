@@ -3,7 +3,7 @@
 Date: 2027-01-01
 Branch: `work/patch-027-powershell-matrix-runner-20270101`
 Base Patch 026 head: `f611ee1a0b9a59fde1d9d2ebb60683b1e4c3d4eb`
-Exact branch head: `bd396ca8172c6078d45909974129cd9cf93c5f17`
+Implementation checkpoint before the handoff-only commit: `bd396ca8172c6078d45909974129cd9cf93c5f17`
 
 ## Change
 Added `tests/Invoke-RuntimeAdapterMatrix.ps1`. It runs `RuntimeAdapter.Tests.ps1` in both `powershell.exe` (Windows PowerShell 5.1) and `pwsh.exe` (PowerShell 7), reports missing/failing interpreters, and exits non-zero unless both test processes succeed. Updated `PROGRESS.md` and `NEXT_PATCH.md` with the command.
