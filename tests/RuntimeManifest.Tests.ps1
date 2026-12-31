@@ -61,6 +61,15 @@ $bad = Copy-Manifest $example; $bad.components[0].architecture = 'mips'; Assert-
 $bad = Copy-Manifest $example; $bad.components[1].id = $bad.components[0].id; Assert-InvalidManifest $bad 'duplicate component ID'
 $bad = Copy-Manifest $example; $bad.components[0].requiresComponentIds = @('missing-backend'); Assert-InvalidManifest $bad 'unresolved dependency'
 $bad = Copy-Manifest $example; $bad.components[0].requiresComponentIds = @('example-backend'); $bad.components[1].requiresComponentIds = @('example-android-guest'); Assert-InvalidManifest $bad 'cyclic dependencies'
+
+$bad = Copy-Manifest $example
+$bad.components = @()
+for ($index = 0; $index -lt 129; $index++) {
+    $component = Copy-Manifest $example.components[0]
+    $component.id = "guest-$index"
+    $bad.components += $component
+}
+Assert-InvalidManifest $bad 'component count exceeds resource budget'
 $bad = Copy-Manifest $example; $bad.components[0] | Add-Member -NotePropertyName redistributionStatus -NotePropertyValue 'approved'; Assert-InvalidManifest $bad 'approval must stay in license inventory'
 $bad = Copy-Manifest $example; $bad.components[0] | Add-Member -NotePropertyName unexpected -NotePropertyValue 'value'; Assert-InvalidManifest $bad 'unknown property'
 $bad = Copy-Manifest $example; foreach ($component in $bad.components) { $component.componentType = 'backend' }; Assert-InvalidManifest $bad 'backend-only manifest'
