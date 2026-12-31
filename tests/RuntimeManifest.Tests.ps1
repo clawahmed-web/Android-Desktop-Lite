@@ -56,6 +56,13 @@ $bad = Copy-Manifest $example; $bad.components[0].exampleOnly = $false; Assert-I
 $bad = Copy-Manifest $example; $bad.components[0].exampleOnly = $false; $bad.components[0].sha256 = '0000000000000000000000000000000000000000000000000000000000000000'; Assert-InvalidManifest $bad 'example digest in live component'
 $bad = Copy-Manifest $example; $bad.components[0].PSObject.Properties.Remove('version'); Assert-InvalidManifest $bad 'missing field'
 $bad = Copy-Manifest $example; $bad.components[0].sourceUrl = 'http://example.invalid/source'; Assert-InvalidManifest $bad 'non-HTTPS source'
+$bad = Copy-Manifest $example; $bad.components[0].sourceUrl = 'https://user:pass@example.invalid/source'; Assert-InvalidManifest $bad 'URI user information'
+$bad = Copy-Manifest $example; $bad.components[0].downloadUrl = 'https://example.invalid/package#payload'; Assert-InvalidManifest $bad 'URI fragment'
+$bad = Copy-Manifest $example; $bad.components[0].licenseUrl = 'https://example.invalid/%ZZ'; Assert-InvalidManifest $bad 'malformed URI escape'
+$validQuery = Copy-Manifest $example; $validQuery.components[0].sourceUrl = 'https://example.invalid/source?channel=stable&arch=x86_64'
+if (-not (Test-AndroidDesktopLiteRuntimeManifest -Manifest $validQuery).isValid) {
+    throw 'A well-formed HTTPS URI with query parameters should remain valid.'
+}
 $bad = Copy-Manifest $example; $bad.components[0].licenseUrl = 'file:///license.txt'; Assert-InvalidManifest $bad 'non-HTTPS license reference'
 $bad = Copy-Manifest $example; $bad.components[0].architecture = 'mips'; Assert-InvalidManifest $bad 'unsupported architecture'
 $bad = Copy-Manifest $example; $bad.components[1].id = $bad.components[0].id; Assert-InvalidManifest $bad 'duplicate component ID'
