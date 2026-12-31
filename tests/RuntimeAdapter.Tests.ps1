@@ -7,6 +7,10 @@ foreach ($requiredText in @('schemaVersion', 'isSimulation', 'guest or backend',
 }
 
 $ErrorActionPreference = 'Stop'
+$moduleSource = [System.IO.File]::ReadAllText([System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\src\RuntimeAdapter\RuntimeAdapter.psm1')))
+if (-not $moduleSource.TrimEnd().EndsWith(')')) {
+    throw 'Runtime adapter module must end at its Export-ModuleMember declaration.'
+}
 
 $matrixPath = Join-Path $PSScriptRoot 'Invoke-RuntimeAdapterMatrix.ps1'
 $matrixSource = [System.IO.File]::ReadAllText([System.IO.Path]::GetFullPath($matrixPath))
