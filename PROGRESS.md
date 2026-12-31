@@ -308,3 +308,12 @@ The [reference check](docs/decisions/android-emulator-reference-check.md) reads 
 - Windows matrix run 52604911568 is in progress for the source/test checkpoint; do not mark this follow-up passed until it completes.
 - The later handoff-only commit is 1f7eff0232a66b24db95d7a44f93a58bab82a92c.
 - Runtime selection remains deferred; no guest is installed or launched and Patch 018 acceptance remains NOT RUN.
+
+
+## Patch 027 — explicit local PowerShell matrix runner (source added; execution pending)
+- Added `tests/Invoke-RuntimeAdapterMatrix.ps1` to invoke the Patch 026 RuntimeAdapter regression suite in both `powershell.exe` (Windows PowerShell 5.1) and `pwsh.exe` (PowerShell 7).
+- The runner requires both executables by default, records missing/failed/pass states, and exits non-zero if either interpreter is missing or the test suite fails.
+- Exact branch: `work/patch-027-powershell-matrix-runner-20270101`.
+- Base Patch 026 head: `f611ee1a0b9a59fde1d9d2ebb60683b1e4c3d4eb`.
+- No PowerShell execution or GitHub Actions result is claimed for this runner. The managed Linux execution host has neither `pwsh` nor `powershell`; Windows PowerShell 5.1 and PowerShell 7 must still be exercised on a Windows runner/host.
+- Runtime selection remains deferred; no guest was installed or launched and no host settings were changed.
