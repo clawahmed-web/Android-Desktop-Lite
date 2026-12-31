@@ -4,6 +4,9 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+if ($Executables.Count -ne 2 -or @($Executables | Where-Object { [string]::IsNullOrWhiteSpace($_) }).Count -gt 0 -or @($Executables | Select-Object -Unique).Count -ne $Executables.Count) {
+    throw 'The matrix requires exactly two distinct, non-empty PowerShell executable names.'
+}
 $testPath = Join-Path $PSScriptRoot 'RuntimeAdapter.Tests.ps1'
 if (-not (Test-Path -LiteralPath $testPath -PathType Leaf)) {
     throw 'RuntimeAdapter.Tests.ps1 was not found.'
@@ -23,6 +26,7 @@ foreach ($name in $Executables) {
     }
 
     $exitCode = 1
+    $LASTEXITCODE = 1
     try {
         & $command.Source -NoLogo -NoProfile -File $testPath
         $exitCode = $LASTEXITCODE
