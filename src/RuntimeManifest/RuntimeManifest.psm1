@@ -170,6 +170,27 @@ function Test-AndroidDesktopLiteRuntimeManifest {
     if ($components.Count -gt 0 -and -not $hasGuest) {
         $errors.Add('A runtime manifest must include at least one Android guest component; a backend alone is not a guest runtime.')
     }
+    $dependencyMap = @{}
+    foreach ($record in $componentRecords) { $dependencyMap[[string]$record.id] = @($record.requires) }
+    foreach ($record in $componentRecords) {
+        $startId = [string]$record.id
+        $pending = [System.Collections.Generic.Stack[string]]::new()
+        $visited = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
+        foreach ($dependency in @($record.requires)) {
+            if ($dependency -is [string] -and $componentIds.Contains($dependency)) { $pending.Push($dependency) }
+        }
+        $cycleFound = $false
+        while ($pending.Count -gt 0 -and -not $cycleFound) {
+            $current = $pending.Pop()
+            if ($current -eq $startId) { $cycleFound = $true; break }
+            if (-not $visited.Add($current)) { continue }
+            foreach ($nextId in @($dependencyMap[$current])) {
+                if ($nextId -is [string] -and $componentIds.Contains($nextId)) { $pending.Push($nextId) }
+            }
+        }
+        if ($cycleFound) { $errors.Add("Component dependency cycle includes '$startId'.") }
+    }
+
     foreach ($record in $componentRecords) {
         foreach ($dependency in @($record.requires)) {
             if ($dependency -is [string] -and -not $componentIds.Contains($dependency)) {
