@@ -61,6 +61,14 @@ $bad = Copy-Manifest $example; $bad.components[0].sourceUrl = 'https://user@exam
 $bad = Copy-Manifest $example; $bad.components[0].downloadUrl = 'https://example.invalid/download#fragment'; Assert-InvalidManifest $bad 'download URL fragment'
 $bad = Copy-Manifest $example; $bad.components[0].licenseUrl = 'https://example.invalid/license%ZZ'; Assert-InvalidManifest $bad 'malformed license URL'
 
+
+$validQuery = Copy-Manifest $example
+$validQuery.components[0].sourceUrl = 'https://example.invalid/source?channel=stable&arch=x86_64'
+$queryResult = Test-AndroidDesktopLiteRuntimeManifest -Manifest $validQuery
+if (-not $queryResult.isValid) {
+    throw "A well-formed HTTPS source URL with a query string should remain valid: $($queryResult.errors -join '; ')"
+}
+
 $bad = Copy-Manifest $example; $bad.components[0].architecture = 'mips'; Assert-InvalidManifest $bad 'unsupported architecture'
 $bad = Copy-Manifest $example; $bad.components[1].id = $bad.components[0].id; Assert-InvalidManifest $bad 'duplicate component ID'
 $bad = Copy-Manifest $example; $bad.components[0].requiresComponentIds = @('missing-backend'); Assert-InvalidManifest $bad 'unresolved dependency'
