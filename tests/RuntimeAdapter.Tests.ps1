@@ -7,6 +7,14 @@ foreach ($requiredText in @('schemaVersion', 'isSimulation', 'guest or backend',
 }
 
 $ErrorActionPreference = 'Stop'
+
+$matrixPath = Join-Path $PSScriptRoot 'Invoke-RuntimeAdapterMatrix.ps1'
+$matrixSource = [System.IO.File]::ReadAllText([System.IO.Path]::GetFullPath($matrixPath))
+foreach ($requiredMatrixText in @('exactly two distinct', 'StringIsNullOrWhiteSpace', 'Select-Object -Unique', '$LASTEXITCODE = 1')) {
+    if (-not $matrixSource.Contains($requiredMatrixText)) {
+        throw "Runtime adapter matrix guard is missing: $requiredMatrixText"
+    }
+}
 $modulePath = Join-Path $PSScriptRoot '..\src\RuntimeAdapter\RuntimeAdapter.psm1'
 Import-Module $modulePath -Force
 
