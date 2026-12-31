@@ -1,10 +1,7 @@
 Set-StrictMode -Version Latest
 
 function Get-AndroidDesktopLiteManifestProperty {
-    param(
-        [Parameter(Mandatory)][AllowNull()][object]$InputObject,
-        [Parameter(Mandatory)][string]$Name
-    )
+    param([Parameter(Mandatory)][AllowNull()][object]$InputObject,[Parameter(Mandatory)][string]$Name)
     if ($null -eq $InputObject) { return $null }
     if ($InputObject -is [System.Collections.IDictionary]) {
         if ($InputObject.Contains($Name)) { return $InputObject[$Name] }
@@ -26,8 +23,11 @@ function Test-AndroidDesktopLiteManifestHttpsUrl {
     param([AllowNull()][object]$Value)
     if ($Value -isnot [string] -or [string]::IsNullOrWhiteSpace($Value)) { return $false }
     $uri = $null
-    return [System.Uri]::TryCreate($Value, [System.UriKind]::Absolute, [ref]$uri) -and
-        $null -ne $uri -and $uri.Scheme -eq 'https' -and -not [string]::IsNullOrWhiteSpace($uri.Host)
+    if (-not [System.Uri]::TryCreate($Value, [System.UriKind]::Absolute, [ref]$uri)) { return $false }
+    return $null -ne $uri -and $uri.Scheme -eq 'https' -and
+        -not [string]::IsNullOrWhiteSpace($uri.Host) -and
+        [string]::IsNullOrEmpty($uri.UserInfo) -and
+        [string]::IsNullOrEmpty($uri.Fragment)
 }
 
 function Test-AndroidDesktopLiteRuntimeManifest {
@@ -63,35 +63,22 @@ function Test-AndroidDesktopLiteRuntimeManifest {
     if ($componentValue -isnot [array]) {
         $errors.Add('components must be an array.')
         $components = @()
-    }
-    else {
-        $components = $componentValue
-    }
+    } else { $components = $componentValue }
     if ($components.Count -eq 0) { $errors.Add('components must contain at least one component.') }
 
     $componentIds = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
     $componentRecords = [System.Collections.Generic.List[object]]::new()
     $hasGuest = $false
-    $allowedComponent = @(
-        'id', 'name', 'componentType', 'version', 'architecture', 'sourceUrl', 'downloadUrl',
-        'sha256', 'licenseId', 'licenseUrl', 'exampleOnly', 'requiresComponentIds'
-    )
+    $allowedComponent = @('id','name','componentType','version','architecture','sourceUrl','downloadUrl','sha256','licenseId','licenseUrl','exampleOnly','requiresComponentIds')
     foreach ($component in $components) {
-        if ($null -eq $component -or
-            ($component -isnot [System.Collections.IDictionary] -and $component -isnot [pscustomobject])) {
-            $errors.Add('Every component must be an object.')
-            continue
+        if ($null -eq $component -or ($component -isnot [System.Collections.IDictionary] -and $component -isnot [pscustomobject])) {
+            $errors.Add('Every component must be an object.'); continue
         }
         foreach ($key in Get-AndroidDesktopLiteManifestKeys $component) {
             if ($key -notin $allowedComponent) { $errors.Add("Component has unsupported property '$key'.") }
         }
-        foreach ($key in @(
-            'id', 'name', 'componentType', 'version', 'architecture', 'sourceUrl', 'downloadUrl',
-            'sha256', 'licenseId', 'licenseUrl', 'exampleOnly'
-        )) {
-            if ($null -eq (Get-AndroidDesktopLiteManifestProperty $component $key)) {
-                $errors.Add("Component is missing required property '$key'.")
-            }
+        foreach ($key in @('id','name','componentType','version','architecture','sourceUrl','downloadUrl','sha256','licenseId','licenseUrl','exampleOnly')) {
+            if ($null -eq (Get-AndroidDesktopLiteManifestProperty $component $key)) { $errors.Add("Component is missing required property '$key'.") }
         }
 
         $id = Get-AndroidDesktopLiteManifestProperty $component 'id'
@@ -103,89 +90,57 @@ function Test-AndroidDesktopLiteRuntimeManifest {
         $licenseId = Get-AndroidDesktopLiteManifestProperty $component 'licenseId'
         $exampleOnly = Get-AndroidDesktopLiteManifestProperty $component 'exampleOnly'
 
-        if ($id -isnot [string] -or $id -notmatch '^[a-z0-9]+(?:-[a-z0-9]+)*$') {
-            $errors.Add('Component id must be a lowercase hyphenated identifier.')
-        }
-        elseif (-not $componentIds.Add($id)) {
-            $errors.Add("Component id '$id' is duplicated.")
-        }
+        if ($id -isnot [string] -or $id -notmatch '^[a-z0-9]+(?:-[a-z0-9]+)*$') { $errors.Add('Component id must be a lowercase hyphenated identifier.') }
+        elseif (-not $componentIds.Add($id)) { $errors.Add("Component id '$id' is duplicated.") }
         if ($name -isnot [string] -or [string]::IsNullOrWhiteSpace($name)) { $errors.Add('Component name must be a non-empty string.') }
-        if ($componentType -notin @('guest', 'backend')) { $errors.Add('componentType must be guest or backend.') }
+        if ($componentType -notin @('guest','backend')) { $errors.Add('componentType must be guest or backend.') }
         elseif ($componentType -eq 'guest') { $hasGuest = $true }
         if ($version -isnot [string] -or [string]::IsNullOrWhiteSpace($version) -or $version -match '^(?i:latest|unknown|not pinned)$') { $errors.Add('Component version must be pinned as a specific non-empty value.') }
-        if ($architecture -notin @('x86', 'x86_64', 'arm64', 'universal')) { $errors.Add('Component architecture is unsupported or missing.') }
-        foreach ($urlField in @('sourceUrl', 'downloadUrl', 'licenseUrl')) {
+        if ($architecture -notin @('x86','x86_64','arm64','universal')) { $errors.Add('Component architecture is unsupported or missing.') }
+        foreach ($urlField in @('sourceUrl','downloadUrl','licenseUrl')) {
             if (-not (Test-AndroidDesktopLiteManifestHttpsUrl (Get-AndroidDesktopLiteManifestProperty $component $urlField))) {
-                $errors.Add("Component field '$urlField' must be an absolute HTTPS URL.")
+                $errors.Add("Component field '$urlField' must be an absolute HTTPS URL without user-info credentials or fragments.")
             }
         }
-        if ($sha256 -isnot [string] -or $sha256 -notmatch '^[A-Fa-f0-9]{64}$') {
-            $errors.Add('Component sha256 must contain exactly 64 hexadecimal characters.')
-        }
-        elseif ([bool]$exampleOnly -and $sha256 -notmatch '^0{64}$') {
-            $errors.Add('Synthetic example components must use the all-zero placeholder digest.')
-        }
-        elseif (-not [bool]$exampleOnly -and $sha256 -match '^0{64}$') {
-            $errors.Add('An all-zero example digest cannot be used by a non-example manifest.')
-        }
+        if ($sha256 -isnot [string] -or $sha256 -notmatch '^[A-Fa-f0-9]{64}$') { $errors.Add('Component sha256 must contain exactly 64 hexadecimal characters.') }
+        elseif ([bool]$exampleOnly -and $sha256 -notmatch '^0{64}$') { $errors.Add('Synthetic example components must use the all-zero placeholder digest.') }
+        elseif (-not [bool]$exampleOnly -and $sha256 -match '^0{64}$') { $errors.Add('An all-zero example digest cannot be used by a non-example manifest.') }
         if ($licenseId -isnot [string] -or [string]::IsNullOrWhiteSpace($licenseId)) { $errors.Add('Component licenseId must be a non-empty string.') }
         if ($exampleOnly -isnot [bool]) { $errors.Add('exampleOnly must be boolean.') }
 
-        foreach ($urlField in @('sourceUrl', 'downloadUrl', 'licenseUrl')) {
+        foreach ($urlField in @('sourceUrl','downloadUrl','licenseUrl')) {
             $urlValue = Get-AndroidDesktopLiteManifestProperty $component $urlField
             if (Test-AndroidDesktopLiteManifestHttpsUrl $urlValue) {
                 $urlUri = $null
-                $uriValid = [System.Uri]::TryCreate($urlValue, [System.UriKind]::Absolute, [ref]$urlUri)
-                if ($uriValid) {
+                if ([System.Uri]::TryCreate($urlValue, [System.UriKind]::Absolute, [ref]$urlUri)) {
                     $isReservedExampleHost = $urlUri.Host.EndsWith('.invalid', [System.StringComparison]::OrdinalIgnoreCase)
-                    if ([bool]$exampleOnly -and -not $isReservedExampleHost) {
-                        $errors.Add('exampleOnly components must use reserved .invalid placeholder URLs.')
-                    }
-                    elseif (-not [bool]$exampleOnly -and $isReservedExampleHost) {
-                        $errors.Add('Reserved .invalid URLs are allowed only for exampleOnly components.')
-                    }
+                    if ([bool]$exampleOnly -and -not $isReservedExampleHost) { $errors.Add('exampleOnly components must use reserved .invalid placeholder URLs.') }
+                    elseif (-not [bool]$exampleOnly -and $isReservedExampleHost) { $errors.Add('Reserved .invalid URLs are allowed only for exampleOnly components.') }
                 }
             }
         }
 
         $requires = Get-AndroidDesktopLiteManifestProperty $component 'requiresComponentIds'
         if ($null -ne $requires) {
-            if ($requires -isnot [array]) {
-                $errors.Add('requiresComponentIds must be an array when supplied.')
-            }
+            if ($requires -isnot [array]) { $errors.Add('requiresComponentIds must be an array when supplied.') }
             else {
                 $seenDependencies = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
                 foreach ($dependency in $requires) {
-                    if ($dependency -isnot [string] -or $dependency -notmatch '^[a-z0-9]+(?:-[a-z0-9]+)*$') {
-                        $errors.Add('requiresComponentIds entries must be lowercase hyphenated identifiers.')
-                    }
-                    elseif (-not $seenDependencies.Add($dependency)) {
-                        $errors.Add("Component '$id' has a duplicate dependency reference.")
-                    }
+                    if ($dependency -isnot [string] -or $dependency -notmatch '^[a-z0-9]+(?:-[a-z0-9]+)*$') { $errors.Add('requiresComponentIds entries must be lowercase hyphenated identifiers.') }
+                    elseif (-not $seenDependencies.Add($dependency)) { $errors.Add("Component '$id' has a duplicate dependency reference.") }
                 }
             }
         }
         $componentRecords.Add([pscustomobject]@{ id = $id; requires = $requires })
     }
-    if ($components.Count -gt 0 -and -not $hasGuest) {
-        $errors.Add('A runtime manifest must include at least one Android guest component; a backend alone is not a guest runtime.')
-    }
+    if ($components.Count -gt 0 -and -not $hasGuest) { $errors.Add('A runtime manifest must include at least one Android guest component; a backend alone is not a guest runtime.') }
     foreach ($record in $componentRecords) {
         foreach ($dependency in @($record.requires)) {
-            if ($dependency -is [string] -and -not $componentIds.Contains($dependency)) {
-                $errors.Add("Component '$($record.id)' references missing component '$dependency'.")
-            }
-            if ($dependency -is [string] -and $dependency -eq $record.id) {
-                $errors.Add("Component '$($record.id)' cannot depend on itself.")
-            }
+            if ($dependency -is [string] -and -not $componentIds.Contains($dependency)) { $errors.Add("Component '$($record.id)' references missing component '$dependency'.") }
+            if ($dependency -is [string] -and $dependency -eq $record.id) { $errors.Add("Component '$($record.id)' cannot depend on itself.") }
         }
     }
-
-    return [pscustomobject]@{
-        isValid = ($errors.Count -eq 0)
-        componentCount = $components.Count
-        errors = $errors.ToArray()
-    }
+    return [pscustomobject]@{ isValid = ($errors.Count -eq 0); componentCount = $components.Count; errors = $errors.ToArray() }
 }
 
 Export-ModuleMember -Function 'Test-AndroidDesktopLiteRuntimeManifest'
