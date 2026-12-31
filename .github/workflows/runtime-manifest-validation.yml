@@ -1,0 +1,32 @@
+name: Runtime manifest validation
+
+on:
+  push:
+    branches:
+      - 'work/run13-runtime-manifest-ci-*'
+    paths:
+      - 'src/RuntimeManifest/**'
+      - 'tests/RuntimeManifest.Tests.ps1'
+      - 'tools/Test-RuntimeManifest.ps1'
+      - '.github/workflows/runtime-manifest-validation.yml'
+  pull_request:
+    paths:
+      - 'src/RuntimeManifest/**'
+      - 'tests/RuntimeManifest.Tests.ps1'
+      - 'tools/Test-RuntimeManifest.ps1'
+      - '.github/workflows/runtime-manifest-validation.yml'
+
+jobs:
+  runtime-manifest:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [powershell, pwsh]
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run runtime manifest regression tests
+        run: ./tests/RuntimeManifest.Tests.ps1
