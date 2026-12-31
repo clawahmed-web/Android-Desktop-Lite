@@ -10,7 +10,7 @@ $ErrorActionPreference = 'Stop'
 
 $matrixPath = Join-Path $PSScriptRoot 'Invoke-RuntimeAdapterMatrix.ps1'
 $matrixSource = [System.IO.File]::ReadAllText([System.IO.Path]::GetFullPath($matrixPath))
-foreach ($requiredMatrixText in @('exactly two distinct', 'StringIsNullOrWhiteSpace', 'Select-Object -Unique', '$LASTEXITCODE = 1')) {
+foreach ($requiredMatrixText in @('exactly two distinct', 'IsNullOrWhiteSpace', 'Select-Object -Unique', '$LASTEXITCODE = 1')) {
     if (-not $matrixSource.Contains($requiredMatrixText)) {
         throw "Runtime adapter matrix guard is missing: $requiredMatrixText"
     }
