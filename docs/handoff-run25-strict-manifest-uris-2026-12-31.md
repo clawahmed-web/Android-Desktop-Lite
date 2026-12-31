@@ -1,7 +1,7 @@
 # Android Desktop Lite — Run 25 handoff
 
 Branch: work/run25-strict-manifest-uris-20261231
-Module commit: 87a2c77ba1cc8d872617f70e0a1cc717469dfd24
+Module commit: c56de0c464267a893eb2357162f0ea7c5d9b6fa9
 Test commit: 1dc4b2032b023e3f3dd7e524428f7ebc921f9996
 
 ## Changes
