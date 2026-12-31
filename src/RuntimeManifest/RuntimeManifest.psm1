@@ -27,7 +27,10 @@ function Test-AndroidDesktopLiteManifestHttpsUrl {
     if ($Value -isnot [string] -or [string]::IsNullOrWhiteSpace($Value)) { return $false }
     $uri = $null
     return [System.Uri]::TryCreate($Value, [System.UriKind]::Absolute, [ref]$uri) -and
-        $null -ne $uri -and $uri.Scheme -eq 'https' -and -not [string]::IsNullOrWhiteSpace($uri.Host)
+        $null -ne $uri -and $uri.Scheme -eq 'https' -and
+        -not [string]::IsNullOrWhiteSpace($uri.Host) -and
+        [string]::IsNullOrEmpty($uri.UserInfo) -and
+        [string]::IsNullOrEmpty($uri.Fragment)
 }
 
 function Test-AndroidDesktopLiteRuntimeManifest {
