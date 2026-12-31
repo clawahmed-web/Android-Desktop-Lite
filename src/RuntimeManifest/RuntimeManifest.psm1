@@ -25,9 +25,15 @@ function Get-AndroidDesktopLiteManifestKeys {
 function Test-AndroidDesktopLiteManifestHttpsUrl {
     param([AllowNull()][object]$Value)
     if ($Value -isnot [string] -or [string]::IsNullOrWhiteSpace($Value)) { return $false }
+    if ($Value -match '[\s\p{C}]') { return $false }
+    if (-not [System.Uri]::IsWellFormedUriString($Value, [System.UriKind]::Absolute)) { return $false }
     $uri = $null
-    return [System.Uri]::TryCreate($Value, [System.UriKind]::Absolute, [ref]$uri) -and
-        $null -ne $uri -and $uri.Scheme -eq 'https' -and -not [string]::IsNullOrWhiteSpace($uri.Host)
+    if (-not [System.Uri]::TryCreate($Value, [System.UriKind]::Absolute, [ref]$uri)) { return $false }
+    return $null -ne $uri -and
+        $uri.Scheme -eq 'https' -and
+        -not [string]::IsNullOrWhiteSpace($uri.Host) -and
+        [string]::IsNullOrEmpty($uri.UserInfo) -and
+        [string]::IsNullOrEmpty($uri.Fragment)
 }
 
 function Test-AndroidDesktopLiteRuntimeManifest {
@@ -68,6 +74,7 @@ function Test-AndroidDesktopLiteRuntimeManifest {
         $components = $componentValue
     }
     if ($components.Count -eq 0) { $errors.Add('components must contain at least one component.') }
+    if ($components.Count -gt 128) { $errors.Add('components must not contain more than 128 entries.') }
 
     $componentIds = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
     $componentRecords = [System.Collections.Generic.List[object]]::new()
