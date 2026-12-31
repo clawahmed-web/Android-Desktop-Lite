@@ -54,6 +54,12 @@ Branch: `work/patch-021-runtime-evidence-gate-20261229`; PR #6: https://github.c
 A pure evidence validator and synthetic tests have been added. It requires a pinned guest/backend pair, provenance hashes, distinct license and redistribution approvals, verified host virtualization/graphics, a performance baseline and explicit user approval. It does not start a runtime. The production provider remains BLOCKED and Patch 018 live guest acceptance remains NOT RUN. Check the Windows PowerShell 5.1 / PowerShell 7 workflow on the final source/test SHA before accepting this subtask.
 
 
+## Patch 028 — matrix runner input hardening
+Branch: `work/patch-028-matrix-input-guard-20270101`.
+The runner now requires exactly two distinct non-empty executable names and resets the native child exit-code variable before each invocation. Static regression checks were added to RuntimeAdapter.Tests.ps1.
+Implementation: `4c9c411d4a507618e1300d454e17726716e41815`; tests: `e7e248587c8433ff65054db1499ff79471f2c142`.
+Exact source/test SHA `f5ef868603478e0f916e9b65906d6aa01bbe1bf9` passed GitHub Actions run [53057686873](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53057686873) on Windows PowerShell 5.1 and PowerShell 7 (both exit code 0). The simulated adapter tests passed; this is not Android guest acceptance.
+
 ## Patch 027 — local PowerShell matrix runner
 Branch: `work/patch-027-powershell-matrix-runner-20270101`.
 Run from the repository root on Windows:
