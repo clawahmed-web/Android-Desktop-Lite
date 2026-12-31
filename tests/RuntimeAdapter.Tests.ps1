@@ -83,6 +83,19 @@ foreach ($nonScalarEnumeration in $nonScalarEnumerations) {
         throw 'Non-string candidate id, name, and kind values must be rejected before coercion.'
     }
 }
+$invalidCandidateEnumerations = @(
+    { @{ id = ''; name = 'Empty ID'; kind = 'guest' } },
+    { @{ id = 'blank-name'; name = ' '; kind = 'guest' } },
+    { @{ id = 'unsupported-kind'; name = 'Unsupported'; kind = 'unknown' } },
+    { @{ id = ('a' * 81); name = 'Long ID'; kind = 'guest' } }
+)
+foreach ($invalidCandidateEnumeration in $invalidCandidateEnumerations) {
+    $invalidCandidateAdapter = New-AndroidDesktopLiteRuntimeAdapter -AdapterId 'fake-invalid-candidate' -Mode Simulation -Enumerate $invalidCandidateEnumeration -GetCapabilities $getCapabilities -Start $start -Stop $stop
+    $invalidCandidates = Get-AndroidDesktopLiteRuntimeCandidates -Adapter $invalidCandidateAdapter
+    if ($invalidCandidates.success -or $invalidCandidates.code -ne 'INVALID_ADAPTER_RESPONSE') {
+        throw 'Invalid candidate identifiers, names, or kinds must be rejected.'
+    }
+}
 $capabilities = Get-AndroidDesktopLiteRuntimeCapabilities -Adapter $adapter -CandidateId 'fake-android-guest'
 if (-not $capabilities.success -or $capabilities.capabilities.guestBoot -ne 'unknown' -or -not $capabilities.isSimulation) {
     throw 'Capability reporting failed or did not identify simulated results.'
