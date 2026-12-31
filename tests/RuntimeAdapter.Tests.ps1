@@ -63,7 +63,10 @@ if ($badCandidates.success -or $badCandidates.code -ne 'INVALID_ADAPTER_RESPONSE
 $nonScalarEnumerations = @(
     { @{ id = @('array-id'); name = 'Array ID'; kind = 'guest' } },
     { @{ id = 'object-name'; name = @{ label = 'Object name' }; kind = 'guest' } },
-    { @{ id = 'array-kind'; name = 'Array kind'; kind = @('guest') } }
+    { @{ id = 'array-kind'; name = 'Array kind'; kind = @('guest') } },
+    { @{ id = 17; name = 'Numeric ID'; kind = 'guest' } },
+    { @{ id = 'boolean-name'; name = $true; kind = 'guest' } },
+    { @{ id = 'null-kind'; name = 'Null kind'; kind = $null } }
 )
 foreach ($nonScalarEnumeration in $nonScalarEnumerations) {
     $nonScalarAdapter = New-AndroidDesktopLiteRuntimeAdapter -AdapterId 'fake-non-scalar' -Mode Simulation -Enumerate $nonScalarEnumeration -GetCapabilities $getCapabilities -Start $start -Stop $stop
