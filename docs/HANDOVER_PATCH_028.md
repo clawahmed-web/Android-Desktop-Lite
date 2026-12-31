@@ -1,0 +1,13 @@
+# Patch 028 handoff
+
+- Branch: `work/patch-028-matrix-input-guard-20270101`
+- Runner implementation: `4c9c411d4a507618e1300d454e17726716e41815`
+- Regression update: `e7e248587c8433ff65054db1499ff79471f2c142`
+- Progress update: `5af25d6780970a3c8f201637790913d0839a62bf`
+- PR: https://github.com/clawahmed-web/Android-Desktop-Lite/pull/12
+
+The Patch 027 matrix runner now fails closed unless it receives exactly two distinct, non-empty executable names. It initializes the native child exit-code variable before each invocation. RuntimeAdapter.Tests.ps1 checks these static contracts.
+
+Exact-head Actions lookup returned no run at handoff time. Neither Windows PowerShell 5.1 nor PowerShell 7 was available in this Linux environment, so execution is NOT RUN.
+
+Resume on Windows: run `pwsh -NoLogo -NoProfile -File .\tests\Invoke-RuntimeAdapterMatrix.ps1`; record each interpreter result and exact source/test SHA. Runtime selection, installation and guest launch remain blocked by unresolved provenance/licensing and host evidence. Keep Patch 018 NOT RUN.
