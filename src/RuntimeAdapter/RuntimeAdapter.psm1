@@ -116,7 +116,15 @@ function Get-AndroidDesktopLiteRuntimeCandidates {
         $id = $rawId
         $name = $rawName
         $kind = $rawKind
-        if ($id -notmatch '^[a-z0-9]+(?:-[a-z0-9]+)*
+        if ($id -notmatch '^[a-z0-9]+(?:-[a-z0-9]+)*$' -or $id.Length -gt 80 -or [string]::IsNullOrWhiteSpace($name) -or $name.Length -gt 120 -or $kind -notin @('guest', 'backend')) {
+            return New-AndroidDesktopLiteRuntimeResult -Operation 'enumerate' -AdapterId $adapterId -IsSimulation $isSimulation -Code 'INVALID_ADAPTER_RESPONSE'
+        }
+        if (-not $seenIds.Add($id)) {
+            return New-AndroidDesktopLiteRuntimeResult -Operation 'enumerate' -AdapterId $adapterId -IsSimulation $isSimulation -Code 'INVALID_ADAPTER_RESPONSE'
+        }
+        $candidates.Add([pscustomobject]@{ id = $id; name = $name; kind = $kind })
+    }
+
     return New-AndroidDesktopLiteRuntimeResult -Operation 'enumerate' -AdapterId $adapterId -IsSimulation $isSimulation -Success $true -Code 'OK' -State 'available' -Candidates $candidates.ToArray()
 }
 
