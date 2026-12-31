@@ -58,7 +58,7 @@ A pure evidence validator and synthetic tests have been added. It requires a pin
 Branch: `work/patch-028-matrix-input-guard-20270101`.
 The runner now requires exactly two distinct non-empty executable names and resets the native child exit-code variable before each invocation. Static regression checks were added to RuntimeAdapter.Tests.ps1.
 Implementation: `4c9c411d4a507618e1300d454e17726716e41815`; tests: `e7e248587c8433ff65054db1499ff79471f2c142`.
-Exact-head Actions lookup returned no run; Windows execution remains NOT RUN. Resume with Patch 027's Windows command and record both interpreter results.
+Exact source/test SHA `f5ef868603478e0f916e9b65906d6aa01bbe1bf9` passed GitHub Actions run [53057686873](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53057686873) on Windows PowerShell 5.1 and PowerShell 7 (both exit code 0). The simulated adapter tests passed; this is not Android guest acceptance.
 
 ## Patch 027 — local PowerShell matrix runner
 Branch: `work/patch-027-powershell-matrix-runner-20270101`.
