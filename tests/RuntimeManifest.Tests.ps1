@@ -35,9 +35,7 @@ $single = $example | ConvertTo-Json -Depth 20 | ConvertFrom-Json
 $single.components = @($single.components[0])
 $single.components[0].PSObject.Properties.Remove('requiresComponentIds')
 $singleResult = Test-AndroidDesktopLiteRuntimeManifest -Manifest $single
-if (-not $singleResult.isValid) {
-    throw "A single guest component manifest should validate: $($singleResult.errors -join '; ')"
-}
+if (-not $singleResult.isValid) { throw "A single guest component manifest should validate: $($singleResult.errors -join '; ')" }
 
 function Copy-Manifest {
     param([Parameter(Mandatory)][object]$Manifest)
@@ -64,10 +62,14 @@ $bad = Copy-Manifest $example; $bad.components[0] | Add-Member -NotePropertyName
 $bad = Copy-Manifest $example; $bad.components[0] | Add-Member -NotePropertyName unexpected -NotePropertyValue 'value'; Assert-InvalidManifest $bad 'unknown property'
 $bad = Copy-Manifest $example; foreach ($component in $bad.components) { $component.componentType = 'backend' }; Assert-InvalidManifest $bad 'backend-only manifest'
 
+$bad = Copy-Manifest $example; $bad.components[0].sourceUrl = 'https://user:secret@vendor.example/guest'; Assert-InvalidManifest $bad 'credential-bearing source URL'
+$bad = Copy-Manifest $example; $bad.components[0].downloadUrl = 'https://vendor.example/guest#unreviewed'; Assert-InvalidManifest $bad 'fragment-bearing download URL'
+$bad = Copy-Manifest $example; $bad.components[1].licenseUrl = 'https://user:secret@vendor.example/license'; Assert-InvalidManifest $bad 'credential-bearing license URL'
+
 $toolPath = Join-Path $PSScriptRoot '..\tools\Test-RuntimeManifest.ps1'
 $toolOutput = & pwsh -NoLogo -NoProfile -File $toolPath -ManifestPath $examplePath
 if ($LASTEXITCODE -ne 0 -or ($toolOutput -join ' ') -notmatch 'does not imply license or redistribution approval') {
     throw 'Runtime manifest CLI did not validate the synthetic example safely.'
 }
 
-Write-Output 'PASS: runtime manifest schema and sample, pinned version, HTTPS, SHA-256, architecture, dependencies, approval separation, guest/backend distinction, and CLI.'
+Write-Output 'PASS: runtime manifest schema and sample, pinned version, HTTPS without credentials/fragments, SHA-256, architecture, dependencies, approval separation, guest/backend distinction, and CLI.'
