@@ -8,6 +8,6 @@
 
 The Patch 027 matrix runner now fails closed unless it receives exactly two distinct, non-empty executable names. It initializes the native child exit-code variable before each invocation. RuntimeAdapter.Tests.ps1 checks these static contracts.
 
-Exact-head Actions lookup returned no run at handoff time. Neither Windows PowerShell 5.1 nor PowerShell 7 was available in this Linux environment, so execution is NOT RUN.
+Added `.github/workflows/runtime-adapter-matrix.yml` to run the local matrix on `windows-latest` for relevant PR/push changes and manual dispatch. The workflow is expected to execute both PowerShell 5.1 and 7 through the runner; exact-head result must be checked after this commit. No local PowerShell execution is claimed.
 
 Resume on Windows: run `pwsh -NoLogo -NoProfile -File .\tests\Invoke-RuntimeAdapterMatrix.ps1`; record each interpreter result and exact source/test SHA. Runtime selection, installation and guest launch remain blocked by unresolved provenance/licensing and host evidence. Keep Patch 018 NOT RUN.
