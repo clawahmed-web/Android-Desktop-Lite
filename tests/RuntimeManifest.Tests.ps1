@@ -57,6 +57,10 @@ $bad = Copy-Manifest $example; $bad.components[0].exampleOnly = $false; $bad.com
 $bad = Copy-Manifest $example; $bad.components[0].PSObject.Properties.Remove('version'); Assert-InvalidManifest $bad 'missing field'
 $bad = Copy-Manifest $example; $bad.components[0].sourceUrl = 'http://example.invalid/source'; Assert-InvalidManifest $bad 'non-HTTPS source'
 $bad = Copy-Manifest $example; $bad.components[0].licenseUrl = 'file:///license.txt'; Assert-InvalidManifest $bad 'non-HTTPS license reference'
+$bad = Copy-Manifest $example; $bad.components[0].sourceUrl = 'https://user@example.invalid/source'; Assert-InvalidManifest $bad 'source URL user-info'
+$bad = Copy-Manifest $example; $bad.components[0].downloadUrl = 'https://example.invalid/download#fragment'; Assert-InvalidManifest $bad 'download URL fragment'
+$bad = Copy-Manifest $example; $bad.components[0].licenseUrl = 'https://example.invalid/license%ZZ'; Assert-InvalidManifest $bad 'malformed license URL'
+
 $bad = Copy-Manifest $example; $bad.components[0].architecture = 'mips'; Assert-InvalidManifest $bad 'unsupported architecture'
 $bad = Copy-Manifest $example; $bad.components[1].id = $bad.components[0].id; Assert-InvalidManifest $bad 'duplicate component ID'
 $bad = Copy-Manifest $example; $bad.components[0].requiresComponentIds = @('missing-backend'); Assert-InvalidManifest $bad 'unresolved dependency'
