@@ -52,3 +52,10 @@ Preflight documentation checkpoint: fb91b643a51f425bfbd27cd8edd27171b019c77c (ht
 Branch: `work/patch-021-runtime-evidence-gate-20261229`; PR #6: https://github.com/clawahmed-web/Android-Desktop-Lite/pull/6.
 
 A pure evidence validator and synthetic tests have been added. It requires a pinned guest/backend pair, provenance hashes, distinct license and redistribution approvals, verified host virtualization/graphics, a performance baseline and explicit user approval. It does not start a runtime. The production provider remains BLOCKED and Patch 018 live guest acceptance remains NOT RUN. Check the Windows PowerShell 5.1 / PowerShell 7 workflow on the final source/test SHA before accepting this subtask.
+
+
+## Run 23 — runtime manifest resource budget (2026-12-31)
+- New branch: `work/run23-manifest-component-budget-20261231`.
+- Added a 128-component cap in the PowerShell validator and JSON Schema, plus a 129-component synthetic rejection regression.
+- Exact final SHA: `80d2440c891851d819e9dd27ce8ba6e2b7c52db0`.
+- PowerShell 5.1/7 and exact-head CI remain pending. Runtime selection and guest boot remain blocked/not run.
