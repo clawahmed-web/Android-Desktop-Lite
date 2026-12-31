@@ -8,6 +8,7 @@
 - Regression contract update: `e7e248587c8433ff65054db1499ff79471f2c142`
 - Patch 028 requires exactly two distinct, non-empty PowerShell executable names and initializes the native child exit-code variable before each invocation.
 - RuntimeAdapter.Tests.ps1 now checks that the matrix runner retains these fail-closed guards.
+- Added `.github/workflows/runtime-adapter-matrix.yml` on `windows-latest`, triggered for relevant PR/push changes and manual dispatch; it invokes the matrix runner so both interpreters are exercised.
 
 ## Verification
 - Exact-head GitHub Actions lookup for `e7e248587c8433ff65054db1499ff79471f2c142`: no run returned at handoff time.
