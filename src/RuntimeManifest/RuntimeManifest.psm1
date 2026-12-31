@@ -25,6 +25,7 @@ function Get-AndroidDesktopLiteManifestKeys {
 function Test-AndroidDesktopLiteManifestHttpsUrl {
     param([AllowNull()][object]$Value)
     if ($Value -isnot [string] -or [string]::IsNullOrWhiteSpace($Value)) { return $false }
+    if ($Value -match '[\s\p{Cc}]') { return $false }
     $uri = $null
     return [System.Uri]::TryCreate($Value, [System.UriKind]::Absolute, [ref]$uri) -and
         $null -ne $uri -and $uri.Scheme -eq 'https' -and -not [string]::IsNullOrWhiteSpace($uri.Host)
