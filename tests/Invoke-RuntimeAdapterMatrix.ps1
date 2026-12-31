@@ -26,10 +26,9 @@ foreach ($name in $Executables) {
     }
 
     $exitCode = 1
-    $LASTEXITCODE = 1
     try {
-        & $command.Source -NoLogo -NoProfile -File $testPath
-        $exitCode = $LASTEXITCODE
+        $process = Start-Process -FilePath $command.Source -ArgumentList @('-NoLogo', '-NoProfile', '-File', ('"{0}"' -f $testPath)) -Wait -PassThru -NoNewWindow -ErrorAction Stop
+        $exitCode = [int]$process.ExitCode
     }
     catch {
         Write-Error -ErrorAction Continue 'PowerShell test process could not be started.'
