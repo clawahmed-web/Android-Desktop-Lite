@@ -1,0 +1,34 @@
+name: Runtime manifest validation
+
+on:
+  push:
+    branches:
+      - 'work/run29-manifest-component-limit-20261231'
+    paths:
+      - 'src/RuntimeManifest/**'
+      - 'docs/schemas/runtime-manifest.schema.json'
+      - 'examples/runtime-manifest.example.json'
+      - 'tests/RuntimeManifest.Tests.ps1'
+      - '.github/workflows/runtime-manifest-validation.yml'
+  pull_request:
+    paths:
+      - 'src/RuntimeManifest/**'
+      - 'docs/schemas/runtime-manifest.schema.json'
+      - 'examples/runtime-manifest.example.json'
+      - 'tests/RuntimeManifest.Tests.ps1'
+      - '.github/workflows/runtime-manifest-validation.yml'
+
+jobs:
+  runtime-manifest:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [powershell, pwsh]
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run runtime manifest contract tests
+        run: ./tests/RuntimeManifest.Tests.ps1
