@@ -59,6 +59,19 @@ $badCandidates = Get-AndroidDesktopLiteRuntimeCandidates -Adapter $badCandidateA
 if ($badCandidates.success -or $badCandidates.code -ne 'INVALID_ADAPTER_RESPONSE') {
     throw 'Malformed candidate records must be rejected.'
 }
+
+foreach ($field in @('id', 'name', 'kind')) {
+    $arrayEnumeration = {
+        $record = @{ id = 'array-guest'; name = 'Array guest'; kind = 'guest' }
+        $record[$field] = @($record[$field])
+        return $record
+    }.GetNewClosure()
+    $arrayAdapter = New-AndroidDesktopLiteRuntimeAdapter -AdapterId 'fake-array-field' -Mode Simulation -Enumerate $arrayEnumeration -GetCapabilities $getCapabilities -Start $start -Stop $stop
+    $arrayResult = Get-AndroidDesktopLiteRuntimeCandidates -Adapter $arrayAdapter
+    if ($arrayResult.success -or $arrayResult.code -ne 'INVALID_ADAPTER_RESPONSE') {
+        throw "Array-valued candidate field '$field' was accepted as a scalar."
+    }
+}
 $capabilities = Get-AndroidDesktopLiteRuntimeCapabilities -Adapter $adapter -CandidateId 'fake-android-guest'
 if (-not $capabilities.success -or $capabilities.capabilities.guestBoot -ne 'unknown' -or -not $capabilities.isSimulation) {
     throw 'Capability reporting failed or did not identify simulated results.'
