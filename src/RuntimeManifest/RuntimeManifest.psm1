@@ -68,6 +68,7 @@ function Test-AndroidDesktopLiteRuntimeManifest {
         $components = $componentValue
     }
     if ($components.Count -eq 0) { $errors.Add('components must contain at least one component.') }
+    if ($components.Count -gt 128) { $errors.Add('components must not exceed 128 entries.') }
 
     $componentIds = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
     $componentRecords = [System.Collections.Generic.List[object]]::new()
