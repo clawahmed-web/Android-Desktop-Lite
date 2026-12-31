@@ -60,6 +60,8 @@ $bad = Copy-Manifest $example; $bad.components[0].licenseUrl = 'file:///license.
 $bad = Copy-Manifest $example; $bad.components[0].sourceUrl = 'https://user:secret@example.invalid/source'; Assert-InvalidManifest $bad 'source URL userinfo'
 $bad = Copy-Manifest $example; $bad.components[0].downloadUrl = 'https://example.invalid/download#fragment'; Assert-InvalidManifest $bad 'download URL fragment'
 $bad = Copy-Manifest $example; $bad.components[0].licenseUrl = 'https://user:secret@example.invalid/license'; Assert-InvalidManifest $bad 'license URL userinfo'
+$bad = Copy-Manifest $example; $bad.components[0].sourceUrl = ' https://example.invalid/source'; Assert-InvalidManifest $bad 'leading whitespace in URL'
+$bad = Copy-Manifest $example; $bad.components[0].downloadUrl = 'https://example.invalid/down load'; Assert-InvalidManifest $bad 'embedded whitespace in URL'
 $bad = Copy-Manifest $example; $bad.components[0].architecture = 'mips'; Assert-InvalidManifest $bad 'unsupported architecture'
 $bad = Copy-Manifest $example; $bad.components[1].id = $bad.components[0].id; Assert-InvalidManifest $bad 'duplicate component ID'
 $bad = Copy-Manifest $example; $bad.components[0].requiresComponentIds = @('missing-backend'); Assert-InvalidManifest $bad 'unresolved dependency'
