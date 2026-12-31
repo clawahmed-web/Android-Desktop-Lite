@@ -14,7 +14,7 @@ if (-not $moduleSource.TrimEnd().EndsWith(')')) {
 
 $matrixPath = Join-Path $PSScriptRoot 'Invoke-RuntimeAdapterMatrix.ps1'
 $matrixSource = [System.IO.File]::ReadAllText([System.IO.Path]::GetFullPath($matrixPath))
-foreach ($requiredMatrixText in @('exactly two distinct', 'IsNullOrWhiteSpace', 'Select-Object -Unique', 'Start-Process', '.ExitCode')) {
+foreach ($requiredMatrixText in @('exactly two distinct', 'IsNullOrWhiteSpace', 'Select-Object -Unique', 'Start-Process', 'ArgumentList', '-Wait', '-PassThru', '.ExitCode')) {
     if (-not $matrixSource.Contains($requiredMatrixText)) {
         throw "Runtime adapter matrix guard is missing: $requiredMatrixText"
     }
