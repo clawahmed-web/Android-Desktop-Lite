@@ -59,6 +59,22 @@ $badCandidates = Get-AndroidDesktopLiteRuntimeCandidates -Adapter $badCandidateA
 if ($badCandidates.success -or $badCandidates.code -ne 'INVALID_ADAPTER_RESPONSE') {
     throw 'Malformed candidate records must be rejected.'
 }
+
+$nonScalarEnumerations = @(
+    { @{ id = @('array-id'); name = 'Array ID'; kind = 'guest' } },
+    { @{ id = 'object-name'; name = @{ label = 'Object name' }; kind = 'guest' } },
+    { @{ id = 'array-kind'; name = 'Array kind'; kind = @('guest') } },
+    { @{ id = 17; name = 'Numeric ID'; kind = 'guest' } },
+    { @{ id = 'boolean-name'; name = $true; kind = 'guest' } },
+    { @{ id = 'null-kind'; name = 'Null kind'; kind = $null } }
+)
+foreach ($nonScalarEnumeration in $nonScalarEnumerations) {
+    $nonScalarAdapter = New-AndroidDesktopLiteRuntimeAdapter -AdapterId 'fake-non-scalar' -Mode Simulation -Enumerate $nonScalarEnumeration -GetCapabilities $getCapabilities -Start $start -Stop $stop
+    $nonScalarCandidates = Get-AndroidDesktopLiteRuntimeCandidates -Adapter $nonScalarAdapter
+    if ($nonScalarCandidates.success -or $nonScalarCandidates.code -ne 'INVALID_ADAPTER_RESPONSE') {
+        throw 'Non-string candidate id, name, and kind values must be rejected before coercion.'
+    }
+}
 $capabilities = Get-AndroidDesktopLiteRuntimeCapabilities -Adapter $adapter -CandidateId 'fake-android-guest'
 if (-not $capabilities.success -or $capabilities.capabilities.guestBoot -ne 'unknown' -or -not $capabilities.isSimulation) {
     throw 'Capability reporting failed or did not identify simulated results.'
