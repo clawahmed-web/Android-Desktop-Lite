@@ -9,3 +9,5 @@ Workflow commit: `8e66993f7504fa03a1a0e5d8d4945f3f4662c5f2`
 Exact-head CI pending. Simulated adapter only; no production Android guest/runtime was installed or launched.
 
 Resume: inspect both PowerShell matrix jobs and the 256/257 boundary step. Keep guest/provider licensing and host-readiness gates closed.
+
+Verification update: PR workflow [53074072512](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53074072512) passed the Windows PowerShell 5.1/PowerShell 7 matrix and the exact 256/257 boundary step. Simulation-only; no production Android guest/runtime is claimed.
