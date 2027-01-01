@@ -221,3 +221,11 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Added deterministic tests for primary-error precedence, cleanup continuation, and cleanup-only failure reporting.
 - Exact-head Windows PowerShell 5.1 / PowerShell 7 CI passed in run 53167475898.
 - Synthetic local files only. Patch 018 remains NOT RUN.
+
+
+## Patch 050 — report write failure preservation (candidate; exact-head CI pending)
+- Added a deterministic regression in `tests/AtomicReportPublisher.Tests.ps1` that writes a partial temporary report then injects an IOException.
+- Confirms the original write exception is preserved, the existing destination content is unchanged, and temporary/backup artifacts are cleaned.
+- Branch: `work/patch-050-write-failure-preservation-v2-20270101`, stacked on Patch 049 PR #35.
+- Exact-head Windows PowerShell 5.1 / PowerShell 7 CI pending.
+- Synthetic local files only. No Android guest/runtime selected, installed or launched; Patch 018 remains NOT RUN.

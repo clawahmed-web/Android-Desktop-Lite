@@ -153,3 +153,9 @@
 - Added tests for JSON shape, field mapping, and unavailable values.
 - Added project requirements, architecture, runtime evaluation, handover docs, and a numbered 200-patch plan.
 - Commit 144dc0255d5473fb773f405822254849e2aeaece is verified on main.
+
+
+## Patch 050 — report write failure preservation
+- Added a deterministic partial-write IOException regression.
+- Verifies the primary write error remains visible, the existing report destination remains unchanged, and temporary/backup artifacts are cleaned.
+- Exact-head Windows PowerShell 5.1 / PowerShell 7 CI pending; synthetic filesystem only.
