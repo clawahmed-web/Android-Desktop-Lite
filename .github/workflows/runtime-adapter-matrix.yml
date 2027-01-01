@@ -6,6 +6,7 @@ on:
       - 'src/RuntimeAdapter/**'
       - 'tests/RuntimeAdapter.Tests.ps1'
       - 'tests/RuntimeAdapter.Boundary.Tests.ps1'
+      - 'tests/RuntimeAdapter.Observation.Tests.ps1'
       - 'tests/Invoke-RuntimeAdapterMatrix.ps1'
       - '.github/workflows/runtime-adapter-matrix.yml'
   push:
@@ -13,6 +14,7 @@ on:
       - 'src/RuntimeAdapter/**'
       - 'tests/RuntimeAdapter.Tests.ps1'
       - 'tests/RuntimeAdapter.Boundary.Tests.ps1'
+      - 'tests/RuntimeAdapter.Observation.Tests.ps1'
       - 'tests/Invoke-RuntimeAdapterMatrix.ps1'
       - '.github/workflows/runtime-adapter-matrix.yml'
   workflow_dispatch:
@@ -30,6 +32,3 @@ jobs:
       - name: Run Windows PowerShell 5.1 and PowerShell 7 matrix
         shell: pwsh
         run: ./tests/Invoke-RuntimeAdapterMatrix.ps1
-      - name: Verify 256/257 candidate boundary
-        shell: pwsh
-        run: ./tests/RuntimeAdapter.Boundary.Tests.ps1
