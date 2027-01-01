@@ -55,6 +55,25 @@ try {
     if (@(Get-ChildItem -LiteralPath $tempRoot -Filter '*.tmp' -File).Count -ne 0 -or @(Get-ChildItem -LiteralPath $tempRoot -Filter '*.bak' -File).Count -ne 0) {
         throw 'Temporary and backup files must be cleaned after a failed replacement.'
     }
+
+    $directoryTarget = Join-Path $tempRoot 'existing-directory'
+    [System.IO.Directory]::CreateDirectory($directoryTarget) | Out-Null
+    $directoryReplacementFailed = $false
+    try {
+        & $probePath -OutputPath $directoryTarget | Out-Null
+    }
+    catch {
+        $directoryReplacementFailed = $true
+    }
+    if (-not $directoryReplacementFailed) {
+        throw 'A directory destination must reject report-file replacement.'
+    }
+    if (-not [System.IO.Directory]::Exists($directoryTarget)) {
+        throw 'A failed directory-target write must preserve the existing directory.'
+    }
+    if (@(Get-ChildItem -LiteralPath $tempRoot -Filter '*.tmp' -File).Count -ne 0 -or @(Get-ChildItem -LiteralPath $tempRoot -Filter '*.bak' -File).Count -ne 0) {
+        throw 'Temporary and backup files must be cleaned after a directory-target failure.'
+    }
 }
 finally {
     if ([System.IO.Directory]::Exists($tempRoot)) {
