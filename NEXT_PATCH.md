@@ -91,3 +91,9 @@ Resume: inspect both Windows PowerShell interpreter jobs and the observation ste
 
 ## Patch 034 — next safe continuation
 Resume from Patch 033 branch `work/patch-033-observation-candidate-identity-20270101` and its exact test evidence. Add the next narrowly scoped runtime-adapter regression only if it closes a distinct contract gap. Keep the production guest/provider selection blocked until provenance, license, redistribution and intended Windows host evidence are complete. Patch 018 live guest acceptance remains NOT RUN; do not download/install a runtime or change host settings.
+
+
+## Patch 039 — atomic host capability report output
+Branch: `work/patch-039-atomic-host-report-write-20270101`.
+The host probe's `-OutputPath` now writes a sibling temporary file and atomically moves/replaces the destination, cleaning temporary files in `finally`. `tests/HostProbe.Output.Tests.ps1` covers new-file creation, replacement, JSON validity and cleanup. The PowerShell matrix now runs HostProbe.Tests.ps1 and HostProbe.Output.Tests.ps1 under both Windows PowerShell 5.1 and PowerShell 7. Exact-head CI pending.
+Resume: inspect both interpreter runs and repair any File.Replace compatibility issue before continuing. Do not select or install a guest; Patch 021 remains blocked and Patch 018 NOT RUN until runtime license, host readiness and user approval are documented.
