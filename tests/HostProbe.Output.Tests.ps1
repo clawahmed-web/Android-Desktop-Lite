@@ -40,6 +40,20 @@ try {
         throw 'Temporary and backup files must be cleaned after nested report creation.'
     }
 
+    $unicodeDirectory = Join-Path $tempRoot 'reports-café'
+    $unicodeTarget = Join-Path $unicodeDirectory 'résumé-report.json'
+    & $probePath -OutputPath $unicodeTarget | Out-Null
+    if (-not [System.IO.File]::Exists($unicodeTarget)) {
+        throw 'A report path containing Unicode directory and file names must be created.'
+    }
+    $unicodeReport = Get-Content -LiteralPath $unicodeTarget -Raw | ConvertFrom-Json
+    if ($unicodeReport.schemaVersion -ne 1 -or $null -eq $unicodeReport.host -or $null -eq $unicodeReport.limitations) {
+        throw 'A Unicode report path must contain complete versioned JSON.'
+    }
+    if (@(Get-ChildItem -LiteralPath $unicodeDirectory -Filter '*.tmp' -File -Force).Count -ne 0 -or @(Get-ChildItem -LiteralPath $unicodeDirectory -Filter '*.bak' -File -Force).Count -ne 0) {
+        throw 'Unicode report output must clean temporary and backup files.'
+    }
+
     $lockedTarget = Join-Path $tempRoot 'locked-report.json'
     [System.IO.File]::WriteAllText($lockedTarget, 'preserve-this-report', [System.Text.UTF8Encoding]::new($false))
     $lockStream = [System.IO.File]::Open(
