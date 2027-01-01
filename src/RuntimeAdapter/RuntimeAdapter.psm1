@@ -97,7 +97,7 @@ function Get-AndroidDesktopLiteRuntimeCandidates {
     $isSimulation = ([string](Get-AndroidDesktopLiteRuntimeProperty $Adapter 'mode') -eq 'Simulation')
     try {
         $enumerate = Get-AndroidDesktopLiteRuntimeProperty $Adapter 'enumerate'
-        $rawCandidates = @(& $enumerate)
+        $rawCandidates = @(& $enumerate | Select-Object -First 257)
     }
     catch {
         return New-AndroidDesktopLiteRuntimeResult -Operation 'enumerate' -AdapterId $adapterId -IsSimulation $isSimulation -Code 'ADAPTER_FAILURE'
