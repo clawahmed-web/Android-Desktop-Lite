@@ -73,3 +73,14 @@ $malformedStateObserve = {
 $malformedStateAdapter = New-AndroidDesktopLiteRuntimeAdapter -AdapterId 'runtime-malformed-observation-state' -Mode Runtime -Enumerate $enumerate -GetCapabilities $getCapabilities -Start $start -Stop $stop -ObserveGuestState $malformedStateObserve -StartTimeoutMilliseconds 5000
 $malformedState = Start-AndroidDesktopLiteRuntime -Adapter $malformedStateAdapter -CandidateId 'approved-test-guest'
 if ($malformedState.success -or $malformedState.code -ne 'INVALID_ADAPTER_RESPONSE') { throw 'A collection-valued observation state must be rejected even when it contains a valid state token.' }
+
+
+$collectionCodeStart = { param($candidate, $timeout) @{ success = $true; code = @('OK'); state = 'running'; instanceId = $instanceId } }.GetNewClosure()
+$collectionCodeAdapter = New-AndroidDesktopLiteRuntimeAdapter -AdapterId 'runtime-collection-code' -Mode Runtime -Enumerate $enumerate -GetCapabilities $getCapabilities -Start $collectionCodeStart -Stop $stop -ObserveGuestState $observe -StartTimeoutMilliseconds 5000
+$collectionCode = Start-AndroidDesktopLiteRuntime -Adapter $collectionCodeAdapter -CandidateId 'approved-test-guest'
+if ($collectionCode.success -or $collectionCode.code -ne 'INVALID_ADAPTER_RESPONSE') { throw 'A collection-valued transition code must be rejected before guest observation.' }
+
+$collectionStateStart = { param($candidate, $timeout) @{ success = $true; code = 'OK'; state = @('running'); instanceId = $instanceId } }.GetNewClosure()
+$collectionStateAdapter = New-AndroidDesktopLiteRuntimeAdapter -AdapterId 'runtime-collection-transition-state' -Mode Runtime -Enumerate $enumerate -GetCapabilities $getCapabilities -Start $collectionStateStart -Stop $stop -ObserveGuestState $observe -StartTimeoutMilliseconds 5000
+$collectionState = Start-AndroidDesktopLiteRuntime -Adapter $collectionStateAdapter -CandidateId 'approved-test-guest'
+if ($collectionState.success -or $collectionState.code -ne 'INVALID_ADAPTER_RESPONSE') { throw 'A collection-valued transition state must be rejected before guest observation.' }
