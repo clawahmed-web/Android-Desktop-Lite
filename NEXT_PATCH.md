@@ -101,3 +101,8 @@ Resume: inspect both interpreter runs and repair any File.Replace compatibility 
 
 ## Patch 039 correction checkpoint
 The initial matrix `53137426462` failed because `System.IO.File.Replace` rejected a null backup path in both PowerShell 5.1 and 7. The implementation now supplies a unique backup path and removes it with the temporary file in `finally`; the regression checks cleanup of both. Source correction: `df630b4642720ac45c8470df79fb8950285187ca`; test correction: `b4b0bcc6d86c8d6918a9539e322bc6b779d92a27`. Recheck the next exact-head matrix before acceptance.
+
+
+## Patch 040 — current continuation
+Branch: `work/patch-040-atomic-report-failure-cleanup-20270101`; PR #25 is open and unmerged.
+The output regression now locks an existing report with `FileShare.None`, verifies that replacement fails closed, checks the previous report remains byte-for-byte unchanged, and checks temporary/backup cleanup. Exact Windows PowerShell 5.1 and PowerShell 7 matrix is pending. Do not treat this synthetic file-system test as Android guest acceptance; Patch 018 remains NOT RUN.
