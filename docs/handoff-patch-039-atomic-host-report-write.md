@@ -22,3 +22,6 @@ Verification: first Windows matrix run `53137426462` failed in HostProbe.Output.
 Resume: inspect exact-head matrix jobs. If `File.Replace` behaves differently on the runner, fix only the atomic output path and rerun both interpreters. Keep Patch 021 provider selection blocked pending license/provenance and intended-host evidence.
 
 Correction commits: source df630b4642720ac45c8470df79fb8950285187ca; output test b4b0bcc6d86c8d6918a9539e322bc6b779d92a27. Progress update: 62243ab419184c59b3882c386f2fc9af3b20ec8c. Next-patch update: e1cd82e73663e853267863373d60e16456449779.
+
+
+Corrected CI evidence: run `53137531217` passed on code/test head `b4b0bcc6d86c8d6918a9539e322bc6b779d92a27` with PR merge ref `44f20a125f57bb6cfdb2da9edcb009256bd27d42`. Windows PowerShell 5.1 and PowerShell 7 each passed all five test scripts; ten matrix entries exited 0. The earlier run `53137426462` failed on null File.Replace backup path and was corrected. A follow-up run on documentation-only final HEAD `e077fd0b5b00a05fb126347024e084a0fa105e25` was still running at the time of this update. Progress commit: e404e075f32d19391493dc05dd66d837dc96bdaa.
