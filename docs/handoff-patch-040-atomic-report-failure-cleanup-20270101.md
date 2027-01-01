@@ -20,3 +20,8 @@ No production Android runtime/provider selection, installation, or launch is per
 
 ## Resume
 Inspect the exact-head GitHub Actions matrix and both interpreter jobs. If the lock behavior differs across PowerShell/.NET versions, adjust the test setup without weakening the preservation/cleanup assertions. Keep Patch 018 NOT RUN until an approved guest and intended Windows host are supplied and the user separately approves any terms or installation.
+
+## Exact-head CI result
+- GitHub Actions run [53139572493](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53139572493) passed on final docs-updated branch HEAD `5a7b29b8fc0cd76915af51eb2bddfe24be3171bc`.
+- The Windows PowerShell 5.1 / PowerShell 7 matrix job completed successfully.
+- This is synthetic host-file regression coverage only. No Android guest was selected, installed or launched; Patch 018 remains NOT RUN.
