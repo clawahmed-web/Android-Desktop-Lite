@@ -87,3 +87,7 @@ Patch 031 adds only the candidate enumeration boundary regression and CI step. C
 Branch: work/patch-032-runtime-observation-contract-20270101.
 Added tests/RuntimeAdapter.Observation.Tests.ps1 and the two-version matrix runner now executes all three adapter suites under both Windows PowerShell 5.1 and PowerShell 7, including matching ready/exited observations and mismatched instance rejection. The callbacks are synthetic; no Android guest was launched. Exact-head CI pending.
 Resume: inspect both Windows PowerShell interpreter jobs and the observation step. Do not select or install a guest until provenance, license, redistribution and host prerequisites are approved. Patch 018 remains NOT RUN.
+
+
+## Patch 034 — next safe continuation
+Resume from Patch 033 branch `work/patch-033-observation-candidate-identity-20270101` and its exact test evidence. Add the next narrowly scoped runtime-adapter regression only if it closes a distinct contract gap. Keep the production guest/provider selection blocked until provenance, license, redistribution and intended Windows host evidence are complete. Patch 018 live guest acceptance remains NOT RUN; do not download/install a runtime or change host settings.
