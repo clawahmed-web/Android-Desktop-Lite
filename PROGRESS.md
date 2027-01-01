@@ -102,3 +102,29 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Handoff: `docs/handoff-patch-038-observation-state-type.md`.
 - Exact-head Windows PowerShell 5.1 / PowerShell 7 CI is required; no local PowerShell execution or real Android guest launch is claimed.
 - Patch 018 remains NOT RUN; runtime/provider approval and intended-host evidence remain outstanding.
+
+
+## Patch 039 — atomic host capability report output (2027-01-01)
+- `tools/Get-HostCapabilities.ps1 -OutputPath` now writes a UTF-8 temporary file beside the destination, then moves it into place or uses File.Replace for an existing report. A finally block removes any remaining temporary file; a failed replacement leaves the previous report intact.
+- Added `tests/HostProbe.Output.Tests.ps1` covering create, replace, JSON parseability and temporary-file cleanup.
+- Extended `tests/Invoke-RuntimeAdapterMatrix.ps1` to run HostProbe.Tests.ps1 and HostProbe.Output.Tests.ps1 under Windows PowerShell 5.1 and PowerShell 7; updated workflow path filters.
+- Exact-head Windows CI pending. No real guest was selected or launched; Patch 018 remains NOT RUN.
+
+
+## Patch 039 CI failure and correction — 2027-01-01
+- First Windows PowerShell 5.1/7 run `53137426462` failed only in HostProbe.Output.Tests.ps1: .NET File.Replace rejected a null backup path. Runtime Adapter and HostProbe.Tests.ps1 passed in both interpreters.
+- Corrected `Get-HostCapabilities.ps1` to pass a unique sibling backup path to File.Replace and remove both temporary and backup files in finally. Extended output regression to assert both are cleaned.
+- Correction commits: source `df630b4642720ac45c8470df79fb8950285187ca`; test `b4b0bcc6d86c8d6918a9539e322bc6b779d92a27`.
+- Re-run exact-head matrix required. No production guest or backend selected; Patch 018 remains NOT RUN.
+
+
+## Patch 039 corrected CI result — 2027-01-01
+- Corrected PowerShell matrix run `53137531217` completed successfully on code/test head `b4b0bcc6d86c8d6918a9539e322bc6b779d92a27` (PR merge ref `44f20a125f57bb6cfdb2da9edcb009256bd27d42`). Both Windows PowerShell 5.1 and PowerShell 7 passed all five suites: RuntimeAdapter, Boundary, Observation, HostProbe and HostProbe.Output. All ten interpreter/test entries exited 0.
+- The first failure `53137426462` was fixed by providing a non-empty unique backup path to File.Replace and cleaning it. A further run on documentation-only final branch HEAD `e077fd0b5b00a05fb126347024e084a0fa105e25` was still in progress at the time of this update.
+- No production Android guest was selected or launched; Patch 018 remains NOT RUN.
+
+
+## Final branch reconciliation — Patch 039
+- Documentation-only HEAD after CI reconciliation: `1aecef7b91a8c54c03ab700440e6f86ebc9333e0`.
+- Runtime/test implementation is unchanged from code/test SHA `b4b0bcc6d86c8d6918a9539e322bc6b779d92a27`; final-head workflow `53137558041` passed on the preceding code-plus-status HEAD `e077fd0b5b00a05fb126347024e084a0fa105e25` and PR merge ref `53c2afa4b83cf6f743ebf51aacd10bdf24735b68`.
+- No additional runtime test was needed for the documentation-only commit. Patch 018 remains NOT RUN.
