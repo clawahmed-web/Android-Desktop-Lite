@@ -26,3 +26,15 @@ Test partial report write failure and verify the previous destination remains un
 - Synthetic host filesystem tests only.
 - No production Android guest/provider selection, install or launch. Patch 018 remains NOT RUN until a specific guest and intended Windows host are explicitly approved.
 - Never accept guest terms, download/install guest artifacts, or alter Windows boot settings without explicit authorization.
+
+
+## Patch 050 — report write failure preservation
+- Added an injected partial-write IOException regression.
+- Verifies original error propagation, unchanged previously published destination, and cleanup of partial temporary and backup artifacts.
+- Exact-head Windows PowerShell 5.1 / PowerShell 7 CI pending.
+- See [patches/050.md](patches/050.md).
+
+## Next checkpoint — Patch 051
+Verify backup cleanup after successful replacement. A cleanup failure must be reported without reverting or corrupting the newly published report.
+
+Current branch: `work/patch-050-write-failure-preservation-v2-20270101`, stacked on Patch 049 PR #35. Keep both PRs open and unmerged pending owner review.
