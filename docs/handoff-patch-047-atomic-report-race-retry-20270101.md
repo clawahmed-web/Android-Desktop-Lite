@@ -14,8 +14,8 @@ The Patch 046 push run passed, but the pull-request merge-context run failed in 
 ## Verification
 - Atomic publication retry commit: `8257c641b84dc7ffb4c98f1e0ce9753a4ba604d6`.
 - Concurrency assertion commit: `34bfa05127d27c33aad855d78e3e23c59ecfe5bc`.
-- Previous Patch 046 push run `53150905534` passed before the retry/test changes.
-- Previous PR merge-context run `53150927234` failed: PowerShell 5.1 and 7 both exposed the concurrency-test defect. New exact-head CI is pending; no pass claimed.
+- Earlier Patch 046 merge-context run `53150927234` exposed the concurrency-test defect in both interpreters; the test was corrected to count explicit success markers, and the publisher gained bounded transient-race retries.
+- Final PR merge-context run [53151179435](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53151179435) passed on code/test head `d1520da368861c545d71720ae3267e3d51289c12`: Windows PowerShell 5.1 and PowerShell 7 passed all suites, including Unicode and both concurrent-write regressions.
 - Synthetic host filesystem only; no Android guest/provider selected, installed or launched. Patch 018 remains NOT RUN.
 
 ## Resume
