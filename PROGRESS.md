@@ -160,3 +160,12 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Test commit: `862972dc7d3e0898b75762afe5cfd35b533bb4df`.
 - Exact Windows PowerShell 5.1 / PowerShell 7 matrix passed on code/test SHA `862972dc7d3e0898b75762afe5cfd35b533bb4df` in run `53140531795`. Final docs-updated HEAD: `3a52d1247d54bffa85986b0b4556538c18dc10f4` (handoff-only commit).
 - Synthetic host filesystem coverage only. No Android guest/provider selected, installed or launched; Patch 018 remains NOT RUN.
+
+
+## Patch 043 — create missing nested report directories
+- Added a regression for writing a report beneath a two-level parent directory that does not yet exist.
+- Requires parent-directory creation, valid versioned JSON output, and cleanup of temporary/backup files.
+- Test commit: `15d366c1406c9c7494f00d4ae54f7061ccea3521`.
+- Exact Windows PowerShell 5.1 / PowerShell 7 matrix pending. No local PowerShell execution claimed.
+- Synthetic host filesystem only; no Android guest/provider selected, installed or launched. Patch 018 remains NOT RUN.
+- Handoff: `docs/handoff-patch-043-create-missing-output-directory-20270101.md`.
