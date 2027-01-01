@@ -74,6 +74,25 @@ try {
     if (@(Get-ChildItem -LiteralPath $tempRoot -Filter '*.tmp' -File).Count -ne 0 -or @(Get-ChildItem -LiteralPath $tempRoot -Filter '*.bak' -File).Count -ne 0) {
         throw 'Temporary and backup files must be cleaned after a directory-target failure.'
     }
+    $parentFile = Join-Path $tempRoot 'parent-is-a-file'
+    [System.IO.File]::WriteAllText($parentFile, 'preserve-parent-file', [System.Text.UTF8Encoding]::new($false))
+    $childTarget = Join-Path $parentFile 'child-report.json'
+    $parentCollisionFailed = $false
+    try {
+        & $probePath -OutputPath $childTarget | Out-Null
+    }
+    catch {
+        $parentCollisionFailed = $true
+    }
+    if (-not $parentCollisionFailed) {
+        throw 'A report path beneath an existing file must fail instead of reporting success.'
+    }
+    if ([System.IO.File]::ReadAllText($parentFile) -ne 'preserve-parent-file') {
+        throw 'A parent-path collision must preserve the existing file contents.'
+    }
+    if (@(Get-ChildItem -LiteralPath $tempRoot -Filter '*.tmp' -File).Count -ne 0 -or @(Get-ChildItem -LiteralPath $tempRoot -Filter '*.bak' -File).Count -ne 0) {
+        throw 'Temporary and backup files must be cleaned after a parent-path collision.'
+    }
 }
 finally {
     if ([System.IO.Directory]::Exists($tempRoot)) {
