@@ -102,3 +102,10 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Handoff: `docs/handoff-patch-038-observation-state-type.md`.
 - Exact-head Windows PowerShell 5.1 / PowerShell 7 CI is required; no local PowerShell execution or real Android guest launch is claimed.
 - Patch 018 remains NOT RUN; runtime/provider approval and intended-host evidence remain outstanding.
+
+
+## Patch 039 — atomic host capability report output (2027-01-01)
+- `tools/Get-HostCapabilities.ps1 -OutputPath` now writes a UTF-8 temporary file beside the destination, then moves it into place or uses File.Replace for an existing report. A finally block removes any remaining temporary file; a failed replacement leaves the previous report intact.
+- Added `tests/HostProbe.Output.Tests.ps1` covering create, replace, JSON parseability and temporary-file cleanup.
+- Extended `tests/Invoke-RuntimeAdapterMatrix.ps1` to run HostProbe.Tests.ps1 and HostProbe.Output.Tests.ps1 under Windows PowerShell 5.1 and PowerShell 7; updated workflow path filters.
+- Exact-head Windows CI pending. No real guest was selected or launched; Patch 018 remains NOT RUN.
