@@ -103,6 +103,10 @@ function Get-AndroidDesktopLiteRuntimeCandidates {
         return New-AndroidDesktopLiteRuntimeResult -Operation 'enumerate' -AdapterId $adapterId -IsSimulation $isSimulation -Code 'ADAPTER_FAILURE'
     }
 
+    if ($rawCandidates.Count -gt 256) {
+        return New-AndroidDesktopLiteRuntimeResult -Operation 'enumerate' -AdapterId $adapterId -IsSimulation $isSimulation -Code 'INVALID_ADAPTER_RESPONSE'
+    }
+
     $candidates = [System.Collections.Generic.List[object]]::new()
     $seenIds = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
     foreach ($raw in $rawCandidates) {
