@@ -176,3 +176,4 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Requires bounded completion, at least one successful writer, a complete final versioned JSON report, and no temporary/backup files.
 - Test commit: `00012ff8269df06c57ec8722c3b0c67a710720f1`; handoff: `docs/handoff-patch-044-concurrent-host-report-write-20270101.md`.
 - Exact-head Windows PowerShell 5.1 / PowerShell 7 CI pending. Synthetic host filesystem only; no guest selected or launched. Patch 018 remains NOT RUN.
+- Verification result: PR run [53146266138](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53146266138) passed on merge commit `395c06a78013d9a3d66ca1bda388023d0daaf238`, including PR head `85c2fdd3d58fd2b3179807843df238ed4cfd2a5e). Windows PowerShell 5.1 and PowerShell 7 both passed the full suite; the new concurrent write regression printed PASS under both interpreters.
