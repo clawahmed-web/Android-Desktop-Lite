@@ -73,3 +73,10 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 
 
 - Patch 035 exact-head CI result: matrix run [53099354277](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53099354277) passed on `ae560a09bd129c34d7ce1369fc9e3137c7766375`; evidence gate run [53099354280](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53099354280) passed in PowerShell 5.1 and PowerShell 7. The stop-identity regression now reaches the Stop phase and rejects the mismatched candidate. No real Android guest was launched; Patch 018 remains NOT RUN.
+
+
+## Patch 035 exact-head CI reconciliation — 2027-01-01
+- Runtime Adapter PowerShell matrix passed on `3b2e6c92a3da2905ea747a8044deadc1671e51c7`: run `53105507416`.
+- Runtime Evidence Gate passed on the same exact SHA: run `53105507414`.
+- Added `docs/handoff-patch-035-exact-head-ci-20270101.md`; handoff commit `6394cb80426fc75c09660b396108a1cfa08835d3`.
+- Synthetic contract tests only. Patch 018 remains NOT RUN; no production guest selected, installed or launched.
