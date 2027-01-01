@@ -38,3 +38,11 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Changed adapter candidate collection to consume at most 257 pipeline outputs (`Select-Object -First 257`) before applying the existing 256-item rejection. This prevents eagerly materializing an arbitrarily large PowerShell output stream before the cap check.
 - Existing 257-candidate regression remains the boundary check; exact-head CI is pending. No real Android runtime was launched.
 - Resume: inspect Windows PowerShell 5.1 and PowerShell 7 exact-head CI, then continue Patch 021 provider selection only after the approved guest/backend gate is resolved.
+
+
+## Patch 031 — candidate limit boundary regression (2027-01-01)
+- Added a dedicated PowerShell test for accepting exactly 256 candidates and rejecting 257 with `INVALID_ADAPTER_RESPONSE`.
+- Extended the Windows PowerShell 5.1 / PowerShell 7 workflow to execute the boundary regression after the existing adapter matrix.
+- Exact-head CI is pending. Tests use a simulated adapter; no production Android guest/runtime is claimed.
+- Resume: inspect both interpreter results and the boundary step logs. Keep guest/provider approval and Patch 018 acceptance gates closed.
+- Exact-head PR workflow [run 53074072512](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53074072512) completed successfully: Windows PowerShell 5.1/PowerShell 7 matrix and 256/257 boundary regression both passed. Simulation-only; no production guest launched.

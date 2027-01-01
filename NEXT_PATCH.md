@@ -77,3 +77,7 @@ PR [#13](https://github.com/clawahmed-web/Android-Desktop-Lite/pull/13) is unmer
 
 ## Patch 030 — streaming enumeration bound
 The runtime adapter now reads at most 257 emitted candidates before rejecting over-limit enumeration. This bounds materialization even when an adapter emits a much larger pipeline. Existing 257-candidate regression covers rejection at the first over-limit item. Exact-head CI pending. No production guest selected or launched; Patch 018 remains NOT RUN.
+
+
+## Continuation after Patch 031
+Patch 031 adds only the candidate enumeration boundary regression and CI step. Continue the underlying Patch 021 provider selection only after the existing guest/backend licensing, Windows host virtualization and compatibility evidence gates are satisfied. Keep Patch 018 live guest acceptance NOT RUN until an approved guest and host are available. Do not treat simulated adapter CI as Android runtime proof.
