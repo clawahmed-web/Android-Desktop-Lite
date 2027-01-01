@@ -25,6 +25,36 @@ try {
     if (@(Get-ChildItem -LiteralPath $tempRoot -Filter '*.tmp' -File).Count -ne 0 -or @(Get-ChildItem -LiteralPath $tempRoot -Filter '*.bak' -File).Count -ne 0) {
         throw 'Temporary and backup report files must be cleaned after a new report is created.'
     }
+
+    $lockedTarget = Join-Path $tempRoot 'locked-report.json'
+    [System.IO.File]::WriteAllText($lockedTarget, 'preserve-this-report', [System.Text.UTF8Encoding]::new($false))
+    $lockStream = [System.IO.File]::Open(
+        $lockedTarget,
+        [System.IO.FileMode]::Open,
+        [System.IO.FileAccess]::ReadWrite,
+        [System.IO.FileShare]::None
+    )
+    $replacementFailed = $false
+    try {
+        try {
+            & $probePath -OutputPath $lockedTarget | Out-Null
+        }
+        catch {
+            $replacementFailed = $true
+        }
+    }
+    finally {
+        $lockStream.Dispose()
+    }
+    if (-not $replacementFailed) {
+        throw 'A locked destination must reject replacement instead of reporting success.'
+    }
+    if ([System.IO.File]::ReadAllText($lockedTarget) -ne 'preserve-this-report') {
+        throw 'A failed replacement must preserve the previous report contents.'
+    }
+    if (@(Get-ChildItem -LiteralPath $tempRoot -Filter '*.tmp' -File).Count -ne 0 -or @(Get-ChildItem -LiteralPath $tempRoot -Filter '*.bak' -File).Count -ne 0) {
+        throw 'Temporary and backup files must be cleaned after a failed replacement.'
+    }
 }
 finally {
     if ([System.IO.Directory]::Exists($tempRoot)) {
@@ -32,4 +62,4 @@ finally {
     }
 }
 
-Write-Output 'PASS: host capability report writes are atomic and leave no temporary files.'
+Write-Output 'PASS: host capability report writes are atomic, preserve locked destinations, and clean temporary files.'

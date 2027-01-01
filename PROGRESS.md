@@ -128,3 +128,14 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Documentation-only HEAD after CI reconciliation: `1aecef7b91a8c54c03ab700440e6f86ebc9333e0`.
 - Runtime/test implementation is unchanged from code/test SHA `b4b0bcc6d86c8d6918a9539e322bc6b779d92a27`; final-head workflow `53137558041` passed on the preceding code-plus-status HEAD `e077fd0b5b00a05fb126347024e084a0fa105e25` and PR merge ref `53c2afa4b83cf6f743ebf51aacd10bdf24735b68`.
 - No additional runtime test was needed for the documentation-only commit. Patch 018 remains NOT RUN.
+
+
+## Patch 040 — failed atomic report replacement regression (2027-01-01)
+- Extended `tests/HostProbe.Output.Tests.ps1` to hold an existing destination with `FileShare.None`, invoke the report writer, and require replacement to fail without altering the prior report contents.
+- The regression also requires temporary and backup sibling files to be cleaned after the failed replacement.
+- Test commit: `3db0a95a0a033a4547f314b6e7511defc015bb70`.
+- Exact Windows PowerShell 5.1 / PowerShell 7 matrix verification is pending; no PowerShell interpreter is available in this Linux harness.
+- This is a synthetic file-system regression only. No production Android guest/provider was selected, installed or launched; Patch 018 remains NOT RUN.
+
+- Exact branch-head Windows CI run [53139572493](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53139572493) passed on final docs-updated HEAD `5a7b29b8fc0cd76915af51eb2bddfe24be3171bc`; the PowerShell 5.1 / PowerShell 7 matrix job completed successfully.
+- This verifies the synthetic PowerShell regression matrix only. Patch 018 remains NOT RUN.
