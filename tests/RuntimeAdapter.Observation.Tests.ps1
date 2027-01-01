@@ -52,4 +52,15 @@ if (-not $wrongInstanceStopStart.success) { throw 'The stop instance regression 
 $wrongInstanceStop = Stop-AndroidDesktopLiteRuntime -Adapter $wrongInstanceStopAdapter -CandidateId 'approved-test-guest'
 if ($wrongInstanceStop.success -or $wrongInstanceStop.code -ne 'INVALID_ADAPTER_RESPONSE') { throw 'A stop observation for a different guest instance must be rejected.' }
 
+
+$malformedCandidateObserve = { param($candidate, $operation, $observedInstanceId, $remainingMilliseconds) @{ candidateId = @($candidate.id); instanceId = $observedInstanceId; state = 'ready' } }
+$malformedCandidateAdapter = New-AndroidDesktopLiteRuntimeAdapter -AdapterId 'runtime-malformed-observation-candidate' -Mode Runtime -Enumerate $enumerate -GetCapabilities $getCapabilities -Start $start -Stop $stop -ObserveGuestState $malformedCandidateObserve -StartTimeoutMilliseconds 5000
+$malformedCandidate = Start-AndroidDesktopLiteRuntime -Adapter $malformedCandidateAdapter -CandidateId 'approved-test-guest'
+if ($malformedCandidate.success -or $malformedCandidate.code -ne 'INVALID_ADAPTER_RESPONSE') { throw 'An observation with a non-scalar candidate identity must be rejected.' }
+
+$emptyInstanceObserve = { param($candidate, $operation, $observedInstanceId, $remainingMilliseconds) @{ candidateId = $candidate.id; instanceId = [guid]::Empty; state = 'ready' } }
+$emptyInstanceAdapter = New-AndroidDesktopLiteRuntimeAdapter -AdapterId 'runtime-empty-observation-instance' -Mode Runtime -Enumerate $enumerate -GetCapabilities $getCapabilities -Start $start -Stop $stop -ObserveGuestState $emptyInstanceObserve -StartTimeoutMilliseconds 5000
+$emptyInstance = Start-AndroidDesktopLiteRuntime -Adapter $emptyInstanceAdapter -CandidateId 'approved-test-guest'
+if ($emptyInstance.success -or $emptyInstance.code -ne 'INVALID_ADAPTER_RESPONSE') { throw 'An empty guest instance identity must be rejected.' }
+
 Write-Output 'PASS: runtime-mode start/stop requires matching candidate and guest-instance observations.'
