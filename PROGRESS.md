@@ -62,3 +62,11 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Exact branch HEAD before documentation: `3ec7b0f6d6cad3c89cf56f94a61ae9bc6b6269ed`.
 - Exact-head GitHub Actions run [53087080659](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53087080659) succeeded. The Windows PowerShell 5.1 / PowerShell 7 matrix step passed.
 - Synthetic contract tests only. No Android guest/runtime was selected, installed or launched; Patch 018 remains NOT RUN.
+
+
+## Patch 035 — repair stop identity regression (2027-01-01)
+- Fixed the synthetic wrong-candidate stop observation so the start operation first returns a matching `ready` observation, allowing the test to reach Stop; only the stop operation returns the deliberately mismatched candidate identity.
+- This corrects the test fixture, not production runtime behavior.
+- Source/test commit: `2fc2e0498d5d6f59e046c94eb21ec58b3a92fd89`.
+- Exact-head Windows PowerShell 5.1 / PowerShell 7 CI must run before acceptance. The previous Patch 034 matrix failed on this fixture in both interpreters; other matrix tests passed.
+- No real Android guest was launched. Patch 018 remains NOT RUN.
