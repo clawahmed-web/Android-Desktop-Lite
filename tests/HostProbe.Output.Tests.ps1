@@ -12,8 +12,8 @@ try {
     if ($report.schemaVersion -ne 1 -or $null -eq $report.host -or $null -eq $report.limitations) {
         throw 'Replacing an existing report must leave a complete versioned JSON report.'
     }
-    if (@(Get-ChildItem -LiteralPath $tempRoot -Filter '*.tmp' -File).Count -ne 0) {
-        throw 'Temporary report files must be cleaned after a successful replacement.'
+    if (@(Get-ChildItem -LiteralPath $tempRoot -Filter '*.tmp' -File).Count -ne 0 -or @(Get-ChildItem -LiteralPath $tempRoot -Filter '*.bak' -File).Count -ne 0) {
+        throw 'Temporary and backup report files must be cleaned after a successful replacement.'
     }
 
     $newTarget = Join-Path $tempRoot 'first-report.json'
@@ -22,8 +22,8 @@ try {
     if ($newReport.schemaVersion -ne 1) {
         throw 'Creating a new report must produce a complete versioned JSON document.'
     }
-    if (@(Get-ChildItem -LiteralPath $tempRoot -Filter '*.tmp' -File).Count -ne 0) {
-        throw 'Temporary report files must be cleaned after a new report is created.'
+    if (@(Get-ChildItem -LiteralPath $tempRoot -Filter '*.tmp' -File).Count -ne 0 -or @(Get-ChildItem -LiteralPath $tempRoot -Filter '*.bak' -File).Count -ne 0) {
+        throw 'Temporary and backup report files must be cleaned after a new report is created.'
     }
 }
 finally {
