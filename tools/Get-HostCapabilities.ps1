@@ -18,10 +18,24 @@ else {
     if (-not [System.IO.Directory]::Exists($parentDirectory)) {
         [System.IO.Directory]::CreateDirectory($parentDirectory) | Out-Null
     }
-    [System.IO.File]::WriteAllText(
-        $absoluteOutputPath,
-        $json + [Environment]::NewLine,
-        [System.Text.UTF8Encoding]::new($false)
-    )
+    $temporaryPath = Join-Path $parentDirectory ('.' + [System.IO.Path]::GetFileName($absoluteOutputPath) + '.' + [guid]::NewGuid().ToString('N') + '.tmp')
+    try {
+        [System.IO.File]::WriteAllText(
+            $temporaryPath,
+            $json + [Environment]::NewLine,
+            [System.Text.UTF8Encoding]::new($false)
+        )
+        if ([System.IO.File]::Exists($absoluteOutputPath)) {
+            [System.IO.File]::Replace($temporaryPath, $absoluteOutputPath, $null)
+        }
+        else {
+            [System.IO.File]::Move($temporaryPath, $absoluteOutputPath)
+        }
+    }
+    finally {
+        if ([System.IO.File]::Exists($temporaryPath)) {
+            [System.IO.File]::Delete($temporaryPath)
+        }
+    }
     Write-Output "Wrote host capability report to $absoluteOutputPath"
 }
