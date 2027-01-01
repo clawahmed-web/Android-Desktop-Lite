@@ -184,3 +184,5 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Requires bounded completion, at least one successful writer, a complete versioned JSON report, and cleanup of temporary/backup siblings.
 - Test commit: `e70edbfdc0853d020a5010d3794eb27abb96ad53`.
 - Exact-head Windows PowerShell 5.1 / PowerShell 7 CI pending. Synthetic host filesystem only; no Android guest/provider selected, installed or launched. Patch 018 remains NOT RUN.
+
+- Exact PR run [53148918211](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53148918211) passed on the merge commit containing Patch 045. Windows PowerShell 5.1 and PowerShell 7 both passed all five suites; the concurrent nested-directory regression passed under both interpreters.
