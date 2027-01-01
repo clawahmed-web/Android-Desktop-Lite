@@ -51,7 +51,7 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 ## Patch 032 — runtime guest observation identity contract (2027-01-01)
 - Added a PowerShell regression that exercises Runtime mode with synthetic callbacks and requires start to be confirmed by a matching guest instance readiness observation and stop by a matching instance exit observation.
 - Added a negative case proving that an observation for a different instance is rejected.
-- Extended the Windows PowerShell workflow to run the observation contract test after the existing matrix and candidate boundary test.
+- Extended the two-version matrix runner to execute the existing adapter suite, 256/257 boundary test, and observation contract test under both Windows PowerShell 5.1 and PowerShell 7.
 - This is a synthetic adapter contract test only. It does not launch a real guest or satisfy Patch 018.
 - Exact-head CI pending.
 - Resume: inspect the Windows PowerShell 5.1/7 jobs and the observation test logs; keep production provider selection blocked until licensing, provenance and intended-host evidence are complete.
