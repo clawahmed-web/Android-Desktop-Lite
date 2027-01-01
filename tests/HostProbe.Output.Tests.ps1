@@ -107,6 +107,36 @@ try {
     if (@(Get-ChildItem -LiteralPath $tempRoot -Filter '*.tmp' -File).Count -ne 0 -or @(Get-ChildItem -LiteralPath $tempRoot -Filter '*.bak' -File).Count -ne 0) {
         throw 'Temporary and backup files must be cleaned after a parent-path collision.'
     }
+    $nestedConcurrentDirectory = Join-Path (Join-Path $tempRoot 'parallel-parent') 'reports'
+    $nestedConcurrentTarget = Join-Path $nestedConcurrentDirectory 'parallel-report.json'
+    $nestedWriters = @(
+        Start-Job -ScriptBlock { & $using:probePath -OutputPath $using:nestedConcurrentTarget | Out-Null }
+        Start-Job -ScriptBlock { & $using:probePath -OutputPath $using:nestedConcurrentTarget | Out-Null }
+    )
+    try {
+        $nestedWriters | Wait-Job -Timeout 60 | Out-Null
+        if (@($nestedWriters | Where-Object State -eq 'Running').Count -ne 0) {
+            throw 'Concurrent writers must finish while creating the same missing parent directory.'
+        }
+        if (@($nestedWriters | Where-Object State -eq 'Completed').Count -lt 1) {
+            throw 'At least one concurrent nested-directory report writer must succeed.'
+        }
+    }
+    finally {
+        $nestedWriters | Stop-Job -ErrorAction SilentlyContinue
+        $nestedWriters | Remove-Job -Force -ErrorAction SilentlyContinue
+    }
+    if (-not [System.IO.Directory]::Exists($nestedConcurrentDirectory)) {
+        throw 'Concurrent report writers must safely create the same missing parent directory.'
+    }
+    $nestedConcurrentReport = Get-Content -LiteralPath $nestedConcurrentTarget -Raw | ConvertFrom-Json
+    if ($nestedConcurrentReport.schemaVersion -ne 1 -or $null -eq $nestedConcurrentReport.host -or $null -eq $nestedConcurrentReport.limitations) {
+        throw 'Concurrent nested-directory writes must leave one complete versioned JSON report.'
+    }
+    if (@(Get-ChildItem -LiteralPath $nestedConcurrentDirectory -Filter '*.tmp' -File -Force).Count -ne 0 -or @(Get-ChildItem -LiteralPath $nestedConcurrentDirectory -Filter '*.bak' -File -Force).Count -ne 0) {
+        throw 'Concurrent nested-directory writers must clean all temporary and backup files.'
+    }
+
     $concurrentTarget = Join-Path $tempRoot 'concurrent-report.json'
     [System.IO.File]::WriteAllText($concurrentTarget, 'initial-report', [System.Text.UTF8Encoding]::new($false))
     $writers = @(
