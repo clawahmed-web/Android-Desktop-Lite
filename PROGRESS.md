@@ -55,3 +55,10 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - This is a synthetic adapter contract test only. It does not launch a real guest or satisfy Patch 018.
 - Exact-head CI pending.
 - Resume: inspect the Windows PowerShell 5.1/7 jobs and the observation test logs; keep production provider selection blocked until licensing, provenance and intended-host evidence are complete.
+
+
+## Patch 033 — guest observation candidate identity (2027-01-01)
+- Extended the Runtime-mode observation regression with a wrong-candidate observation and an invalid state token; both must fail closed with `INVALID_ADAPTER_RESPONSE`.
+- Exact branch HEAD before documentation: `3ec7b0f6d6cad3c89cf56f94a61ae9bc6b6269ed`.
+- Exact-head GitHub Actions run [53087080659](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53087080659) succeeded. The Windows PowerShell 5.1 / PowerShell 7 matrix step passed.
+- Synthetic contract tests only. No Android guest/runtime was selected, installed or launched; Patch 018 remains NOT RUN.
