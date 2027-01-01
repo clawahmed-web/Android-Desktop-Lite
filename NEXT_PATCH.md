@@ -73,3 +73,7 @@ Branch: `work/patch-029-runtime-candidate-cap-20270101`.
 The adapter rejects enumeration results above 256 candidates before building normalized candidate objects. A 257-candidate simulated regression was added.
 Exact source/test SHA `259738d9b5d32a3565d1fbd43f59bba8858e13c3` passed [GitHub Actions run 53060412587](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53060412587) on Windows PowerShell 5.1 and PowerShell 7.
 PR [#13](https://github.com/clawahmed-web/Android-Desktop-Lite/pull/13) is unmerged. Production runtime selection and Patch 018 live guest acceptance remain blocked/NOT RUN.
+
+
+## Patch 030 — streaming enumeration bound
+The runtime adapter now reads at most 257 emitted candidates before rejecting over-limit enumeration. This bounds materialization even when an adapter emits a much larger pipeline. Existing 257-candidate regression covers rejection at the first over-limit item. Exact-head CI pending. No production guest selected or launched; Patch 018 remains NOT RUN.
