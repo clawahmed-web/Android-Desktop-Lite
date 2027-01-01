@@ -22,30 +22,24 @@ else {
     $backupPath = $temporaryPath + '.bak'
     $publisherModule = Join-Path $PSScriptRoot '..\src\HostProbe\AtomicReportPublisher.psm1'
     Import-Module $publisherModule -Force
-    try {
+    $publish = {
+        param($sourcePath, $targetPath, $backupFilePath)
         [System.IO.File]::WriteAllText(
-            $temporaryPath,
+            $sourcePath,
             $json + [Environment]::NewLine,
             [System.Text.UTF8Encoding]::new($false)
         )
-        $publish = {
-            param($sourcePath, $targetPath, $backupFilePath)
-            if ([System.IO.File]::Exists($targetPath)) {
-                [System.IO.File]::Replace($sourcePath, $targetPath, $backupFilePath)
+        $atomicPublish = {
+            param($pendingPath, $destination, $backup)
+            if ([System.IO.File]::Exists($destination)) {
+                [System.IO.File]::Replace($pendingPath, $destination, $backup)
             }
             else {
-                [System.IO.File]::Move($sourcePath, $targetPath)
+                [System.IO.File]::Move($pendingPath, $destination)
             }
         }
-        Invoke-AtomicReportPublication -TemporaryPath $temporaryPath -DestinationPath $absoluteOutputPath -BackupPath $backupPath -Publish $publish -MaxAttempts 4 -RetryDelayMilliseconds 15
+        Invoke-AtomicReportPublication -TemporaryPath $sourcePath -DestinationPath $targetPath -BackupPath $backupFilePath -Publish $atomicPublish -MaxAttempts 4 -RetryDelayMilliseconds 15
     }
-    finally {
-        if ([System.IO.File]::Exists($temporaryPath)) {
-            [System.IO.File]::Delete($temporaryPath)
-        }
-        if ([System.IO.File]::Exists($backupPath)) {
-            [System.IO.File]::Delete($backupPath)
-        }
-    }
+    Invoke-AtomicReportPublicationWithCleanup -TemporaryPath $temporaryPath -DestinationPath $absoluteOutputPath -BackupPath $backupPath -Publish $publish
     Write-Output "Wrote host capability report to $absoluteOutputPath"
 }

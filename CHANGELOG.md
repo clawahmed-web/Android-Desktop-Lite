@@ -1,3 +1,8 @@
+## Patch 049 — publication cleanup error precedence
+- Added a cleanup-aware publication wrapper that attempts both temporary and backup artifact deletion.
+- Preserves the original publication error when cleanup also fails; reports cleanup-only errors after attempting both deletions.
+- Deterministic callback regressions passed on exact-head Windows PowerShell 5.1 / PowerShell 7 CI run 53167475898.
+
 # Changelog
 
 ## Patch 021 preparation — installed Android Emulator inventory

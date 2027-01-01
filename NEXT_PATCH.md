@@ -1,6 +1,6 @@
-## Next checkpoint — Patch 049
+## Next checkpoint — Patch 050
 
-Current branch: `work/patch-046-unicode-report-output-path-20270101`
+Current branch: `work/patch-049-cleanup-error-preservation-20270101`
 Current PR: [#33](https://github.com/clawahmed-web/Android-Desktop-Lite/pull/33), stacked on Patch 045 PR #31. Both remain open, draft, and unmerged.
 
 ### Completed through Patch 047
@@ -14,8 +14,12 @@ Current PR: [#33](https://github.com/clawahmed-web/Android-Desktop-Lite/pull/33)
 - Added the suite to the Windows PowerShell 5.1 / PowerShell 7 matrix.
 - Exact-head CI is pending. No Android guest was selected or launched; Patch 018 remains NOT RUN.
 
-### Patch 049 candidate
-Review report publication cleanup and ensure temporary/backup deletion failures do not mask the original publish error; add deterministic cleanup error handling without weakening preservation of the previous destination.
+### Patch 049 — publication cleanup error precedence
+- Added cleanup-aware publication and deterministic exception-precedence tests.
+- Exact-head Windows PowerShell 5.1 / PowerShell 7 CI passed in run 53167475898.
+
+### Patch 050 candidate
+Test partial report write failure and verify the previous destination remains unchanged while partial temporary/backup files are cleaned.
 
 ### Hard constraints
 - Continue only from the latest branch HEAD; keep PRs stacked and unmerged.

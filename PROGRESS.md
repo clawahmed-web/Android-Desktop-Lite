@@ -213,3 +213,11 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 ## Patch 048 verification reconciliation
 - Initial implementation/test SHA: `5cd3fc50ff2b36ec1a8f448ff1d8c2b7dde85355`; Actions run [53164256356](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53164256356) passed in PR merge context `c2cd54183a2fa6486791c346366fa53ea47bbee0`. Logs show 6/6 suites passed under Windows PowerShell 5.1 and 6/6 under PowerShell 7, including the new retry suite.
 - Additional single-attempt-budget regression commit: `a15d104621fb9438a886ae746e0896a18d4e1a53`; added after the green run and NOT YET VERIFIED. Re-run the matrix on this updated source/test SHA before acceptance.
+
+
+## Patch 049 — publication cleanup error precedence (candidate; exact-head CI verified)
+- Added a cleanup-aware publication wrapper that attempts both temporary and backup artifact deletion.
+- Preserves the original publication exception when cleanup also fails; reports cleanup-only failures after both deletions are attempted.
+- Added deterministic tests for primary-error precedence, cleanup continuation, and cleanup-only failure reporting.
+- Exact-head Windows PowerShell 5.1 / PowerShell 7 CI passed in run 53167475898.
+- Synthetic local files only. Patch 018 remains NOT RUN.
