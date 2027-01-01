@@ -124,16 +124,17 @@ try {
     $nestedConcurrentDirectory = Join-Path (Join-Path $tempRoot 'parallel-parent') 'reports'
     $nestedConcurrentTarget = Join-Path $nestedConcurrentDirectory 'parallel-report.json'
     $nestedWriters = @(
-        Start-Job -ScriptBlock { & $using:probePath -OutputPath $using:nestedConcurrentTarget | Out-Null }
-        Start-Job -ScriptBlock { & $using:probePath -OutputPath $using:nestedConcurrentTarget | Out-Null }
+        Start-Job -ScriptBlock { $ErrorActionPreference = 'Stop'; & $using:probePath -OutputPath $using:nestedConcurrentTarget | Out-Null; 'SUCCESS' }
+        Start-Job -ScriptBlock { $ErrorActionPreference = 'Stop'; & $using:probePath -OutputPath $using:nestedConcurrentTarget | Out-Null; 'SUCCESS' }
     )
     try {
         $nestedWriters | Wait-Job -Timeout 60 | Out-Null
         if (@($nestedWriters | Where-Object State -eq 'Running').Count -ne 0) {
             throw 'Concurrent writers must finish while creating the same missing parent directory.'
         }
-        if (@($nestedWriters | Where-Object State -eq 'Completed').Count -lt 1) {
-            throw 'At least one concurrent nested-directory report writer must succeed.'
+        $nestedResults = @($nestedWriters | Receive-Job -ErrorAction SilentlyContinue)
+        if (@($nestedResults | Where-Object { $_ -eq 'SUCCESS' }).Count -lt 1) {
+            throw 'At least one concurrent nested-directory report writer must succeed without an error.'
         }
     }
     finally {
@@ -154,17 +155,17 @@ try {
     $concurrentTarget = Join-Path $tempRoot 'concurrent-report.json'
     [System.IO.File]::WriteAllText($concurrentTarget, 'initial-report', [System.Text.UTF8Encoding]::new($false))
     $writers = @(
-        Start-Job -ScriptBlock { & $using:probePath -OutputPath $using:concurrentTarget | Out-Null }
-        Start-Job -ScriptBlock { & $using:probePath -OutputPath $using:concurrentTarget | Out-Null }
+        Start-Job -ScriptBlock { $ErrorActionPreference = 'Stop'; & $using:probePath -OutputPath $using:concurrentTarget | Out-Null; 'SUCCESS' }
+        Start-Job -ScriptBlock { $ErrorActionPreference = 'Stop'; & $using:probePath -OutputPath $using:concurrentTarget | Out-Null; 'SUCCESS' }
     )
     try {
         $writers | Wait-Job -Timeout 60 | Out-Null
         if (@($writers | Where-Object State -eq 'Running').Count -ne 0) {
             throw 'Concurrent report writers must finish within the bounded test timeout.'
         }
-        $completedWriters = @($writers | Where-Object State -eq 'Completed').Count
-        if ($completedWriters -lt 1) {
-            throw 'At least one concurrent atomic report writer must succeed.'
+        $writerResults = @($writers | Receive-Job -ErrorAction SilentlyContinue)
+        if (@($writerResults | Where-Object { $_ -eq 'SUCCESS' }).Count -lt 1) {
+            throw 'At least one concurrent atomic report writer must succeed without an error.'
         }
     }
     finally {
