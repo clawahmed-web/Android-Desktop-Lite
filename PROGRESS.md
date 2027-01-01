@@ -46,3 +46,12 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Exact-head CI is pending. Tests use a simulated adapter; no production Android guest/runtime is claimed.
 - Resume: inspect both interpreter results and the boundary step logs. Keep guest/provider approval and Patch 018 acceptance gates closed.
 - Exact-head PR workflow [run 53074072512](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53074072512) completed successfully: Windows PowerShell 5.1/PowerShell 7 matrix and 256/257 boundary regression both passed. Simulation-only; no production guest launched.
+
+
+## Patch 032 — runtime guest observation identity contract (2027-01-01)
+- Added a PowerShell regression that exercises Runtime mode with synthetic callbacks and requires start to be confirmed by a matching guest instance readiness observation and stop by a matching instance exit observation.
+- Added a negative case proving that an observation for a different instance is rejected.
+- Extended the Windows PowerShell workflow to run the observation contract test after the existing matrix and candidate boundary test.
+- This is a synthetic adapter contract test only. It does not launch a real guest or satisfy Patch 018.
+- Exact-head CI pending.
+- Resume: inspect the Windows PowerShell 5.1/7 jobs and the observation test logs; keep production provider selection blocked until licensing, provenance and intended-host evidence are complete.
