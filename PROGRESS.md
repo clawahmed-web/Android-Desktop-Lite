@@ -147,3 +147,16 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Test commit: `071b7e98ef6f3a2d5bf2d28eb2fd8de8d7730b02`.
 - Exact Windows PowerShell 5.1 and PowerShell 7 matrix is pending. No local PowerShell run is claimed.
 - This is synthetic host filesystem coverage only. No Android guest/provider was selected, installed or launched; Patch 018 remains NOT RUN.
+
+
+## Patch 041 final verification — 2027-01-01
+- Windows PowerShell 5.1 / PowerShell 7 matrix passed on final docs-updated HEAD `d27ada2a01e8729fe18f3f6dffe8ec16657e825d` in run `53140133754`.
+- The same matrix passed on code/test SHA `071b7e98ef6f3a2d5bf2d28eb2fd8de8d7730b02` in runs `53140116068` and `53140105337`.
+- PR #26 description updated with exact evidence. PR remains open, draft, and unmerged.
+
+## Patch 042 — parent path is an existing file
+- Added a regression that passes a report path whose parent component is an existing regular file.
+- Requires the writer to fail, preserve the parent file contents, and leave no temporary or backup files.
+- Test commit: `862972dc7d3e0898b75762afe5cfd35b533bb4df`.
+- Exact Windows PowerShell 5.1 / PowerShell 7 matrix passed on code/test SHA `862972dc7d3e0898b75762afe5cfd35b533bb4df` in run `53140531795`. Final docs-updated HEAD: `3a52d1247d54bffa85986b0b4556538c18dc10f4` (handoff-only commit).
+- Synthetic host filesystem coverage only. No Android guest/provider selected, installed or launched; Patch 018 remains NOT RUN.
