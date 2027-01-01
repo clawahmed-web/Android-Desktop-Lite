@@ -33,7 +33,7 @@ $invalidStateAdapter = New-AndroidDesktopLiteRuntimeAdapter -AdapterId 'runtime-
 $invalidState = Start-AndroidDesktopLiteRuntime -Adapter $invalidStateAdapter -CandidateId 'approved-test-guest'
 if ($invalidState.success -or $invalidState.code -ne 'INVALID_ADAPTER_RESPONSE') { throw 'A transition result must not substitute for the required guest observation state.' }
 
-$wrongCandidateStopObserve = { param($candidate, $operation, $observedInstanceId, $remainingMilliseconds) @{ candidateId = 'different-guest'; instanceId = $observedInstanceId; state = 'exited' } }
+$wrongCandidateStopObserve = { param($candidate, $operation, $observedInstanceId, $remainingMilliseconds) $candidateId = if ($operation -eq 'start') { $candidate.id } else { 'different-guest' }; $state = if ($operation -eq 'start') { 'ready' } else { 'exited' }; @{ candidateId = $candidateId; instanceId = $observedInstanceId; state = $state } }.GetNewClosure()
 $wrongCandidateStopAdapter = New-AndroidDesktopLiteRuntimeAdapter -AdapterId 'runtime-wrong-stop-candidate' -Mode Runtime -Enumerate $enumerate -GetCapabilities $getCapabilities -Start $start -Stop $stop -ObserveGuestState $wrongCandidateStopObserve -StartTimeoutMilliseconds 5000 -StopTimeoutMilliseconds 5000
 $wrongCandidateStopStart = Start-AndroidDesktopLiteRuntime -Adapter $wrongCandidateStopAdapter -CandidateId 'approved-test-guest'
 if (-not $wrongCandidateStopStart.success) { throw 'The stop identity regression requires a successful matching start.' }
