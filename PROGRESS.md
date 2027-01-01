@@ -70,3 +70,6 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Source/test commit: `2fc2e0498d5d6f59e046c94eb21ec58b3a92fd89`.
 - Exact-head Windows PowerShell 5.1 / PowerShell 7 CI must run before acceptance. The previous Patch 034 matrix failed on this fixture in both interpreters; other matrix tests passed.
 - No real Android guest was launched. Patch 018 remains NOT RUN.
+
+
+- Patch 035 exact-head CI result: matrix run [53099354277](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53099354277) passed on `ae560a09bd129c34d7ce1369fc9e3137c7766375`; evidence gate run [53099354280](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53099354280) passed in PowerShell 5.1 and PowerShell 7. The stop-identity regression now reaches the Stop phase and rejects the mismatched candidate. No real Android guest was launched; Patch 018 remains NOT RUN.
