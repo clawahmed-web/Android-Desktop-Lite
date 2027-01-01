@@ -7,7 +7,7 @@ $ErrorActionPreference = 'Stop'
 if ($Executables.Count -ne 2 -or @($Executables | Where-Object { [string]::IsNullOrWhiteSpace($_) }).Count -gt 0 -or @($Executables | Select-Object -Unique).Count -ne $Executables.Count) {
     throw 'The matrix requires exactly two distinct, non-empty PowerShell executable names.'
 }
-$testNames = @('RuntimeAdapter.Tests.ps1', 'RuntimeAdapter.Boundary.Tests.ps1', 'RuntimeAdapter.Observation.Tests.ps1')
+$testNames = @('RuntimeAdapter.Tests.ps1', 'RuntimeAdapter.Boundary.Tests.ps1', 'RuntimeAdapter.Observation.Tests.ps1', 'HostProbe.Tests.ps1', 'HostProbe.Output.Tests.ps1')
 $testPaths = @($testNames | ForEach-Object { Join-Path $PSScriptRoot $_ })
 foreach ($testPath in $testPaths) {
     if (-not (Test-Path -LiteralPath $testPath -PathType Leaf)) {
