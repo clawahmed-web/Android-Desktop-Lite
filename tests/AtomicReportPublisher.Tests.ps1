@@ -73,6 +73,50 @@ try {
         throw 'A one-attempt retry budget must invoke the publisher exactly once.'
     }
 
+
+    [System.IO.File]::WriteAllText($temporary, 'temporary-for-cleanup-test')
+    [System.IO.File]::WriteAllText($backup, 'backup-for-cleanup-test')
+    $script:cleanupAttempts = @()
+    $deleteWithFirstFailure = {
+        param($path)
+        $script:cleanupAttempts += $path
+        if ($path -eq $temporary) {
+            throw [System.UnauthorizedAccessException]::new('injected temporary cleanup failure')
+        }
+        [System.IO.File]::Delete($path)
+    }
+    $primaryFailurePreserved = $false
+    try {
+        Invoke-AtomicReportPublicationWithCleanup -TemporaryPath $temporary -DestinationPath $destination -BackupPath $backup -Publish {
+            throw [System.IO.IOException]::new('primary publication failure')
+        } -DeleteFile $deleteWithFirstFailure
+    }
+    catch [System.IO.IOException] {
+        $primaryFailurePreserved = $_.Exception.Message -eq 'primary publication failure'
+    }
+    if (-not $primaryFailurePreserved) {
+        throw 'A cleanup failure must not mask the original publication exception.'
+    }
+    if ($script:cleanupAttempts.Count -ne 2 -or [System.IO.File]::Exists($backup)) {
+        throw 'Cleanup must attempt both artifacts even when the first deletion fails.'
+    }
+
+    [System.IO.File]::WriteAllText($temporary, 'temporary-for-cleanup-only-test')
+    [System.IO.File]::WriteAllText($backup, 'backup-for-cleanup-only-test')
+    $script:cleanupAttempts = @()
+    $cleanupFailureSurfaced = $false
+    try {
+        Invoke-AtomicReportPublicationWithCleanup -TemporaryPath $temporary -DestinationPath $destination -BackupPath $backup -Publish {
+            # Simulate a successful publication callback that leaves cleanup artifacts.
+        } -DeleteFile $deleteWithFirstFailure
+    }
+    catch [System.UnauthorizedAccessException] {
+        $cleanupFailureSurfaced = $_.Exception.Message -eq 'injected temporary cleanup failure'
+    }
+    if (-not $cleanupFailureSurfaced -or $script:cleanupAttempts.Count -ne 2) {
+        throw 'Cleanup-only failure must be reported after both artifacts are attempted.'
+    }
+
     Write-Output 'AtomicReportPublisher tests passed.'
 }
 finally {
