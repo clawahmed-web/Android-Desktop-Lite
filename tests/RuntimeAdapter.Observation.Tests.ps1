@@ -40,4 +40,16 @@ if (-not $wrongCandidateStopStart.success) { throw 'The stop identity regression
 $wrongCandidateStop = Stop-AndroidDesktopLiteRuntime -Adapter $wrongCandidateStopAdapter -CandidateId 'approved-test-guest'
 if ($wrongCandidateStop.success -or $wrongCandidateStop.code -ne 'INVALID_ADAPTER_RESPONSE') { throw 'A stop observation for a different candidate must be rejected.' }
 
+$wrongInstanceStopObserve = {
+    param($candidate, $operation, $observedInstanceId, $remainingMilliseconds)
+    $instance = if ($operation -eq 'start') { $observedInstanceId } else { [guid]::NewGuid() }
+    $state = if ($operation -eq 'start') { 'ready' } else { 'exited' }
+    @{ candidateId = $candidate.id; instanceId = $instance; state = $state }
+}.GetNewClosure()
+$wrongInstanceStopAdapter = New-AndroidDesktopLiteRuntimeAdapter -AdapterId 'runtime-wrong-stop-instance' -Mode Runtime -Enumerate $enumerate -GetCapabilities $getCapabilities -Start $start -Stop $stop -ObserveGuestState $wrongInstanceStopObserve -StartTimeoutMilliseconds 5000 -StopTimeoutMilliseconds 5000
+$wrongInstanceStopStart = Start-AndroidDesktopLiteRuntime -Adapter $wrongInstanceStopAdapter -CandidateId 'approved-test-guest'
+if (-not $wrongInstanceStopStart.success) { throw 'The stop instance regression requires a successful matching start.' }
+$wrongInstanceStop = Stop-AndroidDesktopLiteRuntime -Adapter $wrongInstanceStopAdapter -CandidateId 'approved-test-guest'
+if ($wrongInstanceStop.success -or $wrongInstanceStop.code -ne 'INVALID_ADAPTER_RESPONSE') { throw 'A stop observation for a different guest instance must be rejected.' }
+
 Write-Output 'PASS: runtime-mode start/stop requires matching candidate and guest-instance observations.'
