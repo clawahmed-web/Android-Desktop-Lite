@@ -20,34 +20,24 @@ else {
     }
     $temporaryPath = Join-Path $parentDirectory ('.' + [System.IO.Path]::GetFileName($absoluteOutputPath) + '.' + [guid]::NewGuid().ToString('N') + '.tmp')
     $backupPath = $temporaryPath + '.bak'
+    $publisherModule = Join-Path $PSScriptRoot '..\src\HostProbe\AtomicReportPublisher.psm1'
+    Import-Module $publisherModule -Force
     try {
         [System.IO.File]::WriteAllText(
             $temporaryPath,
             $json + [Environment]::NewLine,
             [System.Text.UTF8Encoding]::new($false)
         )
-        $writeCompleted = $false
-        for ($attempt = 0; $attempt -lt 4; $attempt++) {
-            try {
-                if ([System.IO.File]::Exists($absoluteOutputPath)) {
-                    [System.IO.File]::Replace($temporaryPath, $absoluteOutputPath, $backupPath)
-                }
-                else {
-                    [System.IO.File]::Move($temporaryPath, $absoluteOutputPath)
-                }
-                $writeCompleted = $true
-                break
+        $publish = {
+            param($sourcePath, $targetPath, $backupFilePath)
+            if ([System.IO.File]::Exists($targetPath)) {
+                [System.IO.File]::Replace($sourcePath, $targetPath, $backupFilePath)
             }
-            catch [System.IO.IOException] {
-                if ($attempt -ge 3) {
-                    throw
-                }
-                Start-Sleep -Milliseconds 15
+            else {
+                [System.IO.File]::Move($sourcePath, $targetPath)
             }
         }
-        if (-not $writeCompleted) {
-            throw 'Could not atomically publish the host capability report.'
-        }
+        Invoke-AtomicReportPublication -TemporaryPath $temporaryPath -DestinationPath $absoluteOutputPath -BackupPath $backupPath -Publish $publish -MaxAttempts 4 -RetryDelayMilliseconds 15
     }
     finally {
         if ([System.IO.File]::Exists($temporaryPath)) {

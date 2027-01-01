@@ -201,3 +201,15 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Next repository-only candidate: verify output report cleanup and destination integrity when a retry exhausts its budget under a persistent sharing violation, with a deterministic injected filesystem seam rather than timing-only assumptions.
 - Keep runtime provider selection blocked and Patch 018 NOT RUN until the user selects/approves a guest and intended Windows host.
 - Do not merge PRs without explicit user approval.
+
+
+## Patch 048 — deterministic publication retry exhaustion (2027-01-01)
+- Extracted the bounded atomic-publication retry loop into `src/HostProbe/AtomicReportPublisher.psm1`, keeping the production behavior at four IOException attempts and a 15 ms delay.
+- Added deterministic callback-driven tests for persistent failure (exactly four attempts), transient failure followed by success, preservation of the previous destination and non-I/O error propagation.
+- Added the new suite to the Windows PowerShell 5.1 / PowerShell 7 matrix and its path filters.
+- Exact-head matrix result is pending; no Android guest/runtime was selected, installed or launched. Patch 018 remains NOT RUN.
+
+
+## Patch 048 verification reconciliation
+- Initial implementation/test SHA: `5cd3fc50ff2b36ec1a8f448ff1d8c2b7dde85355`; Actions run [53164256356](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53164256356) passed in PR merge context `c2cd54183a2fa6486791c346366fa53ea47bbee0`. Logs show 6/6 suites passed under Windows PowerShell 5.1 and 6/6 under PowerShell 7, including the new retry suite.
+- Additional single-attempt-budget regression commit: `a15d104621fb9438a886ae746e0896a18d4e1a53`; added after the green run and NOT YET VERIFIED. Re-run the matrix on this updated source/test SHA before acceptance.
