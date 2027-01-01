@@ -17,3 +17,8 @@ Base: Patch 047 final HEAD `545feb3d05619c603637a2700096205014a385ed`
 
 ## Resume
 Inspect exact-head CI logs for both PowerShell versions. If the matrix passes, continue Patch 049 by testing cleanup-error precedence without masking the original publication failure.
+
+## SHA and CI reconciliation
+- Initial Patch 048 implementation/test commit: `5cd3fc50ff2b36ec1a8f448ff1d8c2b7dde85355`.
+- Windows Actions run [53164256356](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53164256356) completed successfully in PR merge context commit `c2cd54183a2fa6486791c346366fa53ea47bbee0`; logs show all six suites passed under Windows PowerShell 5.1 and all six passed under PowerShell 7, including `AtomicReportPublisher.Tests.ps1`.
+- Follow-up test commit `a15d104621fb9438a886ae746e0896a18d4e1a53` adds a one-attempt-budget case after that run. This additional assertion has NOT been run by CI yet; do not claim it passed.
