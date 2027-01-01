@@ -113,3 +113,6 @@ The host capability output regression now covers a destination containing the in
 Test commit: `d985386868e800b7c6a661e177ae9ddfcc1ebbbe`.
 Exact-head Windows PowerShell 5.1 / PowerShell 7 CI is pending. This does not change the production Android runtime gate; Patch 018 remains NOT RUN and runtime selection remains blocked pending approved guest, licensing, redistribution and host evidence.
 Resume by inspecting the exact-head matrix and correcting any failure before proceeding.
+
+### Patch 043 verification checkpoint
+Code/test SHA `d985386868e800b7c6a661e177ae9ddfcc1ebbbe` passed run [53142831844](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53142831844) on Windows PowerShell 5.1 and PowerShell 7. The final docs-updated branch HEAD must also pass before Patch 043 is accepted. Patch 018 remains NOT RUN.
