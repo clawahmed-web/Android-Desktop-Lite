@@ -97,3 +97,7 @@ Resume from Patch 033 branch `work/patch-033-observation-candidate-identity-2027
 Branch: `work/patch-039-atomic-host-report-write-20270101`.
 The host probe's `-OutputPath` now writes a sibling temporary file and atomically moves/replaces the destination, cleaning temporary files in `finally`. `tests/HostProbe.Output.Tests.ps1` covers new-file creation, replacement, JSON validity and cleanup. The PowerShell matrix now runs HostProbe.Tests.ps1 and HostProbe.Output.Tests.ps1 under both Windows PowerShell 5.1 and PowerShell 7. Exact-head CI pending.
 Resume: inspect both interpreter runs and repair any File.Replace compatibility issue before continuing. Do not select or install a guest; Patch 021 remains blocked and Patch 018 NOT RUN until runtime license, host readiness and user approval are documented.
+
+
+## Patch 039 correction checkpoint
+The initial matrix `53137426462` failed because `System.IO.File.Replace` rejected a null backup path in both PowerShell 5.1 and 7. The implementation now supplies a unique backup path and removes it with the temporary file in `finally`; the regression checks cleanup of both. Source correction: `df630b4642720ac45c8470df79fb8950285187ca`; test correction: `b4b0bcc6d86c8d6918a9539e322bc6b779d92a27`. Recheck the next exact-head matrix before acceptance.
