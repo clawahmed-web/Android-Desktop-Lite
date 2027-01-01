@@ -33,3 +33,8 @@ Do not merge PRs without explicit user approval.
 - Simulated adapter contract only; no production Android guest/runtime selected, installed, or launched. Patch 018 remains NOT RUN.
 
 Resume from this branch. Keep runtime provenance, licensing, host readiness, and user approval gates closed until evidence exists. PR [#13](https://github.com/clawahmed-web/Android-Desktop-Lite/pull/13) is stacked on Patch 028 and remains unmerged.
+
+## Patch 030 — stream-limit runtime enumeration
+- Changed adapter candidate collection to consume at most 257 pipeline outputs (`Select-Object -First 257`) before applying the existing 256-item rejection. This prevents eagerly materializing an arbitrarily large PowerShell output stream before the cap check.
+- Existing 257-candidate regression remains the boundary check; exact-head CI is pending. No real Android runtime was launched.
+- Resume: inspect Windows PowerShell 5.1 and PowerShell 7 exact-head CI, then continue Patch 021 provider selection only after the approved guest/backend gate is resolved.
