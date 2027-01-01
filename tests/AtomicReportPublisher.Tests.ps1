@@ -56,6 +56,23 @@ try {
     if (-not $nonIoFailed) {
         throw 'Non-IOException failures must propagate immediately.'
     }
+    $script:attempts = 0
+    $singleAttempt = {
+        param($temporaryPath, $destinationPath, $backupPath)
+        $script:attempts++
+        throw [System.IO.IOException]::new('injected one-attempt failure')
+    }
+    $singleAttemptFailed = $false
+    try {
+        Invoke-AtomicReportPublication -TemporaryPath $temporary -DestinationPath $destination -BackupPath $backup -Publish $singleAttempt -MaxAttempts 1 -RetryDelayMilliseconds 0
+    }
+    catch [System.IO.IOException] {
+        $singleAttemptFailed = $true
+    }
+    if (-not $singleAttemptFailed -or $script:attempts -ne 1) {
+        throw 'A one-attempt retry budget must invoke the publisher exactly once.'
+    }
+
     Write-Output 'AtomicReportPublisher tests passed.'
 }
 finally {
