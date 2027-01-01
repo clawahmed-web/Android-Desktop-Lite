@@ -32,4 +32,24 @@ if ($wrongInstance.success -or $wrongInstance.code -ne 'INVALID_ADAPTER_RESPONSE
     throw 'A readiness observation for a different instance must be rejected.'
 }
 
-Write-Output 'PASS: runtime-mode start/stop requires matching guest-instance observations.'
+$wrongCandidateObserve = {
+    param($candidate, $operation, $observedInstanceId, $remainingMilliseconds)
+    @{ candidateId = 'different-guest'; instanceId = $observedInstanceId; state = 'ready' }
+}
+$wrongCandidateAdapter = New-AndroidDesktopLiteRuntimeAdapter -AdapterId 'runtime-wrong-candidate' -Mode Runtime -Enumerate $enumerate -GetCapabilities $getCapabilities -Start $start -Stop $stop -ObserveGuestState $wrongCandidateObserve -StartTimeoutMilliseconds 5000
+$wrongCandidate = Start-AndroidDesktopLiteRuntime -Adapter $wrongCandidateAdapter -CandidateId 'approved-test-guest'
+if ($wrongCandidate.success -or $wrongCandidate.code -ne 'INVALID_ADAPTER_RESPONSE') {
+    throw 'A readiness observation for a different candidate must be rejected.'
+}
+
+$invalidStateObserve = {
+    param($candidate, $operation, $observedInstanceId, $remainingMilliseconds)
+    @{ candidateId = $candidate.id; instanceId = $observedInstanceId; state = 'running' }
+}
+$invalidStateAdapter = New-AndroidDesktopLiteRuntimeAdapter -AdapterId 'runtime-invalid-state' -Mode Runtime -Enumerate $enumerate -GetCapabilities $getCapabilities -Start $start -Stop $stop -ObserveGuestState $invalidStateObserve -StartTimeoutMilliseconds 5000
+$invalidState = Start-AndroidDesktopLiteRuntime -Adapter $invalidStateAdapter -CandidateId 'approved-test-guest'
+if ($invalidState.success -or $invalidState.code -ne 'INVALID_ADAPTER_RESPONSE') {
+    throw 'A transition result must not substitute for the required guest observation state.'
+}
+
+Write-Output 'PASS: runtime-mode start/stop requires matching candidate and guest-instance observations.'
