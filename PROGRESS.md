@@ -139,3 +139,11 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 
 - Exact branch-head Windows CI run [53139572493](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53139572493) passed on final docs-updated HEAD `5a7b29b8fc0cd76915af51eb2bddfe24be3171bc`; the PowerShell 5.1 / PowerShell 7 matrix job completed successfully.
 - This verifies the synthetic PowerShell regression matrix only. Patch 018 remains NOT RUN.
+
+
+## Patch 041 — directory output target failure regression (2027-01-01)
+- Extended `tests/HostProbe.Output.Tests.ps1` to pass an existing directory as the report output path.
+- The test requires the writer to fail, preserve the directory, and remove any sibling temporary/backup files.
+- Test commit: `071b7e98ef6f3a2d5bf2d28eb2fd8de8d7730b02`.
+- Exact Windows PowerShell 5.1 and PowerShell 7 matrix is pending. No local PowerShell run is claimed.
+- This is synthetic host filesystem coverage only. No Android guest/provider was selected, installed or launched; Patch 018 remains NOT RUN.
