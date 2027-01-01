@@ -116,3 +116,9 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Corrected `Get-HostCapabilities.ps1` to pass a unique sibling backup path to File.Replace and remove both temporary and backup files in finally. Extended output regression to assert both are cleaned.
 - Correction commits: source `df630b4642720ac45c8470df79fb8950285187ca`; test `b4b0bcc6d86c8d6918a9539e322bc6b779d92a27`.
 - Re-run exact-head matrix required. No production guest or backend selected; Patch 018 remains NOT RUN.
+
+
+## Patch 039 corrected CI result — 2027-01-01
+- Corrected PowerShell matrix run `53137531217` completed successfully on code/test head `b4b0bcc6d86c8d6918a9539e322bc6b779d92a27` (PR merge ref `44f20a125f57bb6cfdb2da9edcb009256bd27d42`). Both Windows PowerShell 5.1 and PowerShell 7 passed all five suites: RuntimeAdapter, Boundary, Observation, HostProbe and HostProbe.Output. All ten interpreter/test entries exited 0.
+- The first failure `53137426462` was fixed by providing a non-empty unique backup path to File.Replace and cleaning it. A further run on documentation-only final branch HEAD `e077fd0b5b00a05fb126347024e084a0fa105e25` was still in progress at the time of this update.
+- No production Android guest was selected or launched; Patch 018 remains NOT RUN.
