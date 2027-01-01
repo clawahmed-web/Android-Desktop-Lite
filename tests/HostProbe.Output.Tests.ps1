@@ -107,6 +107,33 @@ try {
     if (@(Get-ChildItem -LiteralPath $tempRoot -Filter '*.tmp' -File).Count -ne 0 -or @(Get-ChildItem -LiteralPath $tempRoot -Filter '*.bak' -File).Count -ne 0) {
         throw 'Temporary and backup files must be cleaned after a parent-path collision.'
     }
+    $concurrentTarget = Join-Path $tempRoot 'concurrent-report.json'
+    [System.IO.File]::WriteAllText($concurrentTarget, 'initial-report', [System.Text.UTF8Encoding]::new($false))
+    $writers = @(
+        Start-Job -ScriptBlock { & $using:probePath -OutputPath $using:concurrentTarget | Out-Null }
+        Start-Job -ScriptBlock { & $using:probePath -OutputPath $using:concurrentTarget | Out-Null }
+    )
+    try {
+        $writers | Wait-Job -Timeout 60 | Out-Null
+        if (@($writers | Where-Object State -eq 'Running').Count -ne 0) {
+            throw 'Concurrent report writers must finish within the bounded test timeout.'
+        }
+        $completedWriters = @($writers | Where-Object State -eq 'Completed').Count
+        if ($completedWriters -lt 1) {
+            throw 'At least one concurrent atomic report writer must succeed.'
+        }
+    }
+    finally {
+        $writers | Stop-Job -ErrorAction SilentlyContinue
+        $writers | Remove-Job -Force -ErrorAction SilentlyContinue
+    }
+    $concurrentReport = Get-Content -LiteralPath $concurrentTarget -Raw | ConvertFrom-Json
+    if ($concurrentReport.schemaVersion -ne 1 -or $null -eq $concurrentReport.host -or $null -eq $concurrentReport.limitations) {
+        throw 'Concurrent writes must leave one complete versioned JSON report, never partial contents.'
+    }
+    if (@(Get-ChildItem -LiteralPath $tempRoot -Filter '*.tmp' -File -Force).Count -ne 0 -or @(Get-ChildItem -LiteralPath $tempRoot -Filter '*.bak' -File -Force).Count -ne 0) {
+        throw 'Concurrent report writers must clean all temporary and backup files.'
+    }
 }
 finally {
     if ([System.IO.Directory]::Exists($tempRoot)) {
