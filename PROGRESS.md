@@ -236,3 +236,8 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Verifies the cleanup error is surfaced, temporary cleanup still occurs, and the newly published destination is not reverted or corrupted.
 - Exact-head Windows PowerShell 5.1 / PowerShell 7 CI pending. Synthetic host filesystem only; Patch 018 remains NOT RUN.
 - Branch: `work/patch-051-backup-cleanup-after-publish-20270101`.
+
+
+## Patch 051 CI correction (2027-01-01)
+- Initial matrix run `53170416601` exposed test placement after the harness temporary-directory cleanup; both PowerShell versions failed at the first setup write for the new scenario.
+- Moved the scenario before the success marker and inside the `try` block so the temporary root remains available. Exact-head rerun pending.
