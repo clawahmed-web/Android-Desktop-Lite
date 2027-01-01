@@ -149,3 +149,41 @@ finally {
         Remove-Item -LiteralPath $tempRoot -Recurse -Force
     }
 }
+
+
+    # Successful publication must remain committed even if backup cleanup fails.
+    [System.IO.File]::WriteAllText($temporary, 'pending-new-report')
+    [System.IO.File]::WriteAllText($backup, 'previous-report-backup')
+    $script:cleanupAttempts = @()
+    $deleteBackupFailure = {
+        param($path)
+        $script:cleanupAttempts += $path
+        if ($path -eq $backup) {
+            throw [System.UnauthorizedAccessException]::new('injected backup cleanup failure')
+        }
+        [System.IO.File]::Delete($path)
+    }
+    $backupCleanupFailureSurfaced = $false
+    try {
+        Invoke-AtomicReportPublicationWithCleanup -TemporaryPath $temporary -DestinationPath $destination -BackupPath $backup -Publish {
+            param($temporaryPath, $destinationPath, $backupPath)
+            [System.IO.File]::WriteAllText($destinationPath, 'newly-published-report')
+            [System.IO.File]::WriteAllText($backupPath, 'previous-report-backup')
+        } -DeleteFile $deleteBackupFailure
+    }
+    catch [System.UnauthorizedAccessException] {
+        $backupCleanupFailureSurfaced = $_.Exception.Message -eq 'injected backup cleanup failure'
+    }
+    if (-not $backupCleanupFailureSurfaced) {
+        throw 'A backup cleanup failure after publication must be reported.'
+    }
+    if ([System.IO.File]::ReadAllText($destination) -ne 'newly-published-report') {
+        throw 'A backup cleanup failure must not roll back or corrupt the newly published report.'
+    }
+    if ([System.IO.File]::Exists($temporary) -or -not [System.IO.File]::Exists($backup)) {
+        throw 'The temporary artifact must be removed while the failed backup cleanup remains observable.'
+    }
+    if ($script:cleanupAttempts.Count -ne 2 -or $script:cleanupAttempts[0] -ne $temporary -or $script:cleanupAttempts[1] -ne $backup) {
+        throw 'Both cleanup paths must be attempted in deterministic order.'
+    }
+    [System.IO.File]::Delete($backup)
