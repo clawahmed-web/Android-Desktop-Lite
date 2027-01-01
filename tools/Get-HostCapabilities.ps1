@@ -26,11 +26,27 @@ else {
             $json + [Environment]::NewLine,
             [System.Text.UTF8Encoding]::new($false)
         )
-        if ([System.IO.File]::Exists($absoluteOutputPath)) {
-            [System.IO.File]::Replace($temporaryPath, $absoluteOutputPath, $backupPath)
+        $writeCompleted = $false
+        for ($attempt = 0; $attempt -lt 4; $attempt++) {
+            try {
+                if ([System.IO.File]::Exists($absoluteOutputPath)) {
+                    [System.IO.File]::Replace($temporaryPath, $absoluteOutputPath, $backupPath)
+                }
+                else {
+                    [System.IO.File]::Move($temporaryPath, $absoluteOutputPath)
+                }
+                $writeCompleted = $true
+                break
+            }
+            catch [System.IO.IOException] {
+                if ($attempt -ge 3) {
+                    throw
+                }
+                Start-Sleep -Milliseconds 15
+            }
         }
-        else {
-            [System.IO.File]::Move($temporaryPath, $absoluteOutputPath)
+        if (-not $writeCompleted) {
+            throw 'Could not atomically publish the host capability report.'
         }
     }
     finally {

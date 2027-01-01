@@ -186,3 +186,18 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Exact-head Windows PowerShell 5.1 / PowerShell 7 CI pending. Synthetic host filesystem only; no Android guest/provider selected, installed or launched. Patch 018 remains NOT RUN.
 
 - Exact PR run [53148918211](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53148918211) passed on the merge commit containing Patch 045. Windows PowerShell 5.1 and PowerShell 7 both passed all five suites; the concurrent nested-directory regression passed under both interpreters.
+
+
+## Patch 046–047 — Unicode paths and concurrent atomic report publication (2027-01-01)
+- Branch: `work/patch-046-unicode-report-output-path-20270101`; PR #33 is open, draft, unmerged, stacked on Patch 045 PR #31.
+- Patch 046 added Unicode directory/file output coverage.
+- Patch 047 added bounded retry for transient `IOException` races in atomic replace/move and fixed the concurrency tests to require explicit writer success markers rather than treating PowerShell job state `Completed` as success.
+- Final PR merge-context CI run [53151179435](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53151179435) passed on final branch HEAD `d1520da368861c545d71720ae3267e3d51289c12`: Windows PowerShell 5.1 and PowerShell 7 both passed all adapter, boundary, observation, host-probe and output suites.
+- Unicode output, concurrent nested-directory creation, concurrent replacement, locked-destination preservation, and cleanup regressions passed.
+- Synthetic host filesystem only. No Android guest/provider selected, installed or launched; Patch 018 remains NOT RUN.
+
+## Resume — Patch 048
+- Start from the current Patch 047 branch HEAD and inspect PR #31/#33 plus exact-head CI.
+- Next repository-only candidate: verify output report cleanup and destination integrity when a retry exhausts its budget under a persistent sharing violation, with a deterministic injected filesystem seam rather than timing-only assumptions.
+- Keep runtime provider selection blocked and Patch 018 NOT RUN until the user selects/approves a guest and intended Windows host.
+- Do not merge PRs without explicit user approval.
