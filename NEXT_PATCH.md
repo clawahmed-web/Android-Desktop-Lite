@@ -81,3 +81,9 @@ The runtime adapter now reads at most 257 emitted candidates before rejecting ov
 
 ## Continuation after Patch 031
 Patch 031 adds only the candidate enumeration boundary regression and CI step. Continue the underlying Patch 021 provider selection only after the existing guest/backend licensing, Windows host virtualization and compatibility evidence gates are satisfied. Keep Patch 018 live guest acceptance NOT RUN until an approved guest and host are available. Do not treat simulated adapter CI as Android runtime proof.
+
+
+## Patch 032 — runtime guest observation contract
+Branch: work/patch-032-runtime-observation-contract-20270101.
+Added tests/RuntimeAdapter.Observation.Tests.ps1 and a workflow step requiring Runtime-mode start to receive a matching ready observation, stop to receive a matching exited observation, and a mismatched instance ID to be rejected. The callbacks are synthetic; no Android guest was launched. Exact-head CI pending.
+Resume: inspect both Windows PowerShell interpreter jobs and the observation step. Do not select or install a guest until provenance, license, redistribution and host prerequisites are approved. Patch 018 remains NOT RUN.
