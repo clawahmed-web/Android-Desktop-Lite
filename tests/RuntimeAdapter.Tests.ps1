@@ -7,6 +7,18 @@ foreach ($requiredText in @('schemaVersion', 'isSimulation', 'guest or backend',
 }
 
 $ErrorActionPreference = 'Stop'
+$moduleSource = [System.IO.File]::ReadAllText([System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\src\RuntimeAdapter\RuntimeAdapter.psm1')))
+if (-not $moduleSource.TrimEnd().EndsWith(')')) {
+    throw 'Runtime adapter module must end at its Export-ModuleMember declaration.'
+}
+
+$matrixPath = Join-Path $PSScriptRoot 'Invoke-RuntimeAdapterMatrix.ps1'
+$matrixSource = [System.IO.File]::ReadAllText([System.IO.Path]::GetFullPath($matrixPath))
+foreach ($requiredMatrixText in @('exactly two distinct', '$Executables.Count -ne 2', 'IsNullOrWhiteSpace', 'Select-Object -Unique', 'Start-Process', 'ArgumentList', '-Wait', '-PassThru', '-NoNewWindow', '.ExitCode')) {
+    if (-not $matrixSource.Contains($requiredMatrixText)) {
+        throw "Runtime adapter matrix guard is missing: $requiredMatrixText"
+    }
+}
 $modulePath = Join-Path $PSScriptRoot '..\src\RuntimeAdapter\RuntimeAdapter.psm1'
 Import-Module $modulePath -Force
 
@@ -59,6 +71,46 @@ $badCandidates = Get-AndroidDesktopLiteRuntimeCandidates -Adapter $badCandidateA
 if ($badCandidates.success -or $badCandidates.code -ne 'INVALID_ADAPTER_RESPONSE') {
     throw 'Malformed candidate records must be rejected.'
 }
+
+$nonScalarEnumerations = @(
+    { @{ id = @('array-id'); name = 'Array ID'; kind = 'guest' } },
+    { @{ id = 'object-name'; name = @{ label = 'Object name' }; kind = 'guest' } },
+    { @{ id = 'array-kind'; name = 'Array kind'; kind = @('guest') } },
+    { @{ id = 17; name = 'Numeric ID'; kind = 'guest' } },
+    { @{ id = 'boolean-name'; name = $true; kind = 'guest' } },
+    { @{ id = 'null-kind'; name = 'Null kind'; kind = $null } }
+)
+foreach ($nonScalarEnumeration in $nonScalarEnumerations) {
+    $nonScalarAdapter = New-AndroidDesktopLiteRuntimeAdapter -AdapterId 'fake-non-scalar' -Mode Simulation -Enumerate $nonScalarEnumeration -GetCapabilities $getCapabilities -Start $start -Stop $stop
+    $nonScalarCandidates = Get-AndroidDesktopLiteRuntimeCandidates -Adapter $nonScalarAdapter
+    if ($nonScalarCandidates.success -or $nonScalarCandidates.code -ne 'INVALID_ADAPTER_RESPONSE') {
+        throw 'Non-string candidate id, name, and kind values must be rejected before coercion.'
+    }
+}
+$invalidCandidateEnumerations = @(
+    { @{ id = ''; name = 'Empty ID'; kind = 'guest' } },
+    { @{ id = 'blank-name'; name = ' '; kind = 'guest' } },
+    { @{ id = 'unsupported-kind'; name = 'Unsupported'; kind = 'unknown' } },
+    { @{ id = ('a' * 81); name = 'Long ID'; kind = 'guest' } }
+)
+foreach ($invalidCandidateEnumeration in $invalidCandidateEnumerations) {
+    $invalidCandidateAdapter = New-AndroidDesktopLiteRuntimeAdapter -AdapterId 'fake-invalid-candidate' -Mode Simulation -Enumerate $invalidCandidateEnumeration -GetCapabilities $getCapabilities -Start $start -Stop $stop
+    $invalidCandidates = Get-AndroidDesktopLiteRuntimeCandidates -Adapter $invalidCandidateAdapter
+    if ($invalidCandidates.success -or $invalidCandidates.code -ne 'INVALID_ADAPTER_RESPONSE') {
+        throw 'Invalid candidate identifiers, names, or kinds must be rejected.'
+    }
+}
+$oversizedEnumeration = {
+    1..257 | ForEach-Object {
+        @{ id = ('guest-' + $_); name = ('Guest ' + $_); kind = 'guest' }
+    }
+}.GetNewClosure()
+$oversizedAdapter = New-AndroidDesktopLiteRuntimeAdapter -AdapterId 'fake-oversized' -Mode Simulation -Enumerate $oversizedEnumeration -GetCapabilities $getCapabilities -Start $start -Stop $stop
+$oversizedCandidates = Get-AndroidDesktopLiteRuntimeCandidates -Adapter $oversizedAdapter
+if ($oversizedCandidates.success -or $oversizedCandidates.code -ne 'INVALID_ADAPTER_RESPONSE') {
+    throw 'Candidate enumeration above the 256-item resource limit must be rejected.'
+}
+
 $capabilities = Get-AndroidDesktopLiteRuntimeCapabilities -Adapter $adapter -CandidateId 'fake-android-guest'
 if (-not $capabilities.success -or $capabilities.capabilities.guestBoot -ne 'unknown' -or -not $capabilities.isSimulation) {
     throw 'Capability reporting failed or did not identify simulated results.'
