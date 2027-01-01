@@ -215,9 +215,9 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Additional single-attempt-budget regression commit: `a15d104621fb9438a886ae746e0896a18d4e1a53`; added after the green run and NOT YET VERIFIED. Re-run the matrix on this updated source/test SHA before acceptance.
 
 
-## Patch 049 — publication cleanup error precedence (candidate; CI pending)
-- Added `Invoke-AtomicReportPublicationWithCleanup` and routed the host report writer through it.
-- Cleanup attempts both temporary and backup files even if the first deletion fails. A publication failure is rethrown unchanged and takes precedence over cleanup failures; when publication succeeds, cleanup failures remain visible.
-- Added deterministic callback tests for original publication error preservation, attempting both deletions, and cleanup-only failure reporting.
-- Branch: `work/patch-049-cleanup-error-preservation-20270101`; stacked on Patch 048 PR #34. Exact-head Windows PowerShell 5.1 / PowerShell 7 CI pending.
-- Synthetic temporary files only. Patch 018 live Android guest acceptance remains NOT RUN.
+## Patch 049 — publication cleanup error precedence (candidate; exact-head CI verified)
+- Added a cleanup-aware publication wrapper that attempts both temporary and backup artifact deletion.
+- Preserves the original publication exception when cleanup also fails; reports cleanup-only failures after both deletions are attempted.
+- Added deterministic tests for primary-error precedence, cleanup continuation, and cleanup-only failure reporting.
+- Exact-head Windows PowerShell 5.1 / PowerShell 7 CI passed in run 53167475898.
+- Synthetic local files only. Patch 018 remains NOT RUN.
