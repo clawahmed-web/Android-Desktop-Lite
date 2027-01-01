@@ -67,3 +67,9 @@ Run from the repository root on Windows:
 pwsh -NoLogo -NoProfile -File .\tests\Invoke-RuntimeAdapterMatrix.ps1
 ```
 The script invokes `RuntimeAdapter.Tests.ps1` once through Windows PowerShell 5.1 (`powershell.exe`) and once through PowerShell 7 (`pwsh.exe`). It fails if either executable is missing or either child test process exits non-zero. This is a local runner, not a CI result. Resume by running this exact script on a Windows host and recording both interpreter results against the exact source/test SHA.
+
+## Patch 029 — bound runtime candidate enumeration
+Branch: `work/patch-029-runtime-candidate-cap-20270101`.
+The adapter rejects enumeration results above 256 candidates before building normalized candidate objects. A 257-candidate simulated regression was added.
+Exact source/test SHA `259738d9b5d32a3565d1fbd43f59bba8858e13c3` passed [GitHub Actions run 53060412587](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53060412587) on Windows PowerShell 5.1 and PowerShell 7.
+PR [#13](https://github.com/clawahmed-web/Android-Desktop-Lite/pull/13) is unmerged. Production runtime selection and Patch 018 live guest acceptance remain blocked/NOT RUN.

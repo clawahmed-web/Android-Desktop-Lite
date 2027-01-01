@@ -23,3 +23,13 @@
 3. Continue the runtime provenance/licensing/host evidence gate. Keep Patch 018 guest acceptance NOT RUN until a guest and host are explicitly approved.
 
 Do not merge PRs without explicit user approval.
+
+## Current branch checkpoint — Patch 029
+- Branch: `work/patch-029-runtime-candidate-cap-20270101`
+- Exact source/test SHA: `259738d9b5d32a3565d1fbd43f59bba8858e13c3`
+- Runtime adapter enumeration rejects more than 256 candidates before allocating normalized candidate objects.
+- Added a simulated 257-candidate regression.
+- Exact-head GitHub Actions [run 53060412587](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53060412587) passed on Windows PowerShell 5.1 and PowerShell 7.
+- Simulated adapter contract only; no production Android guest/runtime selected, installed, or launched. Patch 018 remains NOT RUN.
+
+Resume from this branch. Keep runtime provenance, licensing, host readiness, and user approval gates closed until evidence exists. PR [#13](https://github.com/clawahmed-web/Android-Desktop-Lite/pull/13) is stacked on Patch 028 and remains unmerged.

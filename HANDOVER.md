@@ -81,3 +81,12 @@ Patch 018 is not complete. No approved guest is selected; test-host virtualizati
 - [Run 52604911568](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/52604911568).
 - The latest branch head after documentation updates is 61568d7bd8b69f16afc1ebedc7938813c2dcbf57; no new run is expected for handoff/progress-only changes.
 - This validates the evidence-gate unit tests only. It does not select, install, or launch an Android guest. Patch 018 live acceptance remains NOT RUN.
+
+## Patch 029 — runtime candidate enumeration cap
+- Branch: `work/patch-029-runtime-candidate-cap-20270101`
+- Exact source/test SHA: `259738d9b5d32a3565d1fbd43f59bba8858e13c3`
+- PR: [#13](https://github.com/clawahmed-web/Android-Desktop-Lite/pull/13)
+- Exact-head Windows matrix: [run 53060412587](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53060412587), PASS on Windows PowerShell 5.1 and PowerShell 7.
+- Change: reject more than 256 adapter candidates before normalization; regression supplies 257 simulated candidates.
+
+This validates the simulated adapter contract only. It does not prove an Android desktop guest or runtime works. Patch 018 remains NOT RUN; no runtime was selected, installed, or launched. Resume from the Patch 029 branch and keep the licensing/provenance/host approval gates closed until their evidence exists.
