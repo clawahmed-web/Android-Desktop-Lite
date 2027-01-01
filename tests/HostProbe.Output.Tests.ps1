@@ -26,6 +26,20 @@ try {
         throw 'Temporary and backup report files must be cleaned after a new report is created.'
     }
 
+    $nestedDirectory = Join-Path (Join-Path $tempRoot 'new-parent') 'reports'
+    $nestedTarget = Join-Path $nestedDirectory 'nested-report.json'
+    & $probePath -OutputPath $nestedTarget | Out-Null
+    if (-not [System.IO.Directory]::Exists($nestedDirectory)) {
+        throw 'A missing parent directory must be created for a report output path.'
+    }
+    $nestedReport = Get-Content -LiteralPath $nestedTarget -Raw | ConvertFrom-Json
+    if ($nestedReport.schemaVersion -ne 1 -or $null -eq $nestedReport.host) {
+        throw 'A report written beneath newly created parent directories must be complete JSON.'
+    }
+    if (@(Get-ChildItem -LiteralPath $nestedDirectory -Filter '*.tmp' -File).Count -ne 0 -or @(Get-ChildItem -LiteralPath $nestedDirectory -Filter '*.bak' -File).Count -ne 0) {
+        throw 'Temporary and backup files must be cleaned after nested report creation.'
+    }
+
     $lockedTarget = Join-Path $tempRoot 'locked-report.json'
     [System.IO.File]::WriteAllText($lockedTarget, 'preserve-this-report', [System.Text.UTF8Encoding]::new($false))
     $lockStream = [System.IO.File]::Open(
