@@ -1,0 +1,30 @@
+name: Runtime evidence gate tests
+
+on:
+  pull_request:
+    paths:
+      - 'src/RuntimeEvidence/**'
+      - 'tests/RuntimeEvidenceGate.Tests.ps1'
+      - '.github/workflows/runtime-evidence-gate.yml'
+  push:
+    branches:
+      - 'work/patch-021-runtime-evidence-gate-20261229'
+    paths:
+      - 'src/RuntimeEvidence/**'
+      - 'tests/RuntimeEvidenceGate.Tests.ps1'
+      - '.github/workflows/runtime-evidence-gate.yml'
+
+jobs:
+  evidence-gate:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [powershell, pwsh]
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run read-only evidence gate tests
+        run: ./tests/RuntimeEvidenceGate.Tests.ps1

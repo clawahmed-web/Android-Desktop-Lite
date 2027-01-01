@@ -46,3 +46,48 @@ To resume, the user must select a specific guest and provide an intended Windows
 Work Cloud can continue repository-only work while this PC is off, but it does not establish the state of this Windows host or by itself satisfy Patch 018's guest start/stop acceptance. See HANDOVER.md.
 
 Preflight documentation checkpoint: fb91b643a51f425bfbd27cd8edd27171b019c77c (https://github.com/clawahmed-web/Android-Desktop-Lite/commit/fb91b643a51f425bfbd27cd8edd27171b019c77c). Parent main: da4f547e057d126abf79b1cedafda1acf60b9487.
+
+## Patch 021 repository-only evidence gate checkpoint — 2026-12-29
+
+Branch: `work/patch-021-runtime-evidence-gate-20261229`; PR #6: https://github.com/clawahmed-web/Android-Desktop-Lite/pull/6.
+
+A pure evidence validator and synthetic tests have been added. It requires a pinned guest/backend pair, provenance hashes, distinct license and redistribution approvals, verified host virtualization/graphics, a performance baseline and explicit user approval. It does not start a runtime. The production provider remains BLOCKED and Patch 018 live guest acceptance remains NOT RUN. Check the Windows PowerShell 5.1 / PowerShell 7 workflow on the final source/test SHA before accepting this subtask.
+
+
+## Patch 028 — matrix runner input hardening
+Branch: `work/patch-028-matrix-input-guard-20270101`.
+The runner now requires exactly two distinct non-empty executable names and resets the native child exit-code variable before each invocation. Static regression checks were added to RuntimeAdapter.Tests.ps1.
+Implementation: `4c9c411d4a507618e1300d454e17726716e41815`; tests: `e7e248587c8433ff65054db1499ff79471f2c142`.
+Exact source/test SHA `f5ef868603478e0f916e9b65906d6aa01bbe1bf9` passed GitHub Actions run [53057686873](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53057686873) on Windows PowerShell 5.1 and PowerShell 7 (both exit code 0). The simulated adapter tests passed; this is not Android guest acceptance.
+
+## Patch 027 — local PowerShell matrix runner
+Branch: `work/patch-027-powershell-matrix-runner-20270101`.
+Run from the repository root on Windows:
+```powershell
+pwsh -NoLogo -NoProfile -File .\tests\Invoke-RuntimeAdapterMatrix.ps1
+```
+The script invokes `RuntimeAdapter.Tests.ps1` once through Windows PowerShell 5.1 (`powershell.exe`) and once through PowerShell 7 (`pwsh.exe`). It fails if either executable is missing or either child test process exits non-zero. This is a local runner, not a CI result. Resume by running this exact script on a Windows host and recording both interpreter results against the exact source/test SHA.
+
+## Patch 029 — bound runtime candidate enumeration
+Branch: `work/patch-029-runtime-candidate-cap-20270101`.
+The adapter rejects enumeration results above 256 candidates before building normalized candidate objects. A 257-candidate simulated regression was added.
+Exact source/test SHA `259738d9b5d32a3565d1fbd43f59bba8858e13c3` passed [GitHub Actions run 53060412587](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53060412587) on Windows PowerShell 5.1 and PowerShell 7.
+PR [#13](https://github.com/clawahmed-web/Android-Desktop-Lite/pull/13) is unmerged. Production runtime selection and Patch 018 live guest acceptance remain blocked/NOT RUN.
+
+
+## Patch 030 — streaming enumeration bound
+The runtime adapter now reads at most 257 emitted candidates before rejecting over-limit enumeration. This bounds materialization even when an adapter emits a much larger pipeline. Existing 257-candidate regression covers rejection at the first over-limit item. Exact-head CI pending. No production guest selected or launched; Patch 018 remains NOT RUN.
+
+
+## Continuation after Patch 031
+Patch 031 adds only the candidate enumeration boundary regression and CI step. Continue the underlying Patch 021 provider selection only after the existing guest/backend licensing, Windows host virtualization and compatibility evidence gates are satisfied. Keep Patch 018 live guest acceptance NOT RUN until an approved guest and host are available. Do not treat simulated adapter CI as Android runtime proof.
+
+
+## Patch 032 — runtime guest observation contract
+Branch: work/patch-032-runtime-observation-contract-20270101.
+Added tests/RuntimeAdapter.Observation.Tests.ps1 and the two-version matrix runner now executes all three adapter suites under both Windows PowerShell 5.1 and PowerShell 7, including matching ready/exited observations and mismatched instance rejection. The callbacks are synthetic; no Android guest was launched. Exact-head CI pending.
+Resume: inspect both Windows PowerShell interpreter jobs and the observation step. Do not select or install a guest until provenance, license, redistribution and host prerequisites are approved. Patch 018 remains NOT RUN.
+
+
+## Patch 034 — next safe continuation
+Resume from Patch 033 branch `work/patch-033-observation-candidate-identity-20270101` and its exact test evidence. Add the next narrowly scoped runtime-adapter regression only if it closes a distinct contract gap. Keep the production guest/provider selection blocked until provenance, license, redistribution and intended Windows host evidence are complete. Patch 018 live guest acceptance remains NOT RUN; do not download/install a runtime or change host settings.

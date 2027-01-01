@@ -97,26 +97,38 @@ function Get-AndroidDesktopLiteRuntimeCandidates {
     $isSimulation = ([string](Get-AndroidDesktopLiteRuntimeProperty $Adapter 'mode') -eq 'Simulation')
     try {
         $enumerate = Get-AndroidDesktopLiteRuntimeProperty $Adapter 'enumerate'
-        $rawCandidates = @(& $enumerate)
+        $rawCandidates = @(& $enumerate | Select-Object -First 257)
     }
     catch {
         return New-AndroidDesktopLiteRuntimeResult -Operation 'enumerate' -AdapterId $adapterId -IsSimulation $isSimulation -Code 'ADAPTER_FAILURE'
     }
 
+    if ($rawCandidates.Count -gt 256) {
+        return New-AndroidDesktopLiteRuntimeResult -Operation 'enumerate' -AdapterId $adapterId -IsSimulation $isSimulation -Code 'INVALID_ADAPTER_RESPONSE'
+    }
+
     $candidates = [System.Collections.Generic.List[object]]::new()
     $seenIds = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
     foreach ($raw in $rawCandidates) {
-        $id = [string](Get-AndroidDesktopLiteRuntimeProperty $raw 'id')
-        $name = [string](Get-AndroidDesktopLiteRuntimeProperty $raw 'name')
-        $kind = [string](Get-AndroidDesktopLiteRuntimeProperty $raw 'kind')
-        if ($id -notmatch '^[a-z0-9]+(?:-[a-z0-9]+)*$' -or
-            [string]::IsNullOrWhiteSpace($name) -or
-            $kind -notin @('guest', 'backend') -or
-            -not $seenIds.Add($id)) {
+        $rawId = Get-AndroidDesktopLiteRuntimeProperty $raw 'id'
+        $rawName = Get-AndroidDesktopLiteRuntimeProperty $raw 'name'
+        $rawKind = Get-AndroidDesktopLiteRuntimeProperty $raw 'kind'
+        # Validate adapter-provided scalar types before conversion.
+        if ($rawId -isnot [string] -or $rawName -isnot [string] -or $rawKind -isnot [string]) {
+            return New-AndroidDesktopLiteRuntimeResult -Operation 'enumerate' -AdapterId $adapterId -IsSimulation $isSimulation -Code 'INVALID_ADAPTER_RESPONSE'
+        }
+        $id = $rawId
+        $name = $rawName
+        $kind = $rawKind
+        if ($id -notmatch '^[a-z0-9]+(?:-[a-z0-9]+)*$' -or $id.Length -gt 80 -or [string]::IsNullOrWhiteSpace($name) -or $name.Length -gt 120 -or $kind -notin @('guest', 'backend')) {
+            return New-AndroidDesktopLiteRuntimeResult -Operation 'enumerate' -AdapterId $adapterId -IsSimulation $isSimulation -Code 'INVALID_ADAPTER_RESPONSE'
+        }
+        if (-not $seenIds.Add($id)) {
             return New-AndroidDesktopLiteRuntimeResult -Operation 'enumerate' -AdapterId $adapterId -IsSimulation $isSimulation -Code 'INVALID_ADAPTER_RESPONSE'
         }
         $candidates.Add([pscustomobject]@{ id = $id; name = $name; kind = $kind })
     }
+
     return New-AndroidDesktopLiteRuntimeResult -Operation 'enumerate' -AdapterId $adapterId -IsSimulation $isSimulation -Success $true -Code 'OK' -State 'available' -Candidates $candidates.ToArray()
 }
 

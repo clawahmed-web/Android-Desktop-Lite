@@ -64,3 +64,29 @@ Verified preparation commit on main: [34911ff](https://github.com/clawahmed-web/
 
 Verified Patch 020 commit on main: [33e2c08](https://github.com/clawahmed-web/Android-Desktop-Lite/commit/33e2c08e8be23aa2ca66360120e2a5c745308f73).
 Patch 018 is not complete. No approved guest is selected; test-host virtualization is unverified and all guest lifecycle checks are NOT RUN. Follow [the live test procedure](tests/runtime-poc/START_STOP.md) when the approved guest and host are ready. Patch 019's offline [measurement protocol](docs/decisions/runtime-performance-baseline.md) and calculator are complete on main at [9230f90](https://github.com/clawahmed-web/Android-Desktop-Lite/commit/9230f90f2bf1f75426169eb10cbe902e3d74ddc8). [Patch 020's decision](docs/decisions/runtime-selection.md) defers selection. The [adapter contract](docs/decisions/runtime-adapter-contract.md) documents Patch 021's tested observations and deadline contract. If the next host already has Android Emulator and one selected AOSP x86_64 AVD, run the [reference check](docs/decisions/android-emulator-reference-check.md) to record the precise installed revisions. To finish Patch 021, choose the approved guest/backend pair and supply its real readiness and exit observations.
+
+## Patch 021 provenance URL hardening — 2026-12-29
+
+- Runtime evidence source now rejects HTTPS provenance URLs containing user-info credentials or fragments, in addition to requiring an absolute HTTPS URL and host.
+- Added regression cases for credential-bearing and fragment-bearing URLs.
+- Source commit: 0efd51a9d0db5790e081b4236f61e186c4e6219b
+- Test commit: 5fc2ffb92fb0ef0cceabdc0b3747c74475ecae37
+- Earlier Windows PowerShell 5.1 / PowerShell 7 CI passed on source/test/workflow SHA 6472b77131d347874126bed155e8dfc370085bf1 (run 52594655483). This later source/test change requires a fresh exact-head run.
+- The evidence gate still never launches a runtime. Runtime selection remains blocked; Patch 018 live guest acceptance remains NOT RUN.
+
+ 
+## Patch 021 follow-up CI result — 2026-12-29
+
+- Windows PowerShell 5.1 and PowerShell 7 workflow run 52604911568 completed successfully on the exact source/test checkpoint 5fc2ffb92fb0ef0cceabdc0b3747c74475ecae37.
+- [Run 52604911568](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/52604911568).
+- The latest branch head after documentation updates is 61568d7bd8b69f16afc1ebedc7938813c2dcbf57; no new run is expected for handoff/progress-only changes.
+- This validates the evidence-gate unit tests only. It does not select, install, or launch an Android guest. Patch 018 live acceptance remains NOT RUN.
+
+## Patch 029 — runtime candidate enumeration cap
+- Branch: `work/patch-029-runtime-candidate-cap-20270101`
+- Exact source/test SHA: `259738d9b5d32a3565d1fbd43f59bba8858e13c3`
+- PR: [#13](https://github.com/clawahmed-web/Android-Desktop-Lite/pull/13)
+- Exact-head Windows matrix: [run 53060412587](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53060412587), PASS on Windows PowerShell 5.1 and PowerShell 7.
+- Change: reject more than 256 adapter candidates before normalization; regression supplies 257 simulated candidates.
+
+This validates the simulated adapter contract only. It does not prove an Android desktop guest or runtime works. Patch 018 remains NOT RUN; no runtime was selected, installed, or launched. Resume from the Patch 029 branch and keep the licensing/provenance/host approval gates closed until their evidence exists.
