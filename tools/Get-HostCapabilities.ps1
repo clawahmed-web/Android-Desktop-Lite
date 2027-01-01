@@ -19,6 +19,7 @@ else {
         [System.IO.Directory]::CreateDirectory($parentDirectory) | Out-Null
     }
     $temporaryPath = Join-Path $parentDirectory ('.' + [System.IO.Path]::GetFileName($absoluteOutputPath) + '.' + [guid]::NewGuid().ToString('N') + '.tmp')
+    $backupPath = $temporaryPath + '.bak'
     try {
         [System.IO.File]::WriteAllText(
             $temporaryPath,
@@ -26,7 +27,7 @@ else {
             [System.Text.UTF8Encoding]::new($false)
         )
         if ([System.IO.File]::Exists($absoluteOutputPath)) {
-            [System.IO.File]::Replace($temporaryPath, $absoluteOutputPath, $null)
+            [System.IO.File]::Replace($temporaryPath, $absoluteOutputPath, $backupPath)
         }
         else {
             [System.IO.File]::Move($temporaryPath, $absoluteOutputPath)
@@ -35,6 +36,9 @@ else {
     finally {
         if ([System.IO.File]::Exists($temporaryPath)) {
             [System.IO.File]::Delete($temporaryPath)
+        }
+        if ([System.IO.File]::Exists($backupPath)) {
+            [System.IO.File]::Delete($backupPath)
         }
     }
     Write-Output "Wrote host capability report to $absoluteOutputPath"
