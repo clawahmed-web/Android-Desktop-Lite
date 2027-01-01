@@ -166,6 +166,6 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Added a regression for writing a report beneath a two-level parent directory that does not yet exist.
 - Requires parent-directory creation, valid versioned JSON output, and cleanup of temporary/backup files.
 - Test commit: `15d366c1406c9c7494f00d4ae54f7061ccea3521`.
-- Exact Windows PowerShell 5.1 / PowerShell 7 matrix pending. No local PowerShell execution claimed.
+- Windows PowerShell 5.1 / PowerShell 7 matrix passed on code/test SHA `15d366c1406c9c7494f00d4ae54f7061ccea3521` in run `53145560999`. Exact docs-updated HEAD `231ef9a73a6d5eeca37cfab7c75f1e4ac3cde087` PR run `53145583018` remains in progress at last check.
 - Synthetic host filesystem only; no Android guest/provider selected, installed or launched. Patch 018 remains NOT RUN.
 - Handoff: `docs/handoff-patch-043-create-missing-output-directory-20270101.md`.
