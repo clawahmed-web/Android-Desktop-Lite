@@ -38,3 +38,14 @@ Test partial report write failure and verify the previous destination remains un
 Verify backup cleanup after successful replacement. A cleanup failure must be reported without reverting or corrupting the newly published report.
 
 Current branch: `work/patch-050-write-failure-preservation-v2-20270101`, stacked on Patch 049 PR #35. Keep both PRs open and unmerged pending owner review.
+
+
+## Patch 051 — backup cleanup after successful publication
+- Added regression coverage for backup deletion failure after the new report is already published.
+- The test requires error visibility, temporary cleanup, and preservation of the new destination without rollback.
+- Exact-head Windows PowerShell 5.1 / PowerShell 7 CI pending.
+
+## Next checkpoint — Patch 052
+Inspect the publication wrapper for cleanup-path invariants and add a regression proving cleanup of the temporary artifact is still attempted when backup cleanup fails after successful publication. Keep the guest/runtime acceptance boundary unchanged.
+
+Current branch: `work/patch-051-backup-cleanup-after-publish-20270101`, based on Patch 050 PR #37. Keep PRs open and unmerged pending owner review.
