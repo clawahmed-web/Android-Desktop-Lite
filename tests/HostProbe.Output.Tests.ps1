@@ -92,7 +92,25 @@ try {
     }
     if (@(Get-ChildItem -LiteralPath $tempRoot -Filter '*.tmp' -File).Count -ne 0 -or @(Get-ChildItem -LiteralPath $tempRoot -Filter '*.bak' -File).Count -ne 0) {
         throw 'Temporary and backup files must be cleaned after a parent-path collision.'
+    }    $invalidNameTarget = Join-Path $tempRoot 'invalid<name>.json'
+    $invalidNameFailed = $false
+    try {
+        & $probePath -OutputPath $invalidNameTarget | Out-Null
     }
+    catch {
+        $invalidNameFailed = $true
+    }
+    if (-not $invalidNameFailed) {
+        throw 'An output path containing an invalid Windows filename character must fail.'
+    }
+    if ([System.IO.File]::Exists($invalidNameTarget)) {
+        throw 'An invalid output path must not create a report file.'
+    }
+    if (@(Get-ChildItem -LiteralPath $tempRoot -Filter '*.tmp' -File).Count -ne 0 -or @(Get-ChildItem -LiteralPath $tempRoot -Filter '*.bak' -File).Count -ne 0) {
+        throw 'Temporary and backup files must be cleaned after an invalid output path.'
+    }
+
+
 }
 finally {
     if ([System.IO.Directory]::Exists($tempRoot)) {
