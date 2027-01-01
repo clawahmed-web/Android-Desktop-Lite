@@ -305,10 +305,15 @@ function Invoke-AndroidDesktopLiteRuntimeTransition {
         return New-AndroidDesktopLiteRuntimeResult -Operation $Operation -AdapterId $adapterId -IsSimulation $isSimulation -Code 'INVALID_ADAPTER_RESPONSE' -CandidateId $CandidateId
     }
     $success = Get-AndroidDesktopLiteRuntimeProperty $raw[0] 'success'
-    $code = [string](Get-AndroidDesktopLiteRuntimeProperty $raw[0] 'code')
-    $state = [string](Get-AndroidDesktopLiteRuntimeProperty $raw[0] 'state')
+    $rawCode = Get-AndroidDesktopLiteRuntimeProperty $raw[0] 'code'
+    $rawState = Get-AndroidDesktopLiteRuntimeProperty $raw[0] 'state'
+    if ($success -isnot [bool] -or $rawCode -isnot [string] -or $rawState -isnot [string]) {
+        return New-AndroidDesktopLiteRuntimeResult -Operation $Operation -AdapterId $adapterId -IsSimulation $isSimulation -Code 'INVALID_ADAPTER_RESPONSE' -CandidateId $CandidateId
+    }
+    $code = $rawCode
+    $state = $rawState
     $validStates = @('running', 'stopped', 'failed', 'unknown')
-    if ($success -isnot [bool] -or $state -notin $validStates -or
+    if ($state -notin $validStates -or
         ($success -and ($code -ne 'OK' -or $state -ne $(if ($Operation -eq 'start') { 'running' } else { 'stopped' }))) -or
         (-not $success -and $code -notin @('ADAPTER_FAILURE', 'INVALID_TRANSITION'))) {
         return New-AndroidDesktopLiteRuntimeResult -Operation $Operation -AdapterId $adapterId -IsSimulation $isSimulation -Code 'INVALID_ADAPTER_RESPONSE' -CandidateId $CandidateId

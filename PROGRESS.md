@@ -102,3 +102,11 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Handoff: `docs/handoff-patch-038-observation-state-type.md`.
 - Exact-head Windows PowerShell 5.1 / PowerShell 7 CI is required; no local PowerShell execution or real Android guest launch is claimed.
 - Patch 018 remains NOT RUN; runtime/provider approval and intended-host evidence remain outstanding.
+
+
+## Patch 039 — strict transition scalar types (2027-01-01)
+- Runtime transition responses now require success to be Boolean and code/state to be actual strings before any string conversion. Collection-valued fields can no longer collapse to a valid-looking single token.
+- Added synthetic regressions for collection-valued code and state in tests/RuntimeAdapter.Observation.Tests.ps1.
+- Exact-head Windows PowerShell 5.1 / PowerShell 7 CI is pending. This does not select or launch a production Android guest.
+- Patch 018 remains NOT RUN; runtime selection, licensing and intended-host evidence gates remain unchanged.
+- Resume: inspect exact Patch 039 matrix result and fix any PowerShell compatibility issue before continuing.
