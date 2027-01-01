@@ -9,6 +9,7 @@ on:
       - 'tests/RuntimeAdapter.Observation.Tests.ps1'
       - 'tests/HostProbe.Tests.ps1'
       - 'tests/HostProbe.Output.Tests.ps1'
+      - 'tests/AtomicReportPublisher.Tests.ps1'
       - 'src/HostProbe/**'
       - 'tools/Get-HostCapabilities.ps1'
       - 'tests/Invoke-RuntimeAdapterMatrix.ps1'

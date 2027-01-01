@@ -1,4 +1,4 @@
-## Next checkpoint — Patch 048
+## Next checkpoint — Patch 049
 
 Current branch: `work/patch-046-unicode-report-output-path-20270101`
 Current PR: [#33](https://github.com/clawahmed-web/Android-Desktop-Lite/pull/33), stacked on Patch 045 PR #31. Both remain open, draft, and unmerged.
@@ -8,8 +8,14 @@ Current PR: [#33](https://github.com/clawahmed-web/Android-Desktop-Lite/pull/33)
 - Patch 047: bounded retry for transient atomic replace/move races and explicit success-marker assertions for concurrent PowerShell jobs.
 - Final merge-context CI [run 53151179435](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53151179435) passed on `d1520da368861c545d71720ae3267e3d51289c12`: Windows PowerShell 5.1 and PowerShell 7 passed all suites.
 
-### Patch 048 candidate
-Add deterministic coverage for persistent destination sharing violations after the atomic publication retry budget is exhausted. Prefer an injected seam or controlled file-sharing lock; prove the previous destination remains intact and all temporary/backup files are removed. Do not rely on flaky timing.
+### Patch 048 — deterministic publication retry exhaustion
+- Extracted the bounded IOException retry loop into `src/HostProbe/AtomicReportPublisher.psm1` with a private publish callback seam.
+- Added deterministic tests for exactly four persistent failures, early success on the third attempt, preservation of the prior destination on exhausted retries, and immediate propagation of non-I/O failures.
+- Added the suite to the Windows PowerShell 5.1 / PowerShell 7 matrix.
+- Exact-head CI is pending. No Android guest was selected or launched; Patch 018 remains NOT RUN.
+
+### Patch 049 candidate
+Review report publication cleanup and ensure temporary/backup deletion failures do not mask the original publish error; add deterministic cleanup error handling without weakening preservation of the previous destination.
 
 ### Hard constraints
 - Continue only from the latest branch HEAD; keep PRs stacked and unmerged.
