@@ -117,6 +117,31 @@ try {
         throw 'Cleanup-only failure must be reported after both artifacts are attempted.'
     }
 
+
+    [System.IO.File]::WriteAllText($destination, 'preserve-before-write-failure')
+    if ([System.IO.File]::Exists($temporary)) { [System.IO.File]::Delete($temporary) }
+    if ([System.IO.File]::Exists($backup)) { [System.IO.File]::Delete($backup) }
+    $writeFailurePreserved = $false
+    try {
+        Invoke-AtomicReportPublicationWithCleanup -TemporaryPath $temporary -DestinationPath $destination -BackupPath $backup -Publish {
+            param($temporaryPath, $destinationPath, $backupPath)
+            [System.IO.File]::WriteAllText($temporaryPath, 'partial-report')
+            throw [System.IO.IOException]::new('injected report write failure')
+        }
+    }
+    catch [System.IO.IOException] {
+        $writeFailurePreserved = $_.Exception.Message -eq 'injected report write failure'
+    }
+    if (-not $writeFailurePreserved) {
+        throw 'A report write failure must remain the primary surfaced exception.'
+    }
+    if ([System.IO.File]::ReadAllText($destination) -ne 'preserve-before-write-failure') {
+        throw 'A report write failure must not change the previous destination.'
+    }
+    if ([System.IO.File]::Exists($temporary) -or [System.IO.File]::Exists($backup)) {
+        throw 'Partial temporary and backup artifacts must be cleaned after a write failure.'
+    }
+
     Write-Output 'AtomicReportPublisher tests passed.'
 }
 finally {
