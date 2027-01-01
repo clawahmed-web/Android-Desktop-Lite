@@ -168,3 +168,8 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Handover: `docs/HANDOVER_PATCH_043.md`.
 - Exact-head Windows PowerShell 5.1 / PowerShell 7 CI pending. Synthetic filesystem only; no Android guest/provider selected, installed or launched; Patch 018 remains NOT RUN.
 - Resume: verify both interpreter jobs on the final branch HEAD.
+
+### Patch 043 verification update
+- Code/test SHA `d985386868e800b7c6a661e177ae9ddfcc1ebbbe` passed GitHub Actions run [53142831844](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53142831844).
+- Both Windows PowerShell 5.1 and PowerShell 7 completed all five suites successfully.
+- Exact docs-updated HEAD requires one final matrix run. Patch 018 remains NOT RUN; no production Android guest was launched.
