@@ -121,6 +121,9 @@ try {
         if (@($nestedWriters | Where-Object State -eq 'Completed').Count -lt 1) {
             throw 'At least one concurrent nested-directory report writer must succeed.'
         }
+        if (@($nestedWriters | Where-Object { $_.State -ne 'Completed' -or $_.Error.Count -gt 0 }).Count -ne 0) {
+            throw 'Every concurrent nested-directory writer must complete without a background job error.'
+        }
     }
     finally {
         $nestedWriters | Stop-Job -ErrorAction SilentlyContinue
@@ -151,6 +154,9 @@ try {
         $completedWriters = @($writers | Where-Object State -eq 'Completed').Count
         if ($completedWriters -lt 1) {
             throw 'At least one concurrent atomic report writer must succeed.'
+        }
+        if (@($writers | Where-Object { $_.State -ne 'Completed' -or $_.Error.Count -gt 0 }).Count -ne 0) {
+            throw 'Every concurrent atomic report writer must complete without a background job error.'
         }
     }
     finally {
