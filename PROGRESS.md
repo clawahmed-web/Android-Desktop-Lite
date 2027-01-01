@@ -229,3 +229,10 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Branch: `work/patch-050-write-failure-preservation-v2-20270101`, stacked on Patch 049 PR #35.
 - Exact-head Windows PowerShell 5.1 / PowerShell 7 CI pending.
 - Synthetic local files only. No Android guest/runtime selected, installed or launched; Patch 018 remains NOT RUN.
+
+
+## Patch 051 — backup cleanup after successful publication (2027-01-01)
+- Added a deterministic cleanup-failure regression after a successful publication callback.
+- Verifies the cleanup error is surfaced, temporary cleanup still occurs, and the newly published destination is not reverted or corrupted.
+- Exact-head Windows PowerShell 5.1 / PowerShell 7 CI pending. Synthetic host filesystem only; Patch 018 remains NOT RUN.
+- Branch: `work/patch-051-backup-cleanup-after-publish-20270101`.
