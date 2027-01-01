@@ -45,3 +45,4 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Extended the Windows PowerShell 5.1 / PowerShell 7 workflow to execute the boundary regression after the existing adapter matrix.
 - Exact-head CI is pending. Tests use a simulated adapter; no production Android guest/runtime is claimed.
 - Resume: inspect both interpreter results and the boundary step logs. Keep guest/provider approval and Patch 018 acceptance gates closed.
+- Exact-head PR workflow [run 53074072512](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53074072512) completed successfully: Windows PowerShell 5.1/PowerShell 7 matrix and 256/257 boundary regression both passed. Simulation-only; no production guest launched.
