@@ -87,3 +87,10 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Implementation/test commit: `18e146fb4446c05bb481b6e2dc50201d5ab1a02e`.
 - Handoff: `docs/handoff-patch-036-stop-instance-identity.md` (commit `7530d669decbd86798b71a55d30ea073cc2334d4`).
 - Exact-head Windows PowerShell 5.1 / PowerShell 7 CI pending. No production guest selected or launched; Patch 018 remains NOT RUN.
+
+
+## Patch 037 — malformed observation identity regressions
+- Added negative tests rejecting array-valued candidate identity and empty guest instance GUID in Runtime observations.
+- The source guard already rejects these malformed values; this patch adds explicit regression coverage.
+- Exact-head PowerShell matrix pending. Synthetic tests only; no real guest launch. Patch 018 remains NOT RUN.
+- Handoff: `docs/handoff-patch-037-observation-shape-guard.md`.
