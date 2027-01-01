@@ -49,3 +49,7 @@ Current branch: `work/patch-050-write-failure-preservation-v2-20270101`, stacked
 Inspect the publication wrapper for cleanup-path invariants and add a regression proving cleanup of the temporary artifact is still attempted when backup cleanup fails after successful publication. Keep the guest/runtime acceptance boundary unchanged.
 
 Current branch: `work/patch-051-backup-cleanup-after-publish-20270101`, based on Patch 050 PR #37. Keep PRs open and unmerged pending owner review.
+
+
+## Patch 051 CI correction
+- Keep the backup-cleanup regression inside the test harness `try` scope, before the success marker and `finally` cleanup. The initial run failed because the temporary root had already been removed; the test placement is corrected and exact-head CI must rerun.
