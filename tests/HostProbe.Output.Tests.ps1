@@ -1,0 +1,35 @@
+$ErrorActionPreference = 'Stop'
+$root = Split-Path -Parent $PSScriptRoot
+$probePath = Join-Path $root 'tools\Get-HostCapabilities.ps1'
+$tempRoot = Join-Path ([System.IO.Path]::GetTempPath()) ('AndroidDesktopLite-HostReport-' + [guid]::NewGuid().ToString('N'))
+[System.IO.Directory]::CreateDirectory($tempRoot) | Out-Null
+
+try {
+    $target = Join-Path $tempRoot 'host-capabilities.json'
+    [System.IO.File]::WriteAllText($target, 'previous-report', [System.Text.UTF8Encoding]::new($false))
+    & $probePath -OutputPath $target | Out-Null
+    $report = Get-Content -LiteralPath $target -Raw | ConvertFrom-Json
+    if ($report.schemaVersion -ne 1 -or $null -eq $report.host -or $null -eq $report.limitations) {
+        throw 'Replacing an existing report must leave a complete versioned JSON report.'
+    }
+    if (@(Get-ChildItem -LiteralPath $tempRoot -Filter '*.tmp' -File).Count -ne 0) {
+        throw 'Temporary report files must be cleaned after a successful replacement.'
+    }
+
+    $newTarget = Join-Path $tempRoot 'first-report.json'
+    & $probePath -OutputPath $newTarget | Out-Null
+    $newReport = Get-Content -LiteralPath $newTarget -Raw | ConvertFrom-Json
+    if ($newReport.schemaVersion -ne 1) {
+        throw 'Creating a new report must produce a complete versioned JSON document.'
+    }
+    if (@(Get-ChildItem -LiteralPath $tempRoot -Filter '*.tmp' -File).Count -ne 0) {
+        throw 'Temporary report files must be cleaned after a new report is created.'
+    }
+}
+finally {
+    if ([System.IO.Directory]::Exists($tempRoot)) {
+        [System.IO.Directory]::Delete($tempRoot, $true)
+    }
+}
+
+Write-Output 'PASS: host capability report writes are atomic and leave no temporary files.'
