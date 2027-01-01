@@ -136,3 +136,6 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Test commit: `3db0a95a0a033a4547f314b6e7511defc015bb70`.
 - Exact Windows PowerShell 5.1 / PowerShell 7 matrix verification is pending; no PowerShell interpreter is available in this Linux harness.
 - This is a synthetic file-system regression only. No production Android guest/provider was selected, installed or launched; Patch 018 remains NOT RUN.
+
+- Exact branch-head Windows CI run [53139572493](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53139572493) passed on final docs-updated HEAD `5a7b29b8fc0cd76915af51eb2bddfe24be3171bc`; the PowerShell 5.1 / PowerShell 7 matrix job completed successfully.
+- This verifies the synthetic PowerShell regression matrix only. Patch 018 remains NOT RUN.
