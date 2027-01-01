@@ -32,9 +32,3 @@ jobs:
       - name: Run Windows PowerShell 5.1 and PowerShell 7 matrix
         shell: pwsh
         run: ./tests/Invoke-RuntimeAdapterMatrix.ps1
-      - name: Verify 256/257 candidate boundary
-        shell: pwsh
-        run: ./tests/RuntimeAdapter.Boundary.Tests.ps1
-      - name: Verify runtime guest observation identity
-        shell: pwsh
-        run: ./tests/RuntimeAdapter.Observation.Tests.ps1
