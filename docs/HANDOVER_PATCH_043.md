@@ -13,3 +13,8 @@ Exact-head Windows PowerShell 5.1 / PowerShell 7 matrix is pending. This is synt
 
 ## Resume
 Inspect both interpreter results on the final branch SHA. Fix any cross-version failure before adding another patch. Keep runtime selection blocked until licensing, redistribution and intended Windows host evidence are approved.
+
+## Verification update
+- GitHub Actions run [53142831844](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53142831844) passed on code/test SHA `d985386868e800b7c6a661e177ae9ddfcc1ebbbe`.
+- The Windows PowerShell 5.1 and PowerShell 7 matrix both passed all five suites, including `HostProbe.Output.Tests.ps1` with invalid filename, parent-file collision, directory target, locked destination and cleanup cases.
+- Exact docs-updated branch-head verification is still required after this handover update. No Android guest/runtime test was run.
