@@ -17,6 +17,8 @@ Commits:
 - Progress: e7e41a77c8a76fcccd4dfaf73c3e5fbc8f24b028
 - Next patch: 5caa6e9a013da515185039aa51ac1df10eb3f20c
 
-Verification: Windows CI pending. No PowerShell execution in this Linux environment. The test is designed to run in both supported Windows interpreters. No Android Guest was selected, installed or launched; no host boot/security settings were changed. Patch 018 remains NOT RUN.
+Verification: first Windows matrix run `53137426462` failed in HostProbe.Output.Tests.ps1 because File.Replace rejected a null backup path under both PowerShell 5.1 and 7. The Runtime Adapter suites and HostProbe.Tests.ps1 passed. The implementation was corrected to supply a unique backup path and clean it in finally; the output test now checks `.tmp` and `.bak` cleanup. A corrected exact-head matrix is pending. No local PowerShell execution is claimed. No Android Guest was selected, installed or launched; no host boot/security settings were changed. Patch 018 remains NOT RUN.
 
 Resume: inspect exact-head matrix jobs. If `File.Replace` behaves differently on the runner, fix only the atomic output path and rerun both interpreters. Keep Patch 021 provider selection blocked pending license/provenance and intended-host evidence.
+
+Correction commits: source df630b4642720ac45c8470df79fb8950285187ca; output test b4b0bcc6d86c8d6918a9539e322bc6b779d92a27. Progress update: 62243ab419184c59b3882c386f2fc9af3b20ec8c. Next-patch update: e1cd82e73663e853267863373d60e16456449779.
