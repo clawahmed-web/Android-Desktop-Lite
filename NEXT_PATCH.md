@@ -106,3 +106,10 @@ The initial matrix `53137426462` failed because `System.IO.File.Replace` rejecte
 ## Patch 040 — current continuation
 Branch: `work/patch-040-atomic-report-failure-cleanup-20270101`; PR #25 is open and unmerged.
 The output regression now locks an existing report with `FileShare.None`, verifies that replacement fails closed, checks the previous report remains byte-for-byte unchanged, and checks temporary/backup cleanup. Exact Windows PowerShell 5.1 and PowerShell 7 matrix is pending. Do not treat this synthetic file-system test as Android guest acceptance; Patch 018 remains NOT RUN.
+
+## Patch 043 — invalid Windows output filename regression
+Branch: `work/patch-043-invalid-output-path-regression-20270101`.
+The host capability output regression now covers a destination containing the invalid Windows filename character `<`. It requires a failed write, no destination file, and no leftover temporary or backup files.
+Test commit: `d985386868e800b7c6a661e177ae9ddfcc1ebbbe`.
+Exact-head Windows PowerShell 5.1 / PowerShell 7 CI is pending. This does not change the production Android runtime gate; Patch 018 remains NOT RUN and runtime selection remains blocked pending approved guest, licensing, redistribution and host evidence.
+Resume by inspecting the exact-head matrix and correcting any failure before proceeding.
