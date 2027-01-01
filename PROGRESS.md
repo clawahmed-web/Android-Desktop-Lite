@@ -94,3 +94,11 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - The source guard already rejects these malformed values; this patch adds explicit regression coverage.
 - Exact-head PowerShell matrix pending. Synthetic tests only; no real guest launch. Patch 018 remains NOT RUN.
 - Handoff: `docs/handoff-patch-037-observation-shape-guard.md`.
+
+
+## Patch 038 — observation state scalar guard (2027-01-01)
+- Added a negative regression proving that an array-valued `state` observation is rejected even when it contains the token `ready`.
+- Implementation/test commit: `426be8f7013b1b4a712956e0cf12164cd2b1dabe`.
+- Handoff: `docs/handoff-patch-038-observation-state-type.md`.
+- Exact-head Windows PowerShell 5.1 / PowerShell 7 CI is required; no local PowerShell execution or real Android guest launch is claimed.
+- Patch 018 remains NOT RUN; runtime/provider approval and intended-host evidence remain outstanding.

@@ -64,3 +64,12 @@ $emptyInstance = Start-AndroidDesktopLiteRuntime -Adapter $emptyInstanceAdapter 
 if ($emptyInstance.success -or $emptyInstance.code -ne 'INVALID_ADAPTER_RESPONSE') { throw 'An empty guest instance identity must be rejected.' }
 
 Write-Output 'PASS: runtime-mode start/stop requires matching candidate and guest-instance observations.'
+
+# Patch 038: reject collection-valued state observations even when they contain "ready".
+$malformedStateObserve = {
+    param($candidate, $operation, $observedInstanceId, $remainingMilliseconds)
+    @{ candidateId = $candidate.id; instanceId = $observedInstanceId; state = @('ready') }
+}
+$malformedStateAdapter = New-AndroidDesktopLiteRuntimeAdapter -AdapterId 'runtime-malformed-observation-state' -Mode Runtime -Enumerate $enumerate -GetCapabilities $getCapabilities -Start $start -Stop $stop -ObserveGuestState $malformedStateObserve -StartTimeoutMilliseconds 5000
+$malformedState = Start-AndroidDesktopLiteRuntime -Adapter $malformedStateAdapter -CandidateId 'approved-test-guest'
+if ($malformedState.success -or $malformedState.code -ne 'INVALID_ADAPTER_RESPONSE') { throw 'A collection-valued observation state must be rejected even when it contains a valid state token.' }
