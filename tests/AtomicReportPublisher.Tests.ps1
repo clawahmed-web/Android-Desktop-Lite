@@ -142,15 +142,6 @@ try {
         throw 'Partial temporary and backup artifacts must be cleaned after a write failure.'
     }
 
-    Write-Output 'AtomicReportPublisher tests passed.'
-}
-finally {
-    if ([System.IO.Directory]::Exists($tempRoot)) {
-        Remove-Item -LiteralPath $tempRoot -Recurse -Force
-    }
-}
-
-
     # Successful publication must remain committed even if backup cleanup fails.
     [System.IO.File]::WriteAllText($temporary, 'pending-new-report')
     [System.IO.File]::WriteAllText($backup, 'previous-report-backup')
@@ -187,3 +178,11 @@ finally {
         throw 'Both cleanup paths must be attempted in deterministic order.'
     }
     [System.IO.File]::Delete($backup)
+
+    Write-Output 'AtomicReportPublisher tests passed.'
+}
+finally {
+    if ([System.IO.Directory]::Exists($tempRoot)) {
+        Remove-Item -LiteralPath $tempRoot -Recurse -Force
+    }
+}
