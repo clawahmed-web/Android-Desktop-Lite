@@ -80,3 +80,10 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Runtime Evidence Gate passed on the same exact SHA: run `53105507414`.
 - Added `docs/handoff-patch-035-exact-head-ci-20270101.md`; handoff commit `6394cb80426fc75c09660b396108a1cfa08835d3`.
 - Synthetic contract tests only. Patch 018 remains NOT RUN; no production guest selected, installed or launched.
+
+
+## Patch 036 — stop guest-instance identity regression (2027-01-01)
+- Added a synthetic negative test requiring Stop to reject an exited observation with a different guest instance ID after a successful matching Start.
+- Implementation/test commit: `18e146fb4446c05bb481b6e2dc50201d5ab1a02e`.
+- Handoff: `docs/handoff-patch-036-stop-instance-identity.md` (commit `7530d669decbd86798b71a55d30ea073cc2334d4`).
+- Exact-head Windows PowerShell 5.1 / PowerShell 7 CI pending. No production guest selected or launched; Patch 018 remains NOT RUN.
