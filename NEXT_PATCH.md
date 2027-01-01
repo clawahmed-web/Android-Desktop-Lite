@@ -53,3 +53,9 @@ Current branch: `work/patch-051-backup-cleanup-after-publish-20270101`, based on
 
 ## Patch 051 CI correction
 - Keep the backup-cleanup regression inside the test harness `try` scope, before the success marker and `finally` cleanup. The initial run failed because the temporary root had already been removed; the test placement is corrected and exact-head CI must rerun.
+
+
+## Exact-head Patch 051 CI reconciliation — 2027-01-01
+- GitHub Actions run [53170650353](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53170650353) passed on exact PR head `ffdfa534c4bae9c60a752118f9973311e8220d13`; the Windows PowerShell 5.1 / PowerShell 7 matrix job completed successfully.
+- The current Patch 051 regression already exercises the requested Patch 052 invariant: when backup deletion fails after publication, the cleanup callback is still invoked for the temporary file, the temporary file is absent afterward, the backup failure remains visible, and the newly published destination is preserved.
+- Do not duplicate that passing scenario. Next work should inspect cleanup-path invariants for a distinct missing case and add only a new regression if one is identified. Runtime guest selection and Patch 018 acceptance remain gated.
