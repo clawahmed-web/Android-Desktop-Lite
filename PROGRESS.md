@@ -109,3 +109,10 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Added `tests/HostProbe.Output.Tests.ps1` covering create, replace, JSON parseability and temporary-file cleanup.
 - Extended `tests/Invoke-RuntimeAdapterMatrix.ps1` to run HostProbe.Tests.ps1 and HostProbe.Output.Tests.ps1 under Windows PowerShell 5.1 and PowerShell 7; updated workflow path filters.
 - Exact-head Windows CI pending. No real guest was selected or launched; Patch 018 remains NOT RUN.
+
+
+## Patch 039 CI failure and correction — 2027-01-01
+- First Windows PowerShell 5.1/7 run `53137426462` failed only in HostProbe.Output.Tests.ps1: .NET File.Replace rejected a null backup path. Runtime Adapter and HostProbe.Tests.ps1 passed in both interpreters.
+- Corrected `Get-HostCapabilities.ps1` to pass a unique sibling backup path to File.Replace and remove both temporary and backup files in finally. Extended output regression to assert both are cleaned.
+- Correction commits: source `df630b4642720ac45c8470df79fb8950285187ca`; test `b4b0bcc6d86c8d6918a9539e322bc6b779d92a27`.
+- Re-run exact-head matrix required. No production guest or backend selected; Patch 018 remains NOT RUN.
