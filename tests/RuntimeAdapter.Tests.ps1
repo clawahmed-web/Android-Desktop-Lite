@@ -100,6 +100,17 @@ foreach ($invalidCandidateEnumeration in $invalidCandidateEnumerations) {
         throw 'Invalid candidate identifiers, names, or kinds must be rejected.'
     }
 }
+$oversizedEnumeration = {
+    1..257 | ForEach-Object {
+        @{ id = ('guest-' + $_); name = ('Guest ' + $_); kind = 'guest' }
+    }
+}.GetNewClosure()
+$oversizedAdapter = New-AndroidDesktopLiteRuntimeAdapter -AdapterId 'fake-oversized' -Mode Simulation -Enumerate $oversizedEnumeration -GetCapabilities $getCapabilities -Start $start -Stop $stop
+$oversizedCandidates = Get-AndroidDesktopLiteRuntimeCandidates -Adapter $oversizedAdapter
+if ($oversizedCandidates.success -or $oversizedCandidates.code -ne 'INVALID_ADAPTER_RESPONSE') {
+    throw 'Candidate enumeration above the 256-item resource limit must be rejected.'
+}
+
 $capabilities = Get-AndroidDesktopLiteRuntimeCapabilities -Adapter $adapter -CandidateId 'fake-android-guest'
 if (-not $capabilities.success -or $capabilities.capabilities.guestBoot -ne 'unknown' -or -not $capabilities.isSimulation) {
     throw 'Capability reporting failed or did not identify simulated results.'
