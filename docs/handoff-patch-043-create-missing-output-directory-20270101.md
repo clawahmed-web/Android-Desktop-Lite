@@ -8,7 +8,7 @@ Extended `tests/HostProbe.Output.Tests.ps1` to write a host capability report un
 
 ## Verification
 - Test commit: `15d366c1406c9c7494f00d4ae54f7061ccea3521`.
-- Exact Windows PowerShell 5.1 / PowerShell 7 matrix is pending.
+- Windows PowerShell 5.1 / PowerShell 7 matrix passed on code/test SHA `15d366c1406c9c7494f00d4ae54f7061ccea3521` in run [53145560999](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53145560999). Exact docs-updated HEAD `231ef9a73a6d5eeca37cfab7c75f1e4ac3cde087` PR run `53145583018` remains in progress at last check.
 - This is synthetic host filesystem coverage only. No Android guest/provider selected, installed or launched; Patch 018 remains NOT RUN.
 
 ## Resume
