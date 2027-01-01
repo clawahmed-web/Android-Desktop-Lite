@@ -159,3 +159,10 @@
 - Added a deterministic partial-write IOException regression.
 - Verifies the primary write error remains visible, the existing report destination remains unchanged, and temporary/backup artifacts are cleaned.
 - Exact-head Windows PowerShell 5.1 / PowerShell 7 CI pending; synthetic filesystem only.
+
+
+## Patch 051 — preserve successful publication when backup cleanup fails
+- Added a deterministic regression in which publication writes the new destination and a backup, then backup deletion throws an injected UnauthorizedAccessException.
+- Requires the cleanup error to remain visible, the temporary artifact to be removed, and the newly published destination to remain unchanged (no rollback).
+- Exact-head Windows PowerShell 5.1 / PowerShell 7 CI pending.
+- Synthetic local files only; Patch 018 remains NOT RUN.
