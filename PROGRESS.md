@@ -262,3 +262,12 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Updated the workflow push path filter to include `src/RuntimeLifecycle/**` and `tests/RuntimeLifecycle.Tests.ps1`, commit `c273421d37becdf84a2c47360e0655519be60994`.
 - Exact-head Windows matrix run `53227742102` for `a6affaf67e5700883f0c6559c003d9f08c350e62` was still in progress at this handoff. Do not mark Patch 053 verified until both Windows PowerShell 5.1 and PowerShell 7 pass.
 - Latest branch HEAD at handoff: `c273421d37becdf84a2c47360e0655519be60994`. No Android guest was launched; Patch 018 remains NOT RUN.
+
+
+## Patch 053 — lifecycle module repair (2027-01-02)
+- Failed run `53227819092` exposed a truncated/interleaved PowerShell module; the RuntimeLifecycle test failed under both PowerShell 5.1 and PowerShell 7.
+- Replaced the damaged module on isolated branch `work/patch-053-repair-lifecycle-module-20270102`.
+- Implementation SHA: `cf0c5f7ce15cd1aa4be593b4ea088bf4289b2ee6`.
+- Handoff commit: `08c8fe5ac622cf977ae56c02fc60b9886bf86eef`.
+- PR #40 is Draft. Runs `53240195440` and `53240226716` target the implementation SHA and were still in progress at the time of this update.
+- This is simulation-only lifecycle validation. Patch 018 remains NOT RUN; no Android guest was installed or launched.
