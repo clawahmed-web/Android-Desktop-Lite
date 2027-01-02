@@ -23,6 +23,10 @@ Next: reconcile image manifest, hashes, full licenses and guest security update 
 - Next: inspect the v0.2.0-alpha tag's build/installer manifest and exact component list, then the separate WindyAOSP release manifest and image hashes. Resolve license/security-update evidence before proposing any host-side POC.
 
 
+## Patch 057 — upstream inventory clarification (2027-01-02)
+
+The current EasyDroid README says the qemu/ directory is historical and excluded from the current crosvm build; v0.2.0-alpha notes say the installer embeds crosvm and fetches AOSP images from WindyAOSP manifest. Third-party notices cover QEMU obligations for builds that distribute QEMU, but do not establish that this installer contains a QEMU binary. Exact installer inventory remains unverified. See docs/decisions/runtime-comparison.md. Candidate remains unreviewed/not-evaluated; no artifact downloaded or launched; Patch 018 remains NOT RUN.
+
 ## Patch 057 resume — exact upstream installer inventory
 
 Patch 056 refined EasyDroid v0.2.0-alpha release metadata. Upstream publishes installer SHA-256 `D3A131488BA5F81E9581B9060D8CDEE7690D9C5F6E517D35739A1E74C5C23CA0`; it has not been independently verified because the installer was not downloaded. README says QEMU source is historical/not built, while third-party notices still mention an included QEMU binary. Resolve exact tag/build contents and redistribution obligations before selection. Then inspect WindyAOSP manifest, every image digest, licenses and security cadence. Keep candidate unreviewed/not-evaluated; no guest acquisition or host changes without explicit owner approval. Patch 018 remains NOT RUN.
