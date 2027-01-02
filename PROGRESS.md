@@ -280,3 +280,15 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Test commit: `fcd5d91798f16e87e80d05445c579c81931ceedc`.
 - GitHub Actions PR run [53270829286](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53270829286) passed in merge context `d194e8ba9816d7c0d6e3b1b84a8c0eab9e2b98c4`, which includes Patch 054 head `b3bd0c89fc7201e0228e6ff72a79e72dc0b8f8e1` and base `f529f82d0263006d41f849d1860d80975069757b`. Logs show all seven suites passed under both Windows PowerShell 5.1 and PowerShell 7, including `RuntimeLifecycle.Tests.ps1`.
 - No local PowerShell execution is claimed. Simulation-only model validation. No Android guest/runtime selected, installed or launched; Patch 018 remains NOT RUN.
+
+
+## Patch 055 — EasyDroid candidate evidence (2027-01-02)
+- Added EasyDroid crosvm + WHPX as a research-only candidate in `runtime-components.json`; status remains `unreviewed` and redistribution remains `not-evaluated`.
+- Updated `docs/decisions/runtime-comparison.md` with upstream AOSP 12 desktop claim, Windows prerequisites, ANGLE/OpenGL ES path, known rendering/orientation/audio limitations, separate WindyAOSP image provenance, and unresolved license/security gates.
+- Extended `tests/RuntimeCandidateComparison.Tests.ps1` to require five inventory entries and ensure EasyDroid remains unapproved.
+- Added the comparison regression to `tests/Invoke-RuntimeAdapterMatrix.ps1` and expanded workflow path filters.
+- Source/evidence commits: `b33e55841496cdca0b87af1d44428492e6e0be0e`, `37eac7e75e3a05b0e958621c6910719db162f493`, `c9f73f02bf0ac6191f2d36a008a643a364269858`, `00a7dfe5fd941b57ceb3ad9f57d49d2b2a0c74f2`.
+- Latest code/test head before this progress update: `0f9e3d51c6738ec26fcebbdef320c6630e596b12`. Exact-head PowerShell matrix run `53295661408` was in progress; no pass is claimed yet.
+- Handoff: `docs/handoff-patch-055-easydroid-candidate-evidence-20270102.md`.
+- PR #42 is open, Draft, based on Patch 054 branch, and unmerged.
+- No guest downloaded, installed, selected or launched; no terms accepted and no Windows settings changed. Patch 018 remains NOT RUN.
