@@ -11,3 +11,9 @@
 - Exact-head Windows PowerShell 5.1 / PowerShell 7 CI is required. No local PowerShell execution is claimed.
 - Patch 018 remains NOT RUN. No Windows boot setting changed and no owner approval was inferred.
 - Next: verify image manifest/hash and licensing without downloading the guest; only then request explicit approval for a user-controlled POC.
+
+## Exact-head verification reconciliation
+- First run `53295661408` failed on an over-specific row-layout assertion in the new comparison regression; all seven existing suites passed in both interpreters.
+- Corrected assertion commit: `2fe0322bced949b2f2931346d5c5358e56220246`.
+- Exact-head run [53295865642](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53295865642) passed. Both Windows PowerShell 5.1 and PowerShell 7 passed all eight suites.
+- This is candidate-inventory and synthetic host/lifecycle validation only. No Android guest boot or desktop integration is claimed; Patch 018 remains NOT RUN.
