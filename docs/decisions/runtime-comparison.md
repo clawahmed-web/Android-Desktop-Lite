@@ -38,3 +38,12 @@ No image or runtime was downloaded or installed, no terms were accepted, and no 
 ## Decision and next gate
 
 Keep selection open. EasyDroid is a research candidate only. Do not download, install, bundle or redistribute it in this patch. Resolve the upstream release/component inventory discrepancy, pin the backend and image, verify hashes, complete license/provenance and security-update review, and obtain explicit owner approval before a user-controlled POC.
+
+
+## Release metadata precision addendum — 2027-01-02
+
+The upstream v0.2.0-alpha release page publishes the Windows x64 installer name `EasyDroid_0.2.0-alpha_x64-setup.exe`, size 321.44 MiB, and SHA-256 `D3A131488BA5F81E9581B9060D8CDEE7690D9C5F6E517D35739A1E74C5C23CA0`. This digest is copied from upstream release metadata only; the installer was not downloaded and the digest was not independently recomputed.
+
+The same release notes report the embedded crosvm runtime and a gfxstream/ANGLE concurrency fix, with an upstream 18/18 soak claim. They also list unresolved recents/QuickStep, ARM Houdini startup, x86_32 ABI, package verification and key-mapping limitations. These remain upstream claims and limitations, not Android Desktop Lite test results.
+
+The release metadata narrows the discrepancy but does not fully resolve it: the current README says the `qemu/` directory is historical and not part of the crosvm build, while the current third-party notices describe a QEMU binary as included. Until the exact tagged installer build inventory or upstream clarification is available, redistribution remains blocked. Candidate state remains `unreviewed` / `not-evaluated`; no download, installation, launch, host setting change or terms acceptance occurred. Patch 018 remains NOT RUN.
