@@ -253,3 +253,12 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Workflow trigger commit / branch checkpoint: `76fd16aa4048885be82c926eeaf1559d6a73c0c7`
 - Exact-head push and pull_request run lookups returned no workflow run yet. PowerShell is unavailable locally, so no local PowerShell pass is claimed.
 - This remains a simulation-only model validation; it does not launch an Android guest or satisfy Patch 018.
+
+
+## Patch 053 exact-head failure and repair — 2027-01-02
+- The Windows matrix exposed a real PowerShell parser failure in `src/RuntimeLifecycle/RuntimeLifecycle.psm1`: the lifecycle model validator had been truncated inside its identifier regex, leaving an unterminated expression and function.
+- Restored the complete fail-closed validator: every stored key must match the instance-ID grammar, every value must be a string in the explicit lifecycle state allowlist, and the function returns false for any corrupt entry.
+- Repair commit: `a6affaf67e5700883f0c6559c003d9f08c350e62`.
+- Updated the workflow push path filter to include `src/RuntimeLifecycle/**` and `tests/RuntimeLifecycle.Tests.ps1`, commit `c273421d37becdf84a2c47360e0655519be60994`.
+- Exact-head Windows matrix run `53227742102` for `a6affaf67e5700883f0c6559c003d9f08c350e62` was still in progress at this handoff. Do not mark Patch 053 verified until both Windows PowerShell 5.1 and PowerShell 7 pass.
+- Latest branch HEAD at handoff: `c273421d37becdf84a2c47360e0655519be60994`. No Android guest was launched; Patch 018 remains NOT RUN.
