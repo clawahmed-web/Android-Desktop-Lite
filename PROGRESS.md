@@ -278,5 +278,5 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Added regressions for uppercase creation IDs, corrupted uppercase stored IDs, uppercase states and uppercase operation tokens.
 - Source commit: `66dbc096445d4f5fe0a2dc63461f00281322dd1a`.
 - Test commit: `fcd5d91798f16e87e80d05445c579c81931ceedc`.
-- Exact-head Windows PowerShell 5.1 / PowerShell 7 CI is pending; no local PowerShell execution is claimed.
-- Simulation-only model validation. No Android guest/runtime selected, installed or launched; Patch 018 remains NOT RUN.
+- GitHub Actions PR run [53270829286](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53270829286) passed in merge context `d194e8ba9816d7c0d6e3b1b84a8c0eab9e2b98c4`, which includes Patch 054 head `b3bd0c89fc7201e0228e6ff72a79e72dc0b8f8e1` and base `f529f82d0263006d41f849d1860d80975069757b`. Logs show all seven suites passed under both Windows PowerShell 5.1 and PowerShell 7, including `RuntimeLifecycle.Tests.ps1`.
+- No local PowerShell execution is claimed. Simulation-only model validation. No Android guest/runtime selected, installed or launched; Patch 018 remains NOT RUN.
