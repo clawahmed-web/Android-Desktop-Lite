@@ -305,3 +305,5 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Exact-head CI is pending; no test pass is claimed yet.
 - EasyDroid remains unreviewed/not-evaluated and unselected. No installer or guest image was downloaded or launched; Patch 018 remains NOT RUN.
 - Resume: inspect Patch 058 Windows PowerShell 5.1 and PowerShell 7 logs on the exact PR head; fix any failure before further runtime research.
+
+- Follow-up fix `c8552f5904ed6eb01a233583b3ffb467215158d7` adds the exact upstream digest and required unverified/not-downloaded wording to `docs/decisions/runtime-comparison.md`, satisfying the regression's documentation contract. Exact-head CI remains pending.
