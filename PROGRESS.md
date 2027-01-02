@@ -280,3 +280,48 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Test commit: `fcd5d91798f16e87e80d05445c579c81931ceedc`.
 - GitHub Actions PR run [53270829286](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53270829286) passed in merge context `d194e8ba9816d7c0d6e3b1b84a8c0eab9e2b98c4`, which includes Patch 054 head `b3bd0c89fc7201e0228e6ff72a79e72dc0b8f8e1` and base `f529f82d0263006d41f849d1860d80975069757b`. Logs show all seven suites passed under both Windows PowerShell 5.1 and PowerShell 7, including `RuntimeLifecycle.Tests.ps1`.
 - No local PowerShell execution is claimed. Simulation-only model validation. No Android guest/runtime selected, installed or launched; Patch 018 remains NOT RUN.
+
+
+## Patch 055 — EasyDroid candidate evidence (2027-01-02)
+- Added EasyDroid crosvm + WHPX as a research-only candidate in `runtime-components.json`; status remains `unreviewed` and redistribution remains `not-evaluated`.
+- Updated `docs/decisions/runtime-comparison.md` with upstream AOSP 12 desktop claim, Windows prerequisites, ANGLE/OpenGL ES path, known rendering/orientation/audio limitations, separate WindyAOSP image provenance, and unresolved license/security gates.
+- Extended `tests/RuntimeCandidateComparison.Tests.ps1` to require five inventory entries and ensure EasyDroid remains unapproved.
+- Added the comparison regression to `tests/Invoke-RuntimeAdapterMatrix.ps1` and expanded workflow path filters.
+- Source/evidence commits: `b33e55841496cdca0b87af1d44428492e6e0be0e`, `37eac7e75e3a05b0e958621c6910719db162f493`, `c9f73f02bf0ac6191f2d36a008a643a364269858`, `00a7dfe5fd941b57ceb3ad9f57d49d2b2a0c74f2`.
+- Latest code/test head before this progress update: `0f9e3d51c6738ec26fcebbdef320c6630e596b12`. Exact-head PowerShell matrix run `53295661408` was in progress; no pass is claimed yet.
+- Handoff: `docs/handoff-patch-055-easydroid-candidate-evidence-20270102.md`.
+- PR #42 is open, Draft, based on Patch 054 branch, and unmerged.
+- No guest downloaded, installed, selected or launched; no terms accepted and no Windows settings changed. Patch 018 remains NOT RUN.
+
+- Initial exact-head run `53295661408` failed because the regression expected a standalone table row while the candidate evidence is summarized in scorecard columns. The assertion was corrected; the candidate evidence and approval gates were not changed.
+- Corrected exact-head run [53295865642](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53295865642) passed on `2fe0322bced949b2f2931346d5c5358e56220246`. Both Windows PowerShell 5.1 and PowerShell 7 completed the eight-suite matrix successfully, including `RuntimeCandidateComparison.Tests.ps1`.
+
+
+## Patch 056 checkpoint — upstream status reconciliation (2027-01-02)
+- Rechecked current EasyDroid upstream README. AOSP 12 desktop is described upstream as stable with 18/18 soak and 134–144 second boot; these are upstream claims, not Android Desktop Lite validation.
+- A17/Flounder remains in first-boot bring-up. Installer download/NSIS hooks remain unimplemented.
+- EasyDroid remains unreviewed and not-evaluated. No guest image downloaded, installed, selected or launched; Patch 018 remains NOT RUN.
+- Handoff evidence addendum: `e9c8bc65890a9709b01a0bd359f643371806df78`.
+
+
+## Patch 056 — upstream release/component conflict (2027-01-02)
+- Rechecked EasyDroid's public releases and current licensing pages. v0.2.0-alpha is listed as released 2026-12-27; the release notes describe crosvm/WHPX and a Windows installer. No installer or guest image was downloaded.
+- Identified an unresolved contradiction: THIRD-PARTY-NOTICES describes an included QEMU binary, while docs/licensing.md says QEMU is built separately and crosvm is planned. The release cannot be treated as distribution-cleared until the exact tag/build inventory is reconciled.
+- Updated docs/decisions/runtime-comparison.md with the evidence and a fail-closed decision. EasyDroid remains unreviewed and not evaluated; no candidate was selected.
+- Patch 018 remains NOT RUN. No host settings changed and no terms accepted.
+- Next: inspect exact v0.2.0-alpha tag installer/build manifests and WindyAOSP image manifest/hash/license provenance; then reassess security update cadence.
+
+
+## Patch 056 — exact release metadata refinement (2027-01-02)
+- Added the upstream v0.2.0-alpha installer filename, published size and published SHA-256 to `docs/decisions/runtime-comparison.md`. The installer was not downloaded and its digest was not independently recomputed.
+- Reconciled upstream release notes with the current README: the release says its installer contains crosvm; README says the QEMU source directory is historical and not built. The third-party notices still describe a QEMU binary as included, so exact tagged installer contents and redistribution obligations remain unresolved.
+- Recorded upstream-only limitations: recents/QuickStep, ARM Houdini startup, x86_32 ABI, package verification and key mapping. No guest or installer was downloaded, installed or launched; no host settings changed; Patch 018 remains NOT RUN.
+- Decision update commit: `9863a0683c24c90812d32fd7b4cce2760ece4873`.
+- Next: obtain exact tagged build/installer inventory or upstream clarification, then audit WindyAOSP manifest, per-file hashes, licenses and security update cadence. Keep EasyDroid unreviewed/not-evaluated.
+
+
+## Patch 057 — upstream component inventory clarification (2027-01-02)
+- Rechecked the current EasyDroid README and v0.2.0-alpha release notes. The README explicitly describes qemu/ as historical and outside the current crosvm build; the release says the installer embeds crosvm and fetches separate WindyAOSP images through a manifest.
+- Narrowed the prior discrepancy: third-party notices describe QEMU obligations for builds that distribute QEMU, but do not prove that the v0.2.0-alpha installer contains a QEMU binary. Exact installer inventory remains unverified because no installer was downloaded or inspected.
+- WindyAOSP manifest and per-file hashes, image provenance, full license review and security update cadence remain outstanding. EasyDroid remains unreviewed/not-evaluated and unselected. No guest acquisition or host changes; Patch 018 remains NOT RUN.
+- Decision evidence: docs/decisions/runtime-comparison.md. Source checks: https://github.com/Windy-Studio-Dev/EasyDroid and https://github.com/Windy-Studio-Dev/EasyDroid/releases.
