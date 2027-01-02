@@ -15,6 +15,9 @@ on:
       - 'src/HostProbe/**'
       - 'tools/Get-HostCapabilities.ps1'
       - 'tests/Invoke-RuntimeAdapterMatrix.ps1'
+      - 'tests/RuntimeCandidateComparison.Tests.ps1'
+      - 'runtime-components.json'
+      - 'docs/decisions/runtime-comparison.md'
       - '.github/workflows/runtime-adapter-matrix.yml'
   push:
     paths:
