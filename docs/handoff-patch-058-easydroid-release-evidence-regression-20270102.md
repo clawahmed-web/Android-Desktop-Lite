@@ -9,3 +9,5 @@
 - CI has not yet been observed for the final PR head. Do not claim success until both Windows PowerShell 5.1 and PowerShell 7 logs complete successfully.
 - EasyDroid remains unreviewed/not-evaluated and unselected. No installer or guest image downloaded, no terms accepted, no host setting changed, and no guest launched. Patch 018 remains NOT RUN.
 - Next: inspect exact-head CI, fix failures before additional work, then inspect upstream release/build manifests and WindyAOSP image provenance without downloading artifacts unless explicitly approved.
+
+- Follow-up documentation fix: `c8552f5904ed6eb01a233583b3ffb467215158d7` adds the exact upstream digest to the decision record and explicitly states it was not independently recomputed and the installer was not downloaded. This addresses the regression's expected evidence strings. Exact-head CI still pending.
