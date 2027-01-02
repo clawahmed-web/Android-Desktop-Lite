@@ -1,4 +1,4 @@
-## Next checkpoint — Patch 053
+## Next checkpoint — Patch 054
 
 Current branch: `work/patch-052-dual-cleanup-failure-20270102`
 Current PR: [#39](https://github.com/clawahmed-web/Android-Desktop-Lite/pull/39), stacked on Patch 051 PR #38. Keep PRs open and unmerged pending owner review.
@@ -9,17 +9,20 @@ Current PR: [#39](https://github.com/clawahmed-web/Android-Desktop-Lite/pull/39)
 - Exact PR-head GitHub Actions run [53207377917](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53207377917) passed on `938c6802161aacb37f52b725e23414574d3355aa`.
 - This is synthetic host-filesystem coverage only. It does not prove an Android guest can boot or run.
 
-### Patch 053 — corrupted lifecycle model guard
-## Patch 053 — reject corrupted lifecycle model entries
-- `Test-AndroidDesktopLiteLifecycleModel` now validates every stored instance key and state against the model's identifier grammar and explicit state allowlist.
+### Patch 053 — reject corrupted lifecycle model entries
+- `Test-AndroidDesktopLiteLifecycleModel` validates every stored instance key and state against the ID grammar and explicit state allowlist.
 - Added regressions for unknown internal states and malformed stored IDs; both must return `INVALID_MODEL`.
-- Added `RuntimeLifecycle.Tests.ps1` to the Windows PowerShell 5.1 / PowerShell 7 matrix and added workflow path filters for `src/RuntimeLifecycle/**` and the lifecycle test file.
-- Implementation commit: `a3aaa72790acba4df508431193bb3967865f989f`
-- Test commit: `a953d801f2e0264ce05ddbd805f0c704d9ef5c19`
-- Matrix inclusion commit: `9b2d8dfbf47996225d740c27214e6eb6ac5a4ed2`
-- Workflow trigger commit / branch checkpoint: `76fd16aa4048885be82c926eeaf1559d6a73c0c7`
-- Exact-head push and pull_request run lookups returned no workflow run yet. PowerShell is unavailable locally, so no local PowerShell pass is claimed.
-- This remains a simulation-only model validation; it does not launch an Android guest or satisfy Patch 018.
+- Restored the complete module after CI exposed a truncated validator and duplicated source content.
+- Exact tested source SHA: `15a06e7b184729bb45f560498739543ce93605fd`.
+- Windows PowerShell 5.1 / PowerShell 7 push run [53265186258](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53265186258) passed. All seven test files passed under both shells, including `RuntimeLifecycle.Tests.ps1`.
+- Matching PR run [53265190110](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53265190110) also passed on the same source SHA.
+- Patch 053 is simulation-only model validation; it does not launch an Android guest.
+
+### Patch 054 — next distinct lifecycle contract gap
+- Re-read the lifecycle module, contract, tests and recent handoffs before changing code.
+- Identify one concrete untested transition/model invariant; do not add a duplicate of the corrupted-state or malformed-ID cases.
+- Add a focused regression and run the complete Windows PowerShell 5.1 / PowerShell 7 matrix on the exact implementation SHA.
+- If no distinct contract gap is supported by the code, stop and report the audit rather than inventing a patch.
 
 ### Runtime acceptance remains blocked
 - No Android guest/provider has been selected, downloaded, installed, or launched.
