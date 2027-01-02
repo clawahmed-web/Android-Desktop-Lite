@@ -17,3 +17,14 @@
 - Corrected assertion commit: `2fe0322bced949b2f2931346d5c5358e56220246`.
 - Exact-head run [53295865642](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53295865642) passed. Both Windows PowerShell 5.1 and PowerShell 7 passed all eight suites.
 - This is candidate-inventory and synthetic host/lifecycle validation only. No Android guest boot or desktop integration is claimed; Patch 018 remains NOT RUN.
+
+
+## Upstream recheck — 2027-01-02 15:07 Africa/Cairo
+
+- Re-read the upstream EasyDroid README from `Windy-Studio-Dev/EasyDroid` on its current default branch.
+- The upstream README now describes AOSP 12 + crosvm/WHPX desktop boot and real window output as stable, with keyboard/mouse, audio, configurable memory and userdata expansion. It reports an AOSP 12 soak result of 18/18 and a 134–144 second boot range; these are upstream-reported results, not tests run by Android Desktop Lite.
+- The upstream README also reports an A17/Flounder image build with first-boot bring-up still in progress due to a host CPU instruction issue. Do not treat A17 as a usable guest.
+- The installer remains design-only; download/NSIS hooks are not implemented. This matters because Android Desktop Lite must not assume an installer-ready provider.
+- The earlier candidate note that treated AOSP 12 desktop boot as merely an initial candidate claim is now stale. Keep EasyDroid unreviewed/not-evaluated until the exact WindyDroid release, manifest, SHA-256 values, full third-party notices, image provenance, and security-update cadence are independently checked.
+- No artifact was downloaded, installed, selected, or launched. No host settings changed. Patch 018 remains NOT RUN.
+- Next patch should be a read-only provenance/license manifest audit; do not promote the candidate or request host changes based on upstream README claims alone.
