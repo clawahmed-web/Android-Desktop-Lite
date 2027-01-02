@@ -302,3 +302,11 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - A17/Flounder remains in first-boot bring-up. Installer download/NSIS hooks remain unimplemented.
 - EasyDroid remains unreviewed and not-evaluated. No guest image downloaded, installed, selected or launched; Patch 018 remains NOT RUN.
 - Handoff evidence addendum: `e9c8bc65890a9709b01a0bd359f643371806df78`.
+
+
+## Patch 056 — upstream release/component conflict (2027-01-02)
+- Rechecked EasyDroid's public releases and current licensing pages. v0.2.0-alpha is listed as released 2026-12-27; the release notes describe crosvm/WHPX and a Windows installer. No installer or guest image was downloaded.
+- Identified an unresolved contradiction: THIRD-PARTY-NOTICES describes an included QEMU binary, while docs/licensing.md says QEMU is built separately and crosvm is planned. The release cannot be treated as distribution-cleared until the exact tag/build inventory is reconciled.
+- Updated docs/decisions/runtime-comparison.md with the evidence and a fail-closed decision. EasyDroid remains unreviewed and not evaluated; no candidate was selected.
+- Patch 018 remains NOT RUN. No host settings changed and no terms accepted.
+- Next: inspect exact v0.2.0-alpha tag installer/build manifests and WindyAOSP image manifest/hash/license provenance; then reassess security update cadence.
