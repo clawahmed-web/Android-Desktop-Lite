@@ -1,10 +1,11 @@
 # Patch 053 exact-HEAD verification handoff — 2027-01-02
 
-- PR: #40 (open, draft, unmerged).
-- Branch: `work/patch-053-repair-lifecycle-module-20270102`.
-- Current PR HEAD verified: `b37e7746165a9925b227ce91d836ffbe5b80ebf1`.
-- GitHub check-runs queried directly for this exact SHA.
-- `runtime-adapter-matrix`: completed, success — [run 53246881581](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53246881581).
-- The exact current PR HEAD is later than the prior handoff's tested SHA `384935d5fe807ffc7001ce912f06020970bff9a8`; this run closes that documentation/HEAD verification gap.
-- Scope proven: the PowerShell runtime-adapter matrix only. No Android guest was selected, installed or launched; Patch 018 remains NOT RUN. No Windows boot settings or device security controls were changed.
-- Next: inspect runtime discovery/host seams, then implement a read-only provider capability contract with strict schema and resource bounds. Keep runtime acquisition, installation and launch behind explicit owner approval.
+- PR #40 remains open, draft and unmerged.
+- Branch: work/patch-053-repair-lifecycle-module-20270102.
+- Exact PR HEAD at inspection: b3d88cc2428f98df9109d2ac481246fdb2bc484f.
+- Direct check-run lookup for this exact SHA returned runtime-adapter-matrix completed successfully:
+  https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53252028134
+- The tested scope is the Windows PowerShell 5.1 / PowerShell 7 runtime-adapter matrix. It does not prove Android guest boot, app installation, desktop window integration or runtime performance.
+- README/AGENTS state that Patch 018 live guest acceptance is deferred; no guest has been selected, approved, installed or launched. No host boot settings were changed.
+- Note: NEXT_PATCH.md and PROGRESS.md contain older checkpoint narratives than this PR branch. Do not treat their Patch 028/053 text as a verified current runtime milestone without reconciling branch ancestry.
+- Resume: reconcile status docs against PR #40, then inspect host/runtime discovery seams and implement a read-only provider capability contract with schema/resource bounds. Runtime acquisition and launch remain behind explicit owner approval.
