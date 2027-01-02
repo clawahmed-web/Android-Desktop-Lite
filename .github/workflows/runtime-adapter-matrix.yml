@@ -19,6 +19,8 @@ on:
   push:
     paths:
       - 'src/RuntimeAdapter/**'
+      - 'src/RuntimeLifecycle/**'
+      - 'tests/RuntimeLifecycle.Tests.ps1'
       - 'tests/RuntimeAdapter.Tests.ps1'
       - 'tests/RuntimeAdapter.Boundary.Tests.ps1'
       - 'tests/RuntimeAdapter.Observation.Tests.ps1'
