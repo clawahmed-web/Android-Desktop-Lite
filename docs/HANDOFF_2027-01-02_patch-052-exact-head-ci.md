@@ -20,7 +20,8 @@ Date: 2027-01-02
 - Test commit: `a953d801f2e0264ce05ddbd805f0c704d9ef5c19`
 - Matrix inclusion commit: `9b2d8dfbf47996225d740c27214e6eb6ac5a4ed2`
 - Workflow trigger commit / branch checkpoint: `76fd16aa4048885be82c926eeaf1559d6a73c0c7`
-- Exact-head push and pull_request run lookups returned no workflow run yet. PowerShell is unavailable locally, so no local PowerShell pass is claimed.
+- GitHub Actions run [53220775357](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53220775357) was triggered on exact code/test SHA `76fd16aa4048885be82c926eeaf1559d6a73c0c7`; last observation: in progress, Windows job at the PowerShell matrix step. No pass/fail conclusion is available yet.
+- PowerShell is unavailable locally, so no local PowerShell pass is claimed.
 - This remains a simulation-only model validation; it does not launch an Android guest or satisfy Patch 018.
 
 ## Scope and limits
