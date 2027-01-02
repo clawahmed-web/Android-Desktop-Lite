@@ -310,3 +310,11 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Updated docs/decisions/runtime-comparison.md with the evidence and a fail-closed decision. EasyDroid remains unreviewed and not evaluated; no candidate was selected.
 - Patch 018 remains NOT RUN. No host settings changed and no terms accepted.
 - Next: inspect exact v0.2.0-alpha tag installer/build manifests and WindyAOSP image manifest/hash/license provenance; then reassess security update cadence.
+
+
+## Patch 056 — exact release metadata refinement (2027-01-02)
+- Added the upstream v0.2.0-alpha installer filename, published size and published SHA-256 to `docs/decisions/runtime-comparison.md`. The installer was not downloaded and its digest was not independently recomputed.
+- Reconciled upstream release notes with the current README: the release says its installer contains crosvm; README says the QEMU source directory is historical and not built. The third-party notices still describe a QEMU binary as included, so exact tagged installer contents and redistribution obligations remain unresolved.
+- Recorded upstream-only limitations: recents/QuickStep, ARM Houdini startup, x86_32 ABI, package verification and key mapping. No guest or installer was downloaded, installed or launched; no host settings changed; Patch 018 remains NOT RUN.
+- Decision update commit: `9863a0683c24c90812d32fd7b4cce2760ece4873`.
+- Next: obtain exact tagged build/installer inventory or upstream clarification, then audit WindyAOSP manifest, per-file hashes, licenses and security update cadence. Keep EasyDroid unreviewed/not-evaluated.
