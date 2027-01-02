@@ -23,3 +23,13 @@ Restored the validator block so every stored instance key must satisfy the ID gr
 2. If it fails, repair the exact parser/test failure before any new feature.
 3. Re-run both PowerShell versions on the latest implementation SHA.
 4. Keep runtime provenance, licensing, guest approval and host readiness gates closed. No banking, wallet or payment-app automation.
+
+
+## Exact-head repair result — 2027-01-02
+
+- Rebuilt `src/RuntimeLifecycle/RuntimeLifecycle.psm1` as a complete module and restored the full fail-closed model validator.
+- Repair commit: `15a06e7b184729bb45f560498739543ce93605fd`.
+- Windows PowerShell 5.1 / PowerShell 7 matrix push run [53265186258](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53265186258) completed successfully on that exact SHA.
+- All seven test files passed under both `powershell.exe` and `pwsh.exe`, including the lifecycle test suite with corrupt internal state and malformed stored ID cases.
+- Matching PR run [53265190110](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53265190110) was still in progress when this handoff was updated. Confirm its final state separately.
+- The successful matrix is host-side simulation evidence only. No Android guest/provider was selected, installed, or launched; Patch 018 remains NOT RUN.
