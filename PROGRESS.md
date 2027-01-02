@@ -295,3 +295,13 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 
 - Initial exact-head run `53295661408` failed because the regression expected a standalone table row while the candidate evidence is summarized in scorecard columns. The assertion was corrected; the candidate evidence and approval gates were not changed.
 - Corrected exact-head run [53295865642](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53295865642) passed on `2fe0322bced949b2f2931346d5c5358e56220246`. Both Windows PowerShell 5.1 and PowerShell 7 completed the eight-suite matrix successfully, including `RuntimeCandidateComparison.Tests.ps1`.
+
+
+## Patch 058 — pin upstream installer digest evidence (2027-01-02)
+- Added a PowerShell regression requiring the exact EasyDroid v0.2.0-alpha installer SHA-256 published upstream to remain recorded as upstream-only metadata.
+- The regression also requires the decision record to state that the installer was not downloaded and the digest was not independently recomputed; this prevents research metadata from being presented as host verification.
+- Test file: tests/RuntimeCandidateComparison.Tests.ps1.
+- Code/test commit: c13b1d6e23f96441d102a8804c8925515ef1155a.
+- Exact-head CI is pending; no test pass is claimed yet.
+- EasyDroid remains unreviewed/not-evaluated and unselected. No installer or guest image was downloaded or launched; Patch 018 remains NOT RUN.
+- Resume: inspect Patch 058 Windows PowerShell 5.1 and PowerShell 7 logs on the exact PR head; fix any failure before further runtime research.
