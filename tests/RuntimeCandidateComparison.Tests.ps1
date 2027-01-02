@@ -12,3 +12,10 @@ $easy = @($inventory.components | Where-Object { $_.id -eq 'easydroid-crosvm-whp
 if ($easy.Count -ne 1 -or $easy[0].licenseReviewStatus -ne 'unreviewed' -or $easy[0].redistributionStatus -ne 'not-evaluated') { throw 'EasyDroid must remain unapproved.' }
 if (@($inventory.components | Where-Object { $_.licenseReviewStatus -eq 'approved' -or $_.redistributionStatus -eq 'approved' }).Count -ne 0) { throw 'No runtime candidate may be approved by research.' }
 Write-Output 'PASS: five candidates are aligned; EasyDroid remains unapproved.'
+$publishedDigest = 'D3A131488BA5F81E9581B9060D8CDEE7690D9C5F6E517D35739A1E74C5C23CA0'
+if (-not $comparison.Contains($publishedDigest)) { throw 'The upstream installer digest must be recorded exactly.' }
+if ($publishedDigest -notmatch '\A[0-9A-F]{64}\z') { throw 'The upstream installer digest must be a 64-character uppercase SHA-256 value.' }
+if (-not $comparison.Contains('digest was not independently recomputed')) { throw 'The upstream digest must not be represented as locally verified.' }
+if (-not $comparison.Contains('installer was not downloaded')) { throw 'The installer acquisition boundary must remain explicit.' }
+Write-Output 'PASS: upstream release digest is recorded as unverified metadata; no installer acquisition is claimed.'
+
