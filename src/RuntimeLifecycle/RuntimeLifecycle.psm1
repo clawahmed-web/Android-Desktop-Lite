@@ -29,9 +29,9 @@ function Test-AndroidDesktopLiteLifecycleModel {
     $validStates = @('stopped', 'start', 'running', 'stop-requested', 'failed')
     foreach ($entry in $instances.GetEnumerator()) {
         if ($entry.Key -isnot [string] -or
-            $entry.Key -notmatch '^[a-z0-9]+(?:-[a-z0-9]+)*$' -or
+            $entry.Key -cnotmatch '^[a-z0-9]+(?:-[a-z0-9]+)*$' -or
             $entry.Value -isnot [string] -or
-            $entry.Value -notin $validStates) {
+            $entry.Value -cnotin $validStates) {
             return $false
         }
     }
@@ -81,7 +81,7 @@ function New-AndroidDesktopLiteRuntimeLifecycleInstance {
     if (-not (Test-AndroidDesktopLiteLifecycleModel -Model $Model)) {
         return New-AndroidDesktopLiteLifecycleResult -Operation 'create-instance' -InstanceId $InstanceId -Code 'INVALID_MODEL' -State 'unknown'
     }
-    if ([string]::IsNullOrWhiteSpace($InstanceId) -or $InstanceId -notmatch '^[a-z0-9]+(?:-[a-z0-9]+)*$') {
+    if ([string]::IsNullOrWhiteSpace($InstanceId) -or $InstanceId -cnotmatch '^[a-z0-9]+(?:-[a-z0-9]+)*$') {
         return New-AndroidDesktopLiteLifecycleResult -Operation 'create-instance' -InstanceId $InstanceId -Code 'INVALID_INPUT' -State 'unknown'
     }
     $instances = Get-AndroidDesktopLiteLifecycleProperty -InputObject $Model -Name 'instances'
@@ -101,7 +101,7 @@ function Get-AndroidDesktopLiteRuntimeLifecycleState {
     if (-not (Test-AndroidDesktopLiteLifecycleModel -Model $Model)) {
         return New-AndroidDesktopLiteLifecycleResult -Operation 'get-state' -InstanceId $InstanceId -Code 'INVALID_MODEL' -State 'unknown'
     }
-    if ([string]::IsNullOrWhiteSpace($InstanceId) -or $InstanceId -notmatch '^[a-z0-9]+(?:-[a-z0-9]+)*$') {
+    if ([string]::IsNullOrWhiteSpace($InstanceId) -or $InstanceId -cnotmatch '^[a-z0-9]+(?:-[a-z0-9]+)*$') {
         return New-AndroidDesktopLiteLifecycleResult -Operation 'get-state' -InstanceId $InstanceId -Code 'INVALID_INPUT' -State 'unknown'
     }
     $instances = Get-AndroidDesktopLiteLifecycleProperty -InputObject $Model -Name 'instances'
@@ -122,7 +122,7 @@ function Invoke-AndroidDesktopLiteRuntimeLifecycleTransition {
     if (-not (Test-AndroidDesktopLiteLifecycleModel -Model $Model)) {
         return New-AndroidDesktopLiteLifecycleResult -Operation $Operation -InstanceId $InstanceId -Code 'INVALID_MODEL' -State 'unknown'
     }
-    if ([string]::IsNullOrWhiteSpace($InstanceId) -or $InstanceId -notmatch '^[a-z0-9]+(?:-[a-z0-9]+)*$') {
+    if ([string]::IsNullOrWhiteSpace($InstanceId) -or $InstanceId -cnotmatch '^[a-z0-9]+(?:-[a-z0-9]+)*$') {
         return New-AndroidDesktopLiteLifecycleResult -Operation $Operation -InstanceId $InstanceId -Code 'INVALID_INPUT' -State 'unknown'
     }
     $instances = Get-AndroidDesktopLiteLifecycleProperty -InputObject $Model -Name 'instances'
@@ -130,11 +130,11 @@ function Invoke-AndroidDesktopLiteRuntimeLifecycleTransition {
         return New-AndroidDesktopLiteLifecycleResult -Operation $Operation -InstanceId $InstanceId -Code 'UNKNOWN_INSTANCE' -State 'unknown'
     }
     $validOperations = @('start', 'complete-start', 'request-stop', 'complete-stop', 'reset')
-    if ($Operation -notin $validOperations) {
+    if ($Operation -cnotin $validOperations) {
         return New-AndroidDesktopLiteLifecycleResult -Operation $Operation -InstanceId $InstanceId -Code 'INVALID_OPERATION' -State $instances[$InstanceId]
     }
     $requiresOutcome = $Operation -in @('complete-start', 'complete-stop')
-    if (($requiresOutcome -and $Outcome -notin @('success', 'failure')) -or
+    if (($requiresOutcome -and $Outcome -cnotin @('success', 'failure')) -or
         (-not $requiresOutcome -and -not [string]::IsNullOrEmpty($Outcome))) {
         return New-AndroidDesktopLiteLifecycleResult -Operation $Operation -InstanceId $InstanceId -Code 'INVALID_OUTCOME' -State $instances[$InstanceId]
     }

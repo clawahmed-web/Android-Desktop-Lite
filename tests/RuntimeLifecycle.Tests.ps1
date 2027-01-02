@@ -103,3 +103,25 @@ if ((Get-AndroidDesktopLiteRuntimeLifecycleState -Model $corruptIdModel -Instanc
 }
 
 Write-Output 'PASS: simulated lifecycle transitions, failure/recovery, repeated/invalid requests, unknown instances, isolation, and no process/network APIs.'
+
+
+# Patch 054: identifiers and lifecycle tokens are case-sensitive.
+$upperInput = New-AndroidDesktopLiteRuntimeLifecycleInstance -Model (New-AndroidDesktopLiteRuntimeLifecycleModel) -InstanceId 'Guest-One'
+if ($upperInput.code -ne 'INVALID_INPUT') {
+    throw 'Uppercase instance IDs must be rejected rather than normalized implicitly.'
+}
+$upperKeyModel = New-AndroidDesktopLiteRuntimeLifecycleModel
+$upperKeyModel.instances.Add('Guest-One', 'stopped')
+if ((Get-AndroidDesktopLiteRuntimeLifecycleState -Model $upperKeyModel -InstanceId 'guest-one').code -ne 'INVALID_MODEL') {
+    throw 'Lifecycle models with uppercase stored IDs must be rejected.'
+}
+$upperStateModel = New-AndroidDesktopLiteRuntimeLifecycleModel
+$upperStateModel.instances.Add('guest-upper-state', 'RUNNING')
+if ((Get-AndroidDesktopLiteRuntimeLifecycleState -Model $upperStateModel -InstanceId 'guest-upper-state').code -ne 'INVALID_MODEL') {
+    throw 'Lifecycle models with uppercase state tokens must be rejected.'
+}
+$upperOperationModel = New-AndroidDesktopLiteRuntimeLifecycleModel
+[void](New-AndroidDesktopLiteRuntimeLifecycleInstance -Model $upperOperationModel -InstanceId 'guest-operation')
+if ((Invoke-AndroidDesktopLiteRuntimeLifecycleTransition -Model $upperOperationModel -InstanceId 'guest-operation' -Operation 'START').code -ne 'INVALID_OPERATION') {
+    throw 'Uppercase lifecycle operation tokens must be rejected.'
+}
