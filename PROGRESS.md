@@ -292,3 +292,6 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Handoff: `docs/handoff-patch-055-easydroid-candidate-evidence-20270102.md`.
 - PR #42 is open, Draft, based on Patch 054 branch, and unmerged.
 - No guest downloaded, installed, selected or launched; no terms accepted and no Windows settings changed. Patch 018 remains NOT RUN.
+
+- Initial exact-head run `53295661408` failed because the regression expected a standalone table row while the candidate evidence is summarized in scorecard columns. The assertion was corrected; the candidate evidence and approval gates were not changed.
+- Corrected exact-head run [53295865642](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53295865642) passed on `2fe0322bced949b2f2931346d5c5358e56220246`. Both Windows PowerShell 5.1 and PowerShell 7 completed the eight-suite matrix successfully, including `RuntimeCandidateComparison.Tests.ps1`.
