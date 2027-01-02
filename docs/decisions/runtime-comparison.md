@@ -37,3 +37,12 @@ No image or runtime was downloaded or installed, no terms were accepted, and no 
 ## Decision and next gate
 
 Keep selection open. EasyDroid is a research candidate only. Do not download, install, bundle or redistribute it in this patch. Pin the backend and image, verify hashes, complete license/provenance and security-update review, and obtain explicit owner approval before a user-controlled POC.
+
+
+## EasyDroid v0.2.0-alpha installer digest — upstream metadata only
+
+The upstream release page publishes the following installer SHA-256 value:
+
+`D3A131488BA5F81E9581B9060D8CDEE7690D9C5F6E517D35739A1E74C5C23CA0`
+
+This digest is upstream-published metadata only. The digest was not independently recomputed, because the installer was not downloaded. The installer was not downloaded, inspected, executed, or redistributed. This entry does not verify artifact integrity, installer contents, licensing, provenance, or runtime compatibility. EasyDroid remains unreviewed, not evaluated, and unselected; Patch 018 remains NOT RUN.
