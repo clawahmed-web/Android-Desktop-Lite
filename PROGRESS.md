@@ -262,3 +262,12 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Updated the workflow push path filter to include `src/RuntimeLifecycle/**` and `tests/RuntimeLifecycle.Tests.ps1`, commit `c273421d37becdf84a2c47360e0655519be60994`.
 - Exact-head Windows matrix run `53227742102` for `a6affaf67e5700883f0c6559c003d9f08c350e62` was still in progress at this handoff. Do not mark Patch 053 verified until both Windows PowerShell 5.1 and PowerShell 7 pass.
 - Latest branch HEAD at handoff: `c273421d37becdf84a2c47360e0655519be60994`. No Android guest was launched; Patch 018 remains NOT RUN.
+
+
+## Patch 053 — exact-head lifecycle model validation passed (2027-01-02)
+
+- Replaced the malformed/truncated lifecycle module with one complete, structurally valid implementation. The validator now rejects invalid stored instance IDs and non-string/unknown lifecycle states before any transition/query.
+- Exact tested source SHA: `15a06e7b184729bb45f560498739543ce93605fd`.
+- Windows PowerShell 5.1 and PowerShell 7 matrix push run [53265186258](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53265186258) completed successfully. All seven test files passed in both shells, including `RuntimeLifecycle.Tests.ps1` and the new corrupt-state / malformed-ID regressions.
+- Matching pull_request run [53265190110](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53265190110) was still running at the time of this note; poll it before marking PR checks fully green.
+- Patch 053 remains simulation-only model validation. No Android guest was launched or installed; Patch 018 remains NOT RUN.
