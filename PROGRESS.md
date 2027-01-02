@@ -271,3 +271,12 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 - Handoff commit: `08c8fe5ac622cf977ae56c02fc60b9886bf86eef`.
 - PR #40 is Draft. Runs `53240195440` and `53240226716` target the implementation SHA and were still in progress at the time of this update.
 - This is simulation-only lifecycle validation. Patch 018 remains NOT RUN; no Android guest was installed or launched.
+
+
+## Patch 054 — case-sensitive lifecycle identifiers and tokens (2027-01-02)
+- Tightened lifecycle model validation to require lowercase instance IDs and exact lowercase state tokens; operation and outcome allowlists now use case-sensitive comparisons.
+- Added regressions for uppercase creation IDs, corrupted uppercase stored IDs, uppercase states and uppercase operation tokens.
+- Source commit: `66dbc096445d4f5fe0a2dc63461f00281322dd1a`.
+- Test commit: `fcd5d91798f16e87e80d05445c579c81931ceedc`.
+- Exact-head Windows PowerShell 5.1 / PowerShell 7 CI is pending; no local PowerShell execution is claimed.
+- Simulation-only model validation. No Android guest/runtime selected, installed or launched; Patch 018 remains NOT RUN.
