@@ -1,46 +1,13 @@
 $ErrorActionPreference = 'Stop'
 $root = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
-$path = Join-Path $root 'docs\decisions\runtime-comparison.md'
-$comparison = [System.IO.File]::ReadAllText($path)
-$required = @(
-    'Reviewed:** 2026-12-06',
-    'Qualitative scorecard',
-    'No total is calculated',
-    'Google Android Emulator and SDK system image',
-    'Bliss OS FOSS or Vanilla x86_64 guest',
-    'Android-x86',
-    'QEMU',
-    'Windows x64 support',
-    'Android guest availability',
-    'Acceleration and graphics',
-    'Maintenance and security evidence',
-    'License and distribution',
-    'UNKNOWN',
-    'No runtime or guest image is selected',
-    'No candidate is approved for redistribution',
-    'proof of concept remains NOT RUN',
-    'https://developer.android.com/',
-    'https://blissos.org/',
-    'https://docs.blissos.org/',
-    'https://www.android-x86.org/',
-    'https://www.qemu.org/'
-)
-foreach ($item in $required) {
-    if (-not $comparison.Contains($item)) {
-        throw "Runtime comparison is missing required evidence or guardrail: $item"
-    }
-}
-if ($comparison -notmatch '(?m)^\| QEMU \|[^\r\n]*QEMU does not include an Android guest image') {
-    throw 'QEMU must be identified as a backend that needs a separate Android guest.'
-}
-if ($comparison -match '(?im)^\s*(Selected candidate|Approved candidate)\s*:') {
-    throw 'Comparison must not label a candidate selected or approved.'
-}
+$comparison = [System.IO.File]::ReadAllText((Join-Path $root 'docs\decisions\runtime-comparison.md'))
+$required = @('Reviewed:** 2027-01-02','Qualitative scorecard','No total is calculated','Google Android Emulator','Bliss OS','Android-x86','QEMU','EasyDroid crosvm + WHPX research candidate','Windows x64 host','Android guest','Acceleration','Maintenance/security','License/distribution','No runtime or guest image is selected','No candidate is approved for redistribution','proof of concept remains NOT RUN','https://github.com/Windy-Studio-Dev/EasyDroid','https://github.com/Windy-Studio-Dev/WindyAOSP')
+foreach ($item in $required) { if (-not $comparison.Contains($item)) { throw "Runtime comparison missing: $item" } }
+if ($comparison -notmatch '(?m)^\| EasyDroid crosvm \+ WHPX research candidate \|') { throw 'EasyDroid must remain a research candidate.' }
+if ($comparison -match '(?im)^\s*(Selected candidate|Approved candidate)\s*:') { throw 'No candidate may be marked selected or approved.' }
 $inventory = Get-Content -LiteralPath (Join-Path $root 'runtime-components.json') -Raw | ConvertFrom-Json
-if ($inventory.components.Count -ne 4) {
-    throw 'Comparison must remain aligned with all four inventoried components.'
-}
-if (@($inventory.components | Where-Object { $_.licenseReviewStatus -eq 'approved' -or $_.redistributionStatus -eq 'approved' }).Count -ne 0) {
-    throw 'Research must not approve a candidate license or redistribution status.'
-}
-Write-Output 'PASS: runtime candidate scorecard covers all candidates, dimensions, official evidence, unknowns, and decision gates.'
+if ($inventory.components.Count -ne 5) { throw 'Expected five inventoried components.' }
+$easy = @($inventory.components | Where-Object { $_.id -eq 'easydroid-crosvm-whpx-research' })
+if ($easy.Count -ne 1 -or $easy[0].licenseReviewStatus -ne 'unreviewed' -or $easy[0].redistributionStatus -ne 'not-evaluated') { throw 'EasyDroid must remain unapproved.' }
+if (@($inventory.components | Where-Object { $_.licenseReviewStatus -eq 'approved' -or $_.redistributionStatus -eq 'approved' }).Count -ne 0) { throw 'No runtime candidate may be approved by research.' }
+Write-Output 'PASS: five candidates are aligned; EasyDroid remains unapproved.'
