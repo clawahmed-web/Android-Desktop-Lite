@@ -241,3 +241,15 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 ## Patch 051 CI correction (2027-01-01)
 - Initial matrix run `53170416601` exposed test placement after the harness temporary-directory cleanup; both PowerShell versions failed at the first setup write for the new scenario.
 - Moved the scenario before the success marker and inside the `try` block so the temporary root remains available. Exact-head rerun pending.
+
+
+## Patch 053 — reject corrupted lifecycle model entries
+- `Test-AndroidDesktopLiteLifecycleModel` now validates every stored instance key and state against the model's identifier grammar and explicit state allowlist.
+- Added regressions for unknown internal states and malformed stored IDs; both must return `INVALID_MODEL`.
+- Added `RuntimeLifecycle.Tests.ps1` to the Windows PowerShell 5.1 / PowerShell 7 matrix and added workflow path filters for `src/RuntimeLifecycle/**` and the lifecycle test file.
+- Implementation commit: `a3aaa72790acba4df508431193bb3967865f989f`
+- Test commit: `a953d801f2e0264ce05ddbd805f0c704d9ef5c19`
+- Matrix inclusion commit: `9b2d8dfbf47996225d740c27214e6eb6ac5a4ed2`
+- Workflow trigger commit / branch checkpoint: `76fd16aa4048885be82c926eeaf1559d6a73c0c7`
+- Exact-head push and pull_request run lookups returned no workflow run yet. PowerShell is unavailable locally, so no local PowerShell pass is claimed.
+- This remains a simulation-only model validation; it does not launch an Android guest or satisfy Patch 018.
