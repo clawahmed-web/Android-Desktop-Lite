@@ -295,3 +295,10 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 
 - Initial exact-head run `53295661408` failed because the regression expected a standalone table row while the candidate evidence is summarized in scorecard columns. The assertion was corrected; the candidate evidence and approval gates were not changed.
 - Corrected exact-head run [53295865642](https://github.com/clawahmed-web/Android-Desktop-Lite/actions/runs/53295865642) passed on `2fe0322bced949b2f2931346d5c5358e56220246`. Both Windows PowerShell 5.1 and PowerShell 7 completed the eight-suite matrix successfully, including `RuntimeCandidateComparison.Tests.ps1`.
+
+
+## Patch 056 checkpoint — upstream status reconciliation (2027-01-02)
+- Rechecked current EasyDroid upstream README. AOSP 12 desktop is described upstream as stable with 18/18 soak and 134–144 second boot; these are upstream claims, not Android Desktop Lite validation.
+- A17/Flounder remains in first-boot bring-up. Installer download/NSIS hooks remain unimplemented.
+- EasyDroid remains unreviewed and not-evaluated. No guest image downloaded, installed, selected or launched; Patch 018 remains NOT RUN.
+- Handoff evidence addendum: `e9c8bc65890a9709b01a0bd359f643371806df78`.
