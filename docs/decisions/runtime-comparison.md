@@ -47,3 +47,17 @@ The upstream v0.2.0-alpha release page publishes the Windows x64 installer name 
 The same release notes report the embedded crosvm runtime and a gfxstream/ANGLE concurrency fix, with an upstream 18/18 soak claim. They also list unresolved recents/QuickStep, ARM Houdini startup, x86_32 ABI, package verification and key-mapping limitations. These remain upstream claims and limitations, not Android Desktop Lite test results.
 
 The release metadata narrows the discrepancy but does not fully resolve it: the current README says the `qemu/` directory is historical and not part of the crosvm build, while the current third-party notices describe a QEMU binary as included. Until the exact tagged installer build inventory or upstream clarification is available, redistribution remains blocked. Candidate state remains `unreviewed` / `not-evaluated`; no download, installation, launch, host setting change or terms acceptance occurred. Patch 018 remains NOT RUN.
+
+
+## Patch 057 — upstream inventory clarification (2027-01-02)
+
+A fresh review of the current upstream README and v0.2.0-alpha release notes narrows, but does not eliminate, the component-inventory uncertainty:
+
+- The current README explicitly says the repository's `qemu/` directory contains historical patches and is not part of the current crosvm build.
+- The README describes crosvm as the current Windows WHPX backend and says the AOSP image set is separate, maintained by WindyAOSP, and fetched by the installer from its manifest with per-file size and SHA-256 checks.
+- The v0.2.0-alpha release notes say the Windows installer contains the crosvm runtime and that AOSP 12 images are fetched by manifest.
+- The third-party notices still document QEMU obligations for builds that distribute QEMU. This is a source-tree notice, not proof that the v0.2.0-alpha installer contains a QEMU binary.
+
+Therefore the previous wording should not treat the README and notices as direct contradictory proof about the installer. The exact tagged installer inventory remains unverified because the installer and its packaged file list were not downloaded or inspected. The published installer digest remains upstream metadata only. WindyAOSP's exact manifest, all image digests, license/provenance and security-update cadence are still unverified. Candidate state remains unreviewed/not-evaluated; no download, installation, launch, host change or terms acceptance occurred. Patch 018 remains NOT RUN.
+
+Sources checked 2027-01-02: [EasyDroid README](https://github.com/Windy-Studio-Dev/EasyDroid) and [v0.2.0-alpha release](https://github.com/Windy-Studio-Dev/EasyDroid/releases).
