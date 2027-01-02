@@ -241,3 +241,33 @@ Resume from this branch. Keep runtime provenance, licensing, host readiness, and
 ## Patch 051 CI correction (2027-01-01)
 - Initial matrix run `53170416601` exposed test placement after the harness temporary-directory cleanup; both PowerShell versions failed at the first setup write for the new scenario.
 - Moved the scenario before the success marker and inside the `try` block so the temporary root remains available. Exact-head rerun pending.
+
+
+## Patch 053 — reject corrupted lifecycle model entries
+- `Test-AndroidDesktopLiteLifecycleModel` now validates every stored instance key and state against the model's identifier grammar and explicit state allowlist.
+- Added regressions for unknown internal states and malformed stored IDs; both must return `INVALID_MODEL`.
+- Added `RuntimeLifecycle.Tests.ps1` to the Windows PowerShell 5.1 / PowerShell 7 matrix and added workflow path filters for `src/RuntimeLifecycle/**` and the lifecycle test file.
+- Implementation commit: `a3aaa72790acba4df508431193bb3967865f989f`
+- Test commit: `a953d801f2e0264ce05ddbd805f0c704d9ef5c19`
+- Matrix inclusion commit: `9b2d8dfbf47996225d740c27214e6eb6ac5a4ed2`
+- Workflow trigger commit / branch checkpoint: `76fd16aa4048885be82c926eeaf1559d6a73c0c7`
+- Exact-head push and pull_request run lookups returned no workflow run yet. PowerShell is unavailable locally, so no local PowerShell pass is claimed.
+- This remains a simulation-only model validation; it does not launch an Android guest or satisfy Patch 018.
+
+
+## Patch 053 exact-head failure and repair — 2027-01-02
+- The Windows matrix exposed a real PowerShell parser failure in `src/RuntimeLifecycle/RuntimeLifecycle.psm1`: the lifecycle model validator had been truncated inside its identifier regex, leaving an unterminated expression and function.
+- Restored the complete fail-closed validator: every stored key must match the instance-ID grammar, every value must be a string in the explicit lifecycle state allowlist, and the function returns false for any corrupt entry.
+- Repair commit: `a6affaf67e5700883f0c6559c003d9f08c350e62`.
+- Updated the workflow push path filter to include `src/RuntimeLifecycle/**` and `tests/RuntimeLifecycle.Tests.ps1`, commit `c273421d37becdf84a2c47360e0655519be60994`.
+- Exact-head Windows matrix run `53227742102` for `a6affaf67e5700883f0c6559c003d9f08c350e62` was still in progress at this handoff. Do not mark Patch 053 verified until both Windows PowerShell 5.1 and PowerShell 7 pass.
+- Latest branch HEAD at handoff: `c273421d37becdf84a2c47360e0655519be60994`. No Android guest was launched; Patch 018 remains NOT RUN.
+
+
+## Patch 053 — lifecycle module repair (2027-01-02)
+- Failed run `53227819092` exposed a truncated/interleaved PowerShell module; the RuntimeLifecycle test failed under both PowerShell 5.1 and PowerShell 7.
+- Replaced the damaged module on isolated branch `work/patch-053-repair-lifecycle-module-20270102`.
+- Implementation SHA: `cf0c5f7ce15cd1aa4be593b4ea088bf4289b2ee6`.
+- Handoff commit: `08c8fe5ac622cf977ae56c02fc60b9886bf86eef`.
+- PR #40 is Draft. Runs `53240195440` and `53240226716` target the implementation SHA and were still in progress at the time of this update.
+- This is simulation-only lifecycle validation. Patch 018 remains NOT RUN; no Android guest was installed or launched.

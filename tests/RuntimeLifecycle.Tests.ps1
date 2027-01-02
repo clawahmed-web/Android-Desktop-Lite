@@ -91,4 +91,15 @@ if ((Get-AndroidDesktopLiteRuntimeLifecycleState -Model $model -InstanceId 'gues
     throw 'Recovered guest-two did not remain stopped.'
 }
 
+$corruptStateModel = New-AndroidDesktopLiteRuntimeLifecycleModel
+$corruptStateModel.instances.Add('guest-corrupt', 'booting')
+if ((Get-AndroidDesktopLiteRuntimeLifecycleState -Model $corruptStateModel -InstanceId 'guest-corrupt').code -ne 'INVALID_MODEL') {
+    throw 'Lifecycle models with an unknown internal state must be rejected.'
+}
+$corruptIdModel = New-AndroidDesktopLiteRuntimeLifecycleModel
+$corruptIdModel.instances.Add('Invalid_ID', 'stopped')
+if ((Get-AndroidDesktopLiteRuntimeLifecycleState -Model $corruptIdModel -InstanceId 'guest-one').code -ne 'INVALID_MODEL') {
+    throw 'Lifecycle models with an invalid stored instance ID must be rejected.'
+}
+
 Write-Output 'PASS: simulated lifecycle transitions, failure/recovery, repeated/invalid requests, unknown instances, isolation, and no process/network APIs.'
