@@ -21,9 +21,21 @@ function Test-AndroidDesktopLiteLifecycleModel {
     $version = Get-AndroidDesktopLiteLifecycleProperty -InputObject $Model -Name 'schemaVersion'
     $simulationOnly = Get-AndroidDesktopLiteLifecycleProperty -InputObject $Model -Name 'simulationOnly'
     $instances = Get-AndroidDesktopLiteLifecycleProperty -InputObject $Model -Name 'instances'
-    return ($version -is [int] -and $version -eq 1 -and
+    if (-not ($version -is [int] -and $version -eq 1 -and
         $simulationOnly -is [bool] -and $simulationOnly -and
-        $instances -is [System.Collections.IDictionary])
+        $instances -is [System.Collections.IDictionary])) {
+        return $false
+    }
+    $validStates = @('stopped', 'start', 'running', 'stop-requested', 'failed')
+    foreach ($entry in $instances.GetEnumerator()) {
+        if ($entry.Key -isnot [string] -or
+            $entry.Key -notmatch '^[a-z0-9]+(?:-[a-z0-9]+)*$' -or
+            $entry.Value -isnot [string] -or
+            $entry.Value -notin $validStates) {
+            return $false
+        }
+    }
+    return $true
 }
 
 function New-AndroidDesktopLiteLifecycleResult {

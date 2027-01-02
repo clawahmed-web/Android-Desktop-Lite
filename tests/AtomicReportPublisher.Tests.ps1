@@ -179,6 +179,43 @@ try {
     }
     [System.IO.File]::Delete($backup)
 
+
+    # Independent Patch 052 boundary: both cleanup operations fail after
+    # successful publication. Both failures must be attempted; the published
+    # report must remain committed and the first cleanup error is surfaced.
+    [System.IO.File]::WriteAllText($temporary, 'temporary-for-dual-cleanup-test')
+    [System.IO.File]::WriteAllText($backup, 'backup-for-dual-cleanup-test')
+    $script:cleanupAttempts = @()
+    $deleteBothFailure = {
+        param($path)
+        $script:cleanupAttempts += $path
+        throw [System.UnauthorizedAccessException]::new('injected dual cleanup failure')
+    }
+    $dualCleanupFailureSurfaced = $false
+    try {
+        Invoke-AtomicReportPublicationWithCleanup -TemporaryPath $temporary -DestinationPath $destination -BackupPath $backup -Publish {
+            param($temporaryPath, $destinationPath, $backupPath)
+            [System.IO.File]::WriteAllText($destinationPath, 'committed-despite-dual-cleanup-failure')
+        } -DeleteFile $deleteBothFailure
+    }
+    catch [System.UnauthorizedAccessException] {
+        $dualCleanupFailureSurfaced = $_.Exception.Message -eq 'injected dual cleanup failure'
+    }
+    if (-not $dualCleanupFailureSurfaced) {
+        throw 'Dual cleanup failure after publication must be surfaced.'
+    }
+    if ([System.IO.File]::ReadAllText($destination) -ne 'committed-despite-dual-cleanup-failure') {
+        throw 'Dual cleanup failure must not roll back the published destination.'
+    }
+    if ([System.IO.File]::Exists($temporary) -eq $false -or [System.IO.File]::Exists($backup) -eq $false) {
+        throw 'Both injected cleanup failures must leave their respective artifacts observable.'
+    }
+    if ($script:cleanupAttempts.Count -ne 2 -or $script:cleanupAttempts[0] -ne $temporary -or $script:cleanupAttempts[1] -ne $backup) {
+        throw 'Both cleanup failures must be attempted in deterministic order.'
+    }
+    [System.IO.File]::Delete($temporary)
+    [System.IO.File]::Delete($backup)
+
     Write-Output 'AtomicReportPublisher tests passed.'
 }
 finally {

@@ -4,7 +4,9 @@ on:
   pull_request:
     paths:
       - 'src/RuntimeAdapter/**'
+      - 'src/RuntimeLifecycle/**'
       - 'tests/RuntimeAdapter.Tests.ps1'
+      - 'tests/RuntimeLifecycle.Tests.ps1'
       - 'tests/RuntimeAdapter.Boundary.Tests.ps1'
       - 'tests/RuntimeAdapter.Observation.Tests.ps1'
       - 'tests/HostProbe.Tests.ps1'
@@ -17,6 +19,8 @@ on:
   push:
     paths:
       - 'src/RuntimeAdapter/**'
+      - 'src/RuntimeLifecycle/**'
+      - 'tests/RuntimeLifecycle.Tests.ps1'
       - 'tests/RuntimeAdapter.Tests.ps1'
       - 'tests/RuntimeAdapter.Boundary.Tests.ps1'
       - 'tests/RuntimeAdapter.Observation.Tests.ps1'
