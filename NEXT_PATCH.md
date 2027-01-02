@@ -17,3 +17,5 @@ Next: reconcile image manifest, hashes, full licenses and guest security update 
 - CI is pending on the exact PR head. Do not treat the upstream digest as verified locally.
 - EasyDroid remains unreviewed/not-evaluated. No guest/image/installer acquisition, launch, host change or terms acceptance. Patch 018 remains NOT RUN.
 - Next: inspect exact-head PowerShell matrix logs, then continue manifest/license/security cadence review without downloading artifacts.
+
+- Patch 058 follow-up `c8552f5904ed6eb01a233583b3ffb467215158d7` records the upstream digest in runtime-comparison.md with explicit not-downloaded/not-independently-recomputed caveats. Verify CI on the new PR head before proceeding.
