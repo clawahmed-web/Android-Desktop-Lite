@@ -28,3 +28,11 @@
 - The earlier candidate note that treated AOSP 12 desktop boot as merely an initial candidate claim is now stale. Keep EasyDroid unreviewed/not-evaluated until the exact WindyDroid release, manifest, SHA-256 values, full third-party notices, image provenance, and security-update cadence are independently checked.
 - No artifact was downloaded, installed, selected, or launched. No host settings changed. Patch 018 remains NOT RUN.
 - Next patch should be a read-only provenance/license manifest audit; do not promote the candidate or request host changes based on upstream README claims alone.
+
+
+## Patch 056 — release/component reconciliation (2027-01-02)
+- Rechecked EasyDroid's public v0.2.0-alpha release dated 2026-12-27 and current licensing documentation.
+- Release notes describe crosvm/WHPX; the third-party notices currently describe a QEMU binary as included, while docs/licensing.md describes QEMU as separately built and crosvm as planned. This conflict blocks any distribution/selection decision.
+- Updated docs/decisions/runtime-comparison.md. No binary, installer or guest image was downloaded, installed or launched. No host settings changed; Patch 018 remains NOT RUN.
+- Exact commit for the comparison update: 89bf3c813e99a195030169a3a71cc9ed494e1c33. Subsequent status/handoff commits will follow.
+- Next: inspect the exact release tag's component/build manifests and WindyAOSP release manifest, hashes and licensing before any user-controlled POC.
